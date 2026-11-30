@@ -197,13 +197,31 @@ a:hover {
   margin-bottom: 2rem;
 }
 
-.app-store-link {
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.app-store-link,
+.google-play-link {
   display: inline-block;
+  line-height: 0;
 }
 
 .app-store-badge {
   height: 48px;
   width: auto;
+}
+
+/* Google's badge image has 41px of clear space around a 168px-tall badge
+   (out of 250px). Scale it so the visible badge is 48px tall like Apple's,
+   and pull the clear space in with negative margins so the two line up. */
+.google-play-badge {
+  height: calc(48px * 250 / 168);
+  width: auto;
+  margin: calc(-48px * 41 / 168);
 }
 
 .hero-screenshot {
@@ -214,6 +232,10 @@ a:hover {
   .hero-content {
     flex-direction: column;
     text-align: center;
+  }
+
+  .hero .store-badges {
+    justify-content: center;
   }
 
   .hero-icon {
@@ -749,8 +771,9 @@ a:hover {
   text-align: center;
 }
 
-.footer-content .app-store-badge {
-  margin: 0 auto 1.5rem;
+.footer-content .store-badges {
+  justify-content: center;
+  margin-bottom: 1.5rem;
 }
 
 .footer-links {
