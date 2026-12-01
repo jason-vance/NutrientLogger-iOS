@@ -35,11 +35,27 @@ enum WaterUnit: String, CaseIterable, Identifiable {
         }
     }
 
-    var quickLogAmounts: [(label: String, grams: Double)] {
+    /// The default quick-log buttons: `amount` in this unit, its label, and the grams it logs.
+    var quickLogAmounts: [(amount: Double, label: String, grams: Double)] {
         switch self {
-        case .cups:  return [("1 cup", 237), ("2 cups", 474), ("4 cups", 946)]
-        case .floz:  return [("8 fl oz", 237), ("16 fl oz", 473), ("32 fl oz", 946)]
-        case .mL:    return [("250 mL", 250), ("500 mL", 500), ("1000 mL", 1000)]
+        case .cups:  return [(1, "1 cup", 237), (2, "2 cups", 474), (4, "4 cups", 946)]
+        case .floz:  return [(8, "8 fl oz", 237), (16, "16 fl oz", 473), (32, "32 fl oz", 946)]
+        case .mL:    return [(250, "250 mL", 250), (500, "500 mL", 500), (1000, "1000 mL", 1000)]
+        }
+    }
+
+    /// Whether a default quick-log button already logs `amount` of this unit.
+    func isQuickLogAmount(_ amount: Double) -> Bool {
+        quickLogAmounts.contains { $0.amount == amount }
+    }
+
+    /// The label for a quick-log button of `amount` in this unit, as typed: "1.5 cups", "12 fl oz".
+    func quickLogLabel(_ amount: Double) -> String {
+        let number = amount.formatted(maxDigits: 2)
+        switch self {
+        case .cups:  return amount == 1 ? "\(number) cup" : "\(number) cups"
+        case .floz:  return "\(number) fl oz"
+        case .mL:    return "\(number) mL"
         }
     }
 

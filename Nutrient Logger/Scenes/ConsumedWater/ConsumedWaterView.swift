@@ -174,6 +174,7 @@ struct ConsumedWaterView: View {
     @Inject private var premiumAnalytics: PremiumAnalytics
 
     @AppStorage(WaterUnit.appStorageKey) private var preferredWaterUnitRaw: String = WaterUnit.cups.rawValue
+    @AppStorage(RecentWaterAmounts.appStorageKey) private var recentWaterAmountsRaw: String = ""
 
     @Query private var waterEntries: [WaterEntry]
 
@@ -193,6 +194,11 @@ struct ConsumedWaterView: View {
 
     private var waterUnit: WaterUnit {
         WaterUnit(rawValue: preferredWaterUnitRaw) ?? .cups
+    }
+
+    /// The amounts the user typed last in the current unit, newest first, none of them a default.
+    private var recentQuickLogAmounts: [Double] {
+        RecentWaterAmounts(rawValue: recentWaterAmountsRaw).quickLogAmounts(in: waterUnit)
     }
 
     private var directWaterGrams: Double {
@@ -333,41 +339,79 @@ struct ConsumedWaterView: View {
 
     @ViewBuilder private func QuickLogSection() -> some View {
         Section {
-            HStack(spacing: 8) {
-                ForEach(waterUnit.quickLogAmounts, id: \.label) { item in
-                    Button {
-                        withAnimation { logWater(grams: item.grams) }
-                    } label: {
-                        Text("+ \(item.label)")
-                            .font(.subheadline.bold())
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
-                            .frame(maxWidth: .infinity)
-                            .background(Color.blue.opacity(0.12))
-                            .foregroundStyle(Color.blue)
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    ForEach(waterUnit.quickLogAmounts, id: \.label) { item in
+                        QuickLogButton(label: item.label, grams: item.grams)
                     }
-                    .buttonStyle(.plain)
+                    CustomAmountButton()
                 }
-                Button {
-                    customAmountText = ""
-                    showCustomAmountSheet = true
-                } label: {
-                    Image(systemName: "ellipsis")
-                        .font(.subheadline.bold())
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .frame(maxHeight: .infinity)
-                        .background(Color.blue.opacity(0.12))
-                        .foregroundStyle(Color.blue)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                let recentAmounts = recentQuickLogAmounts
+                if !recentAmounts.isEmpty {
+                    RecentQuickLogRow(amounts: recentAmounts)
                 }
-                .buttonStyle(.plain)
             }
             .listRowDefaultModifiers()
         } header: {
             Text("Quick Log")
         }
+    }
+
+    /// The amounts the user typed last, one under each default button. Slots without an amount stay
+    /// empty, and an invisible "…" keeps the columns lined up with the row above.
+    @ViewBuilder private func RecentQuickLogRow(amounts: [Double]) -> some View {
+        HStack(spacing: 8) {
+            ForEach(0..<RecentWaterAmounts.buttonCount, id: \.self) { index in
+                if index < amounts.count {
+                    QuickLogButton(
+                        label: waterUnit.quickLogLabel(amounts[index]),
+                        grams: waterUnit.toGrams(amounts[index])
+                    )
+                } else {
+                    Color.clear
+                        .frame(height: 0)
+                        .frame(maxWidth: .infinity)
+                }
+            }
+            CustomAmountButton()
+                .hidden()
+                .accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder private func QuickLogButton(label: String, grams: Double) -> some View {
+        Button {
+            withAnimation { logWater(grams: grams) }
+        } label: {
+            Text("+ \(label)")
+                .font(.subheadline.bold())
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .background(Color.blue.opacity(0.12))
+                .foregroundStyle(Color.blue)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder private func CustomAmountButton() -> some View {
+        Button {
+            customAmountText = ""
+            showCustomAmountSheet = true
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.subheadline.bold())
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxHeight: .infinity)
+                .background(Color.blue.opacity(0.12))
+                .foregroundStyle(Color.blue)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Direct logs
@@ -446,7 +490,12 @@ struct ConsumedWaterView: View {
         ToolbarItem(placement: .confirmationAction) {
             Button("Log") {
                 if let amount = Double(customAmountText), amount > 0 {
-                    withAnimation { logWater(grams: waterUnit.toGrams(amount)) }
+                    withAnimation {
+                        recentWaterAmountsRaw = RecentWaterAmounts(rawValue: recentWaterAmountsRaw)
+                            .recording(amount, in: waterUnit)
+                            .rawValue
+                        logWater(grams: waterUnit.toGrams(amount))
+                    }
                 }
                 showCustomAmountSheet = false
             }
