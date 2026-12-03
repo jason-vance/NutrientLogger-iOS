@@ -129,6 +129,8 @@ struct OnboardingPaywallView: View {
                         .tint(Color.primary)
                         .frame(maxWidth: .infinity)
                         .padding()
+                } else if displayProducts.isEmpty {
+                    PlansUnavailableView(onRetry: subscriptionManager.refreshProducts)
                 } else {
                     VStack(spacing: 8) {
                         if let percent = launchOfferPercent {
@@ -141,25 +143,27 @@ struct OnboardingPaywallView: View {
                             }
                         }
                     }
-                    
-                    HStack {
-                        Button(action: restorePurchases) {
-                            Text("Restore Purchases")
-                        }
-                        Image(systemName: "circle.fill")
-                            .scaleEffect(0.25)
-                        Button {
-                            subscriptionAnalytics.paywallDismissed(trigger: .onboarding)
-                            onComplete()
-                        } label: {
-                            Text("Skip for Now")
-                        }
-                    }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 4)
                 }
+
+                // Outside the loading check, so a slow or failed product load never
+                // leaves the user without a way to finish onboarding.
+                HStack {
+                    Button(action: restorePurchases) {
+                        Text("Restore Purchases")
+                    }
+                    Image(systemName: "circle.fill")
+                        .scaleEffect(0.25)
+                    Button {
+                        subscriptionAnalytics.paywallDismissed(trigger: .onboarding)
+                        onComplete()
+                    } label: {
+                        Text("Skip for Now")
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
+                .padding(.top, 4)
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 16)

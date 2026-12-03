@@ -143,10 +143,12 @@ class SubscriptionManager: ObservableObject {
     }
     
     func loadProducts() async {
+        isLoading = true
+        // Also on failure: paywalls show a spinner while loading, so a load that throws
+        // (offline, StoreKit error) must not leave it spinning forever.
+        defer { isLoading = false }
         do {
-            isLoading = true
             products = .init(uniqueKeysWithValues: try await Product.products(for: Self.productIds).map { ($0.id, $0) })
-            isLoading = false
             print("Loaded products: \(products)")
         } catch {
             print("Failed to load products: \(error)")

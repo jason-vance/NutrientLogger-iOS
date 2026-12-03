@@ -138,6 +138,9 @@ struct MarketingView: View {
                     
                     if subscriptionManager.isLoading {
                         LoadingView()
+                    } else if displayProducts.isEmpty {
+                        PlansUnavailableView(onRetry: subscriptionManager.refreshProducts)
+                            .padding(.bottom, 8)
                     }
 
                     Text("Made by a solo developer, not a big company.")
