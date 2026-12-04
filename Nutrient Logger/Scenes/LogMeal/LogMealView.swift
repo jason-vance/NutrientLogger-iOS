@@ -22,6 +22,7 @@ struct LogMealView: View {
     @State private var prototypeFoods: [(food: FoodItem, portion: Meal.FoodWithPortion)] = []
     @State private var foods: [FoodItem] = []
     
+    @State private var logUnit: MealLogUnit = .servings
     @State private var portionAmountValue: Double = 1
     // Typed text, read on every keystroke so tapping Add mid-edit saves what's on screen.
     @State private var amountText: String = "1"
@@ -47,15 +48,28 @@ struct LogMealView: View {
     
     private var isBatchDish: Bool { meal.servings > 1 }
 
+    /// The whole meal's weight (the whole batch for a batch dish), from the portions saved with it.
+    private var totalGrams: Double { Meal.totalGrams(of: meal.foodsWithPortions.map(\.portion)) }
+
+    /// Only when the foods' weights are known, so grams can be turned into a share of the meal.
+    private var canLogByWeight: Bool { totalGrams > 0 }
+
     private var portionValue: String {
         let amount = portionAmountValue.formatted(maxDigits: 2)
+        if logUnit == .grams { return "\(amount) g of \(meal.name)" }
         guard isBatchDish else { return "\(amount) \(meal.name)" }
         return "\(amount) serving\(portionAmountValue == 1 ? "" : "s") of \(meal.name)"
     }
 
-    /// How much of each saved portion to log: the servings eaten, out of what the dish makes.
+    /// How much of each saved portion to log: the servings eaten out of what the dish makes, or
+    /// the grams eaten out of what the whole meal weighs.
     private var portionMultiplier: Double {
-        Meal.portionMultiplier(servingsEaten: portionAmountValue, servingsMade: meal.servings)
+        switch logUnit {
+        case .servings:
+            return Meal.portionMultiplier(servingsEaten: portionAmountValue, servingsMade: meal.servings)
+        case .grams:
+            return Meal.portionMultiplier(gramsEaten: portionAmountValue, totalGrams: totalGrams)
+        }
     }
 
     private func scaledPortion(_ saved: Meal.FoodWithPortion) -> Portion {
@@ -91,9 +105,10 @@ struct LogMealView: View {
         isMealTimeValid
     }
 
-    /// Quick picks: a share of a plain meal, or whole servings of a batch dish.
+    /// Quick picks: a share of a plain meal, whole servings of a batch dish, or round weights.
     private var quickAmounts: [Double] {
-        isBatchDish ? [1, 2, 3, 4] : [0.5, 1, 1.5, 2]
+        if logUnit == .grams { return Meal.gramQuickAmounts }
+        return isBatchDish ? [1, 2, 3, 4] : [0.5, 1, 1.5, 2]
     }
 
     private var calories: Double? {
@@ -107,7 +122,9 @@ struct LogMealView: View {
     /// "3 foods · 540 kcal · Today"
     private var logButtonDetail: String? {
         var parts: [String] = []
-        if isBatchDish {
+        if logUnit == .grams {
+            parts.append("\(portionAmountValue.formatted(maxDigits: 0)) g")
+        } else if isBatchDish {
             parts.append("\(portionAmountValue.formatted(maxDigits: 2)) serving\(portionAmountValue == 1 ? "" : "s")")
         } else {
             parts.append("\(meal.foodsWithPortions.count) food\(meal.foodsWithPortions.count == 1 ? "" : "s")")
@@ -122,6 +139,20 @@ struct LogMealView: View {
     private func setAmount(_ amount: Double) {
         portionAmountValue = amount
         amountText = LogPortionDefaults.label(for: amount)
+    }
+
+    /// Converts the amount too, so the same food is logged: 1 serving becomes its weight in grams.
+    private func setUnit(_ unit: MealLogUnit) {
+        guard unit != logUnit else { return }
+        let converted = Meal.amount(portionAmountValue, convertedTo: unit, servingsMade: meal.servings, totalGrams: totalGrams)
+        logUnit = unit
+        setAmount(converted)
+    }
+
+    /// "serving (300 g)" for a batch dish, "meal (612 g)" for a plain one.
+    private var servingPillLabel: String {
+        let grams = (totalGrams / max(meal.servings, 1)).formatted(maxDigits: 0)
+        return "\(isBatchDish ? "serving" : "meal") (\(grams) g)"
     }
     
     private func fetchRemoteFoodsAndPortions() {
@@ -206,7 +237,7 @@ struct LogMealView: View {
             LogActionButton(title: logButtonTitle, detail: logButtonDetail, isEnabled: canSave) { saveMeal() }
         }
         .toolbar(.hidden, for: .tabBar)
-        .onChange(of: portionAmountValue) { applyPortions() }
+        .onChange(of: portionMultiplier) { applyPortions() }
         .onChange(of: amountText) { _, text in
             if let value = LogPortionDefaults.parseAmount(text), value > 0, value != portionAmountValue {
                 portionAmountValue = value
@@ -257,6 +288,10 @@ struct LogMealView: View {
             Divider().padding(.horizontal)
             LogMealTimeField(mealTime: $selectedMealTime)
             Divider().padding(.horizontal)
+            if canLogByWeight {
+                PortionField()
+                Divider().padding(.horizontal)
+            }
             AmountField()
         }
         .padding(.vertical, 4)
@@ -264,11 +299,29 @@ struct LogMealView: View {
         .listRowDefaultModifiers()
     }
 
-    /// How much of the meal: a share of it (½, 1, 1½), or how many servings of a batch dish.
+    /// By the serving or by weight, like a food's portions on Food Details.
+    @ViewBuilder private func PortionField() -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            LogFieldLabel("Portion")
+            LogPillRow(
+                items: [MealLogUnit.servings, .grams],
+                labels: [servingPillLabel, "g"],
+                isSelected: { $0 == logUnit },
+                onSelect: { unit in
+                    isAmountFocused = false
+                    setUnit(unit)
+                }
+            )
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 10)
+    }
+
+    /// How much of the meal: a share of it (½, 1, 1½), how many servings of a batch dish, or grams.
     @ViewBuilder private func AmountField() -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                LogFieldLabel(isBatchDish ? "Servings" : "Amount")
+                LogFieldLabel(isBatchDish && logUnit == .servings ? "Servings" : "Amount")
                 Spacer()
                 TextField("Amount", text: $amountText, selection: $amountSelection)
                     .keyboardType(.decimalPad)
@@ -326,7 +379,7 @@ struct LogMealView: View {
         .padding(.bottom, 4)
         .inCard(backgroundColor: Color.gray)
         .listRowDefaultModifiers()
-        .animation(.snappy, value: portionAmountValue)
+        .animation(.snappy, value: portionMultiplier)
     }
 }
 

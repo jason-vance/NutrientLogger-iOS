@@ -29,6 +29,33 @@ class Meal: Identifiable {
         servingsEaten / max(servingsMade, 1)
     }
 
+    /// The weight of all the foods together, in grams: the whole batch for a batch dish.
+    static func totalGrams(of portions: [Portion]) -> Double {
+        portions.reduce(0) { $0 + $1.amount * $1.gramWeight }
+    }
+
+    /// How much of each food to log for `gramsEaten` of a meal whose foods weigh `totalGrams` together.
+    static func portionMultiplier(gramsEaten: Double, totalGrams: Double) -> Double {
+        totalGrams > 0 ? gramsEaten / totalGrams : 0
+    }
+
+    /// The same amount of food in the other unit, so switching between them doesn't change what's
+    /// logged: 1 serving of a 1,200 g dish that makes 4 is 300 g, and 150 g of it is 0.5 servings.
+    /// Grams round to whole grams and servings to two decimals, never down to zero.
+    static func amount(_ amount: Double, convertedTo unit: MealLogUnit, servingsMade: Double, totalGrams: Double) -> Double {
+        guard totalGrams > 0 else { return amount }
+        let servings = max(servingsMade, 1)
+        switch unit {
+        case .grams:
+            return max((amount / servings * totalGrams).rounded(), 1)
+        case .servings:
+            return max((amount / totalGrams * servings * 100).rounded() / 100, 0.01)
+        }
+    }
+
+    /// One-tap amounts when logging by weight.
+    static let gramQuickAmounts: [Double] = [100, 200, 300, 400]
+
     /// "Makes 6 servings", or nil for a plain meal.
     static func makesText(servings: Double) -> String? {
         guard servings > 1 else { return nil }
@@ -103,6 +130,18 @@ class Meal: Identifiable {
 }
 
 extension Meal: Equatable { }
+
+extension Meal.FoodWithPortion {
+    var portion: Portion {
+        Portion(name: portionName, amount: portionAmount, gramWeight: portionGramWeight)
+    }
+}
+
+/// How a saved meal is logged: by the serving (or a share of a plain meal), or by weight, for
+/// someone who puts their bowl on a scale.
+enum MealLogUnit: Hashable {
+    case servings, grams
+}
 
 extension Meal {
     static var sample: Meal {
