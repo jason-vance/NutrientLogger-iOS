@@ -10,8 +10,19 @@ Carnivore Diet Vitamin Tracker
 - Primary: Lifestyle
 - Secondary: Health & Fitness
 
-## Keywords (93/100 chars)
-vitamin,mineral,deficiency,carnivore,paleo,keto,sodium,diet,macro,protein,cholesterol,vegan,d
+## Keywords (96/100 chars)
+usda,mineral,deficiency,paleo,sodium,protein,cholesterol,d,zinc,potassium,iron,simple,calculator
+
+### Why (v4.7, from Astro's US data, Dec 3 2026)
+Three weeks after the v4.5 listing went live. The carnivore subtitle is climbing on longer searches: *carnivore diet app tracker* went from #91 to #34, *free carnivore diet app tracker* is #11, *nutrient tracker* is #70 and *food logger* #21. Its main targets, *carnivore diet* (39/38) and *vitamin tracker* (29/21), aren't in the top 250 yet, so the subtitle stays.
+
+- Removed *vitamin*, *carnivore* and *diet*: they're already in the subtitle, so they wasted 23 characters here.
+- Removed *keto*, *macro* and *vegan*: unranked everywhere after three weeks; every tracked keto and macro search has difficulty 59-81.
+- Added *usda* back (now popularity 32, difficulty 7, unranked). Astro showed popularity 5 when it was dropped.
+- Added *zinc* (30/11), *potassium* (22/23) and *iron* (19/23). Bare words, so many searchers may want supplements, not a tracker. *Magnesium* and *electrolyte* were checked too but are both 5/5.
+- Added *simple* (*simple food tracker* 20/23) and *calculator* (*nutrient calculator* 11/23).
+- Kept *deficiency* (*vitamin deficiency* #27, *deficiency* #37) and *mineral*, *paleo*, *sodium*, *protein*, *cholesterol*, *d* for now; none rank yet but all are low-difficulty or on-niche.
+- Popularity numbers moved a lot since Nov 10 (*usda* 5→32, *vitamin tracker* 6→29), so treat them as rough. Check again a few weeks after 4.7 is live.
 
 ### Why (v4.5, from Astro's US data, Nov 10 2026)
 Popularity runs 5-100 in Astro, and 5 means almost no one searches it.
