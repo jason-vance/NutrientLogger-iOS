@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 import SwinjectAutoregistration
 
 //TODO: Add some Nutrition Facts?
@@ -18,6 +19,12 @@ struct EditMealView: View {
     @Inject private var remoteDatabase: RemoteDatabase
     
     private let meal: Meal?
+    /// Set when this is a new meal that starts as a copy of another.
+    private let duplicate: Meal.Duplicate?
+    /// Every saved meal, so a duplicate gets a name that isn't taken.
+    @Query private var savedMeals: [Meal]
+    /// The copy being made of the meal on screen, open in its own editor.
+    @State private var duplicateBeingMade: Meal.Duplicate?
     @State private var isPrepopulated: Bool = false
     @State var mealName: String = ""
     @State var foodsWithPortions: [Meal.FoodWithPortion] = []
@@ -32,10 +39,18 @@ struct EditMealView: View {
 
     init(mealToEdit meal: Meal) {
         self.meal = meal
+        self.duplicate = nil
     }
     
     init() {
         self.meal = nil
+        self.duplicate = nil
+    }
+
+    /// A new meal that starts as a copy of another. Nothing is saved until the user saves it.
+    init(duplicating duplicate: Meal.Duplicate) {
+        self.meal = nil
+        self.duplicate = duplicate
     }
     
     @State private var isLoading: Bool = true
@@ -53,13 +68,27 @@ struct EditMealView: View {
     }
     
     private func prepopulateMeal() {
-        if let meal = meal, !isPrepopulated {
-            self.mealName = meal.name
-            self.foodsWithPortions = meal.foodsWithPortions
-            self.servings = meal.servings
-
-            isPrepopulated = true
+        guard !isPrepopulated else { return }
+        if let meal {
+            mealName = meal.name
+            foodsWithPortions = meal.foodsWithPortions
+            servings = meal.servings
+        } else if let duplicate {
+            mealName = duplicate.name
+            foodsWithPortions = duplicate.makeFoods()
+            servings = duplicate.servings
         }
+        isPrepopulated = true
+    }
+
+    /// Copies the meal as it stands on screen, unsaved edits included, into a new editor.
+    private func duplicateTapped() {
+        duplicateBeingMade = Meal.Duplicate(
+            name: mealName,
+            servings: servings,
+            foods: foodsWithPortions,
+            existingNames: savedMeals.map(\.name)
+        )
     }
     
     private func saveMeal() {
@@ -141,6 +170,9 @@ struct EditMealView: View {
             }
         }
         .onAppear { prepopulateMeal() }
+        .navigationDestination(item: $duplicateBeingMade) { duplicate in
+            EditMealView(duplicating: duplicate)
+        }
         .confirmationDialog(
             "Discard Changes?\n\nAre you sure you want to leave? Any unsaved changes will be lost.",
             isPresented: $showDiscardDialog,
@@ -158,6 +190,15 @@ struct EditMealView: View {
         }
         ToolbarItem(placement: .topBarLeading) {
             BackButton()
+        }
+        // Only a saved meal can be duplicated; a new one is still being made.
+        if meal != nil {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: duplicateTapped) {
+                    Image(systemName: "plus.square.on.square")
+                }
+                .accessibilityLabel("Duplicate")
+            }
         }
     }
     

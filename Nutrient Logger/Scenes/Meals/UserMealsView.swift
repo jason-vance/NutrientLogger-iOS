@@ -23,14 +23,21 @@ struct UserMealsView: View {
         meals.sorted { $0.name < $1.name }
     }
     
-    private func deleteMeals(at offsets: IndexSet) {
-        for offset in offsets {
-            let meal = displayMeals[offset]
-            if let index = meals.firstIndex(of: meal) {
-                let mealToDelete = meals[index]
-                modelContext.delete(mealToDelete)
-            }
-        }
+    /// The copy being made of a meal, open in the editor.
+    @State private var duplicateBeingMade: Meal.Duplicate?
+
+    private func delete(_ meal: Meal) {
+        modelContext.delete(meal)
+    }
+
+    /// Opens a copy of `meal` in the editor as "<name> copy". It's saved only if the user saves it.
+    private func duplicate(_ meal: Meal) {
+        duplicateBeingMade = Meal.Duplicate(
+            name: meal.name,
+            servings: meal.servings,
+            foods: meal.foodsWithPortions,
+            existingNames: meals.map(\.name)
+        )
     }
     
     var body: some View {
@@ -47,8 +54,28 @@ struct UserMealsView: View {
                 Section {
                     ForEach(displayMeals) { meal in
                         MealRow(meal)
+                            // Both edges are spelled out: adding swipe actions of our own stops
+                            // SwiftUI from supplying Delete.
+                            .swipeActions(edge: .trailing) {
+                                Button(role: .destructive) {
+                                    delete(meal)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                            }
+                            .swipeActions(edge: .leading) {
+                                DuplicateButton(meal)
+                                    .tint(.accentColor)
+                            }
+                            .contextMenu {
+                                DuplicateButton(meal)
+                                Button(role: .destructive) {
+                                    delete(meal)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                            }
                     }
-                    .onDelete { deleteMeals(at: $0) }
                 } header: {
                     HStack {
                         Image(systemName: "frying.pan")
@@ -65,6 +92,17 @@ struct UserMealsView: View {
         .toolbar { Toolbar() }
         .overlay(alignment: .bottomTrailing) {
             AddMealButton()
+        }
+        .navigationDestination(item: $duplicateBeingMade) { duplicate in
+            EditMealView(duplicating: duplicate)
+        }
+    }
+
+    @ViewBuilder private func DuplicateButton(_ meal: Meal) -> some View {
+        Button {
+            duplicate(meal)
+        } label: {
+            Label("Duplicate", systemImage: "plus.square.on.square")
         }
     }
     

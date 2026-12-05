@@ -137,6 +137,68 @@ extension Meal.FoodWithPortion {
     }
 }
 
+extension Meal {
+
+    /// What a duplicate of a saved meal starts with: the same foods and servings under a new name.
+    /// It opens in the editor, and nothing is saved until the user saves it there.
+    struct Duplicate: Hashable {
+
+        struct Food: Hashable {
+            let foodFdcId: Int
+            let foodName: String
+            let portionAmount: Double
+            let portionGramWeight: Double
+            let portionName: String
+        }
+
+        let name: String
+        let servings: Double
+        let foods: [Food]
+
+        /// - Parameter existingNames: The names of the meals already saved, so the copy gets one
+        ///   that isn't taken.
+        init(name: String, servings: Double, foods: [Meal.FoodWithPortion], existingNames: [String]) {
+            self.name = Meal.copyName(for: name, existingNames: existingNames)
+            self.servings = servings
+            self.foods = foods.map {
+                Food(
+                    foodFdcId: $0.foodFdcId,
+                    foodName: $0.foodName,
+                    portionAmount: $0.portionAmount,
+                    portionGramWeight: $0.portionGramWeight,
+                    portionName: $0.portionName
+                )
+            }
+        }
+
+        /// New foods for the copy. The original's foods belong to the original.
+        func makeFoods() -> [Meal.FoodWithPortion] {
+            foods.map {
+                Meal.FoodWithPortion(
+                    foodFdcId: $0.foodFdcId,
+                    foodName: $0.foodName,
+                    portionAmount: $0.portionAmount,
+                    portionGramWeight: $0.portionGramWeight,
+                    portionName: $0.portionName
+                )
+            }
+        }
+    }
+
+    /// The name a duplicate starts with: "Chili copy", or "Chili copy 2" when a meal already has
+    /// that name.
+    static func copyName(for name: String, existingNames: [String]) -> String {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let base = trimmed.isEmpty ? "Copy" : "\(trimmed) copy"
+        let taken = Set(existingNames.map { $0.lowercased() })
+        guard taken.contains(base.lowercased()) else { return base }
+
+        var number = 2
+        while taken.contains("\(base) \(number)".lowercased()) { number += 1 }
+        return "\(base) \(number)"
+    }
+}
+
 /// How a saved meal is logged: by the serving (or a share of a plain meal), or by weight, for
 /// someone who puts their bowl on a scale.
 enum MealLogUnit: Hashable {
