@@ -219,7 +219,7 @@ struct NutritionSettingsSheet: View {
                             .foregroundStyle(.secondary)
                     }
                     HStack {
-                        Text("Tell us your diet and main focus to put the nutrients that matter most at the top")
+                        Text("Tell us your diet and main focus to put the nutrients that matter most at the top, and how many meals a day you eat")
                         Spacer()
                     }
                     .font(.caption)
