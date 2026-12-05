@@ -198,6 +198,20 @@ struct JanuaryChallengeTests {
         #expect(status(fullDays: days, today: day(2, 13)) == .hidden)
     }
 
+    @Test func theCardCountsAgainIfADayIsLostTheDayTheLookWasOpened() {
+        // The look was opened on the 7th, then food was deleted from one of the days.
+        let days = (1...6).map { day(1, $0) }
+        #expect(status(fullDays: days, today: day(1, 7), lookDate: day(1, 7))
+            == .counting(fullDays: 6, isTodayFull: false))
+        #expect(status(fullDays: days, today: day(1, 8), lookDate: day(1, 7)) == .hidden)
+    }
+
+    @Test func aLookDatedAfterTodayCountsAsUsed() {
+        // The phone's clock was ahead when it was opened.
+        let days = (1...7).map { day(1, $0) }
+        #expect(status(fullDays: days, today: day(1, 8), lookDate: day(1, 10)) == .hidden)
+    }
+
     @Test func aLookFromAnEarlierYearDoesNotUseUpThisOne() {
         let days = (1...7).map { day(1, $0) }
         #expect(status(fullDays: days, today: day(1, 8), lookDate: day(1, 9, year: 2026)) == .lookReady)
