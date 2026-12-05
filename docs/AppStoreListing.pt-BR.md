@@ -14,7 +14,7 @@ vitamina,mineral,deficiência,cronometer,myfitnesspal,calorias,keto,vegano,macro
 ## Promotional Text (163/170 chars)
 Carnívora, keto ou paleo? Veja quais vitaminas e minerais faltam na sua dieta a partir do seu primeiro dia completo de registro. Sem anúncios, offline e sem conta.
 
-## Description (3974/4000)
+## Description (3980/4000)
 O Nutrient Logger é o rastreador nutricional offline para quem quer saber o que realmente tem na sua comida — não só calorias e macros, mas todo o espectro de vitaminas, minerais e aminoácidos de que o seu corpo precisa.
 
 Segue a dieta carnívora, keto ou paleo? Cortar grupos inteiros de alimentos também corta as vitaminas e minerais deles. Depois do seu primeiro dia completo de registro, o Nutrient Logger mostra quais estão faltando — como vitamina C e magnésio na carnívora, ou cálcio e vitamina D na paleo — para você corrigir com comida.
@@ -54,7 +54,7 @@ Veja como a sua ingestão de qualquer nutriente muda em 7 ou 30 dias. Identifiqu
 Um resumo semanal aponta os nutrientes que andaram em falta, com alimentos que fechariam a conta. Ele também acompanha as proporções Ômega-6 : Ômega-3, Sódio : Potássio, Zinco : Cobre e Cálcio : Magnésio, e aponta os alimentos por trás da que sai do eixo.
 
 * Sincronização com o app Saúde
-Grave automaticamente calorias, proteínas, gorduras, carboidratos e água no app Saúde da Apple. Importe seu peso do Saúde para manter tudo em um só lugar.
+Grave automaticamente calorias, macros, água e mais de 20 vitaminas e minerais no app Saúde da Apple. Importe seu peso do Saúde para manter tudo em um só lugar.
 
 O Nutrient Logger é perfeito para quem leva nutrição a sério — seja numa dieta específica, cuidando de uma deficiência ou só por curiosidade sobre a própria saúde.
 

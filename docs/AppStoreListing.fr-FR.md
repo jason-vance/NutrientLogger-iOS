@@ -14,7 +14,7 @@ vitamine,minéraux,carence,cronometer,myfitnesspal,calories,céto,végan,macro,n
 ## Promotional Text (170/170 chars)
 Carnivore, céto ou paléo ? Voyez les vitamines et minéraux qui manquent à votre alimentation, dès votre premier jour complet de saisie. Sans pub, hors ligne, sans compte
 
-## Description (3958/4000)
+## Description (3970/4000)
 Nutrient Logger est le tracker nutritionnel 100 % hors ligne pour qui veut savoir ce que contient vraiment son alimentation — pas seulement les calories et les macros, mais tout le spectre de vitamines, minéraux et acides aminés dont votre corps a besoin.
 
 Carnivore, céto ou paléo ? Supprimer des groupes d'aliments, c'est aussi perdre leurs vitamines et minéraux. Après votre premier jour complet de saisie, Nutrient Logger nomme ceux qui vous manquent : vitamine C et magnésium en carnivore, calcium et vitamine D en paléo.
@@ -54,7 +54,7 @@ Voyez comment votre apport de n'importe quel nutriment évolue sur 7 ou 30 jours
 Un récapitulatif hebdomadaire signale les nutriments qui vous ont manqué, avec des aliments pour combler l'écart. Il surveille aussi vos ratios Oméga-6 : Oméga-3, Sodium : Potassium, Zinc : Cuivre et Calcium : Magnésium, et nomme les aliments derrière celui qui dérive.
 
 * Synchronisation Apple Santé
-Écrivez automatiquement vos calories, protéines, lipides, glucides et eau dans Apple Santé. Importez votre poids depuis Santé pour tout centraliser.
+Écrivez automatiquement vos calories, macros, eau et plus de 20 vitamines et minéraux dans Apple Santé. Importez votre poids depuis Santé pour tout centraliser.
 
 Nutrient Logger est parfait pour quiconque prend la nutrition au sérieux — régime spécifique, carence à surveiller ou simple curiosité.
 

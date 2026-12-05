@@ -14,7 +14,7 @@ vitamine,mineralen,tekort,cronometer,myfitnesspal,calorieën,keto,veganistisch,m
 ## Promotional Text (157/170 chars)
 Carnivoor, keto of paleo? Zie welke vitamines en mineralen je voeding mist, vanaf je eerste volledig gelogde dag. Zonder advertenties, offline, geen account.
 
-## Description (3944/4000)
+## Description (3959/4000)
 Nutrient Logger is de offline-first voedingstracker voor iedereen die wil weten wat er écht in hun eten zit — niet alleen calorieën en macro's, maar het volledige spectrum aan vitaminen, mineralen en aminozuren dat je lichaam nodig heeft.
 
 Eet je carnivoor, keto of paleo? Wie hele productgroepen schrapt, schrapt ook hun vitaminen en mineralen. Na je eerste volledig gelogde dag noemt Nutrient Logger welke je tekortkomt — zoals vitamine C en magnesium bij carnivoor, of calcium en vitamine D bij paleo — zodat je ze met eten kunt aanvullen.
@@ -54,7 +54,7 @@ Zie hoe je inname van elke voedingsstof verandert over 7 of 30 dagen. Herken pat
 Een wekelijks overzicht markeert de voedingsstoffen waar je te weinig van binnenkreeg, met producten die het gat dichten. Het bewaakt ook je verhoudingen Omega-6 : Omega-3, Natrium : Kalium, Zink : Koper en Calcium : Magnesium, en noemt de producten achter de scheve.
 
 * Apple Gezondheid-synchronisatie
-Schrijf je dagelijkse calorieën, eiwit, vet, koolhydraten en water automatisch naar Apple Gezondheid. Importeer je gewicht uit Gezondheid en houd alles op één plek.
+Schrijf je dagelijkse calorieën, macro's, water en ruim 20 vitaminen en mineralen automatisch naar Apple Gezondheid. Importeer je gewicht uit Gezondheid en houd alles op één plek.
 
 Nutrient Logger is voor iedereen die voeding serieus neemt: met een specifiek dieet, een tekort in de gaten of gewoon uit nieuwsgierigheid.
 

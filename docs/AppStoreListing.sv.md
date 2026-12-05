@@ -14,7 +14,7 @@ vitamin,mineral,brist,cronometer,myfitnesspal,kalorier,keto,vegan,makro,näring,
 ## Promotional Text (160/170 chars)
 Carnivore, keto eller paleo? Se vilka vitaminer och mineraler din kost har för lite av, redan från din första helt loggade dag. Annonsfri, offline, inget konto.
 
-## Description (3960/4000)
+## Description (3973/4000)
 Nutrient Logger är den offline-first-baserade näringstrackern för dig som vill veta vad din mat faktiskt innehåller — inte bara kalorier och makron, utan hela spektrumet av vitaminer, mineraler och aminosyror som kroppen behöver.
 
 Äter du carnivore, keto eller paleo? När du stryker hela livsmedelsgrupper stryker du också vitaminerna och mineralerna i dem. Efter din första helt loggade dag pekar Nutrient Logger ut de du får för lite av — som C-vitamin och magnesium på carnivore, eller kalcium och D-vitamin på paleo — så att du kan rätta till det med mat i stället för att gissa.
@@ -54,7 +54,7 @@ Se hur ditt intag av vilket näringsämne som helst förändras över 7 eller 30
 En veckosammanfattning flaggar de näringsämnen du fått för lite av, med livsmedel som täpper till luckan. Den håller även koll på kvoterna Omega-6 : Omega-3, Natrium : Kalium, Zink : Koppar och Kalcium : Magnesium, och pekar ut livsmedlen bakom den som glider.
 
 * Apple Hälsa-synk
-Skriv automatiskt dagens kalorier, protein, fett, kolhydrater och vatten till Apple Hälsa. Importera vikt från Hälsa så att allt finns på ett ställe.
+Skriv automatiskt dagens kalorier, makron, vatten och över 20 vitaminer och mineraler till Apple Hälsa. Importera vikt från Hälsa så att allt finns på ett ställe.
 
 Nutrient Logger passar alla som tar näring på allvar — oavsett om du följer en specifik diet, hanterar en brist eller bara är nyfiken på din hälsa. Dags att gå bortom kalorierna och verkligen förstå din mat.
 

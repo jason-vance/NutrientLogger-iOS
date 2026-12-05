@@ -36,7 +36,7 @@ Popularity runs 5-100 in Astro, and 5 means almost no one searches it.
 ## Promotional Text (158/170 chars)
 Carnivore, keto or paleo? See which vitamins and minerals your diet runs short on, starting with your first full day of logging. Ad-free, offline, no account.
 
-## Description (3950/4000)
+## Description (3973/4000)
 Nutrient Logger is the offline-first nutrition tracker for people who want to know what's actually in their food - not just calories and macros, but the full spectrum of vitamins, minerals, and amino acids your body needs.
 
 Eating carnivore, keto or paleo? Cutting out whole food groups also cuts the vitamins and minerals they carry. After your first full day of logging, Nutrient Logger names the ones you're running short on - like vitamin C and magnesium on carnivore, or calcium and vitamin D on paleo - so you can fix them with food instead of guessing.
@@ -76,7 +76,7 @@ See how your intake of any nutrient changes over 7 or 30 days. Spot patterns, tr
 A weekly digest flags the nutrients you've been running low on, with foods that would close the gap. It also tracks the pairs that only matter in ratio - Omega-6 : Omega-3, Sodium : Potassium, Zinc : Copper, Calcium : Magnesium - and when one drifts, names the foods on both sides driving it.
 
 * Apple Health Sync
-Automatically write your daily calories, protein, fat, carbs, and water to Apple Health. Import weight data from Health to keep everything in one place.
+Automatically write your daily calories, macros, water, and more than 20 vitamins and minerals to Apple Health. Import weight data from Health to keep everything in one place.
 
 Nutrient Logger is perfect for anyone serious about nutrition-whether you’re on a specific diet, managing a deficiency, or just curious about your health. It’s time to go beyond calories and truly understand your food.
 
