@@ -63,6 +63,23 @@ struct OnboardingFunnelAnalyticsTests {
         #expect(engine.userProperties["meals_per_day"] == "1")
     }
 
+    @Test func firstFullDaySaysHowTheDayWasCompleted() {
+        analytics.firstFullDayLogged(minutesSinceOnboarding: 42, dayNumber: 1, foodCount: 3, completedBy: "done_button")
+        let event = lastEvent()
+        #expect(event?.name == "first_full_day_logged")
+        #expect(event?.parameters["minutes_since_onboarding"] as? Int == 42)
+        #expect(event?.parameters["day_number"] as? Int == 1)
+        #expect(event?.parameters["food_count"] as? Int == 3)
+        #expect(event?.parameters["completed_by"] as? String == "done_button")
+    }
+
+    @Test func firstFullDayWithoutAnOnboardingStartLogsMinusOne() {
+        analytics.firstFullDayLogged(minutesSinceOnboarding: nil, dayNumber: nil, foodCount: 5, completedBy: "meals")
+        #expect(lastEvent()?.parameters["minutes_since_onboarding"] as? Int == -1)
+        #expect(lastEvent()?.parameters["day_number"] as? Int == -1)
+        #expect(lastEvent()?.parameters["completed_by"] as? String == "meals")
+    }
+
     @Test func onboardingPaywallHasItsOwnTrigger() {
         analytics.paywallShown(trigger: .onboarding)
         #expect(lastEvent()?.parameters["trigger"] as? String == "onboarding")

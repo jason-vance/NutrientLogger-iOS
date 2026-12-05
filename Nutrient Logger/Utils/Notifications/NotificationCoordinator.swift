@@ -55,9 +55,12 @@ enum NotificationCoordinator {
 
         let gapTipEnabled = defaults.object(forKey: NotificationSettings.gapTipEnabledKey) as? Bool
             ?? NotificationSettings.defaultGapTipEnabled
+        // A day the user called done gets tomorrow's tip like a full one.
+        let isDoneForToday = DoneForToday.isDone(today, doneDateRaw: defaults.integer(forKey: DoneForToday.dateKey))
         let gapTip = GapTip.fireDate(
             now: now,
-            isFullLoggingDay: FullLoggingDay.isComplete(todaysFoods, on: today, mealsPerDay: user.mealsPerDay),
+            isFullLoggingDay: isDoneForToday
+                || FullLoggingDay.isComplete(todaysFoods, on: today, mealsPerDay: user.mealsPerDay),
             enabled: gapTipEnabled,
             calendar: calendar
         ).flatMap { fireDate in

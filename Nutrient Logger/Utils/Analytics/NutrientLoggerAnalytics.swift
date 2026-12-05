@@ -78,7 +78,7 @@ protocol EngagementAnalytics {
     func searchCorrected(query: String, correctedQuery: String)
     func searchSplit(query: String, parts: [String])
     func mealRepeated(foodCount: Int, daysBack: Int)
-    func firstFullDayLogged(minutesSinceOnboarding: Int?, dayNumber: Int?, foodCount: Int)
+    func firstFullDayLogged(minutesSinceOnboarding: Int?, dayNumber: Int?, foodCount: Int, completedBy: String)
     func searchResultPicked(query: String, position: Int, resultCount: Int)
     func customFoodEntryOpened(source: String)
     func firstDayRecapShown(lowCount: Int, unnamedCount: Int, isSubscribed: Bool, usedReferenceAge: Bool)
@@ -557,14 +557,17 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
         ])
     }
 
-    /// The user's first full day: every meal they normally eat, logged (see `FullLoggingDay`).
+    /// The user's first full day: every meal they normally eat, logged (see `FullLoggingDay`), or
+    /// the day they tapped "Done for today". `completedBy` says which: `meals` or `done_button`
+    /// (`FirstFullDayCompletion`, passed as text because the widget target builds this file too).
     /// `minutesSinceOnboarding` and `dayNumber` (1 = the day onboarding started) are -1 when
     /// onboarding's start wasn't recorded.
-    public func firstFullDayLogged(minutesSinceOnboarding: Int?, dayNumber: Int?, foodCount: Int) {
+    public func firstFullDayLogged(minutesSinceOnboarding: Int?, dayNumber: Int?, foodCount: Int, completedBy: String) {
         analytics.log(event: eventFirstFullDayLogged, parameters: [
             "minutes_since_onboarding": minutesSinceOnboarding ?? -1,
             "day_number": dayNumber ?? -1,
             "food_count": foodCount,
+            "completed_by": completedBy,
         ])
     }
 

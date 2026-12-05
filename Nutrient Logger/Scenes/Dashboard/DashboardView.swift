@@ -57,6 +57,7 @@ struct DashboardView: View {
 
     @AppStorage("onboardingStartedAt") private var onboardingStartedAt: Double = 0
     @AppStorage(FirstFullDayTiming.loggedKey) private var hasLoggedFirstFullDay: Bool = false
+    @AppStorage(DoneForToday.dateKey) private var doneForTodayDateRaw: Int = 0
 
     private var isInDiscountWindow: Bool {
         guard onboardingStartedAt > 0 else { return false }
@@ -88,6 +89,28 @@ struct DashboardView: View {
     /// Whether today has every meal this user normally eats (see `FullLoggingDay`).
     private var isTodayFull: Bool {
         FullLoggingDay.isComplete(todaysFoods, on: .today, mealsPerDay: userService.currentUser.mealsPerDay)
+    }
+
+    /// Whether to offer "Done for today" (see `DoneForToday`).
+    private var offersDoneForToday: Bool {
+        // First, so that once the recap has been shown, which is nearly always, no foods are read.
+        guard !hasShownFirstDayRecap else { return false }
+        return DoneForToday.isOffered(
+            isViewingToday: date == .today,
+            hasLoggedFoodToday: loggedFoodToday,
+            isFullLoggingDay: isTodayFull,
+            hasShownFirstDayRecap: hasShownFirstDayRecap
+        )
+    }
+
+    /// The user says today is finished though it isn't full by their meal count: show the recap
+    /// now, and count this as their first full day.
+    private func doneForTodayTapped() {
+        doneForTodayDateRaw = Int(SimpleDate.today)
+        recordFirstFullDay(completedBy: .doneButton)
+        presentFirstDayRecap()
+        // Today now earns tomorrow's nutrient tip, and the first-week reminder has done its job.
+        NotificationCoordinator.reschedule(modelContext: modelContext)
     }
 
     private func updateLoggingStreak() {
@@ -196,9 +219,14 @@ struct DashboardView: View {
         firstDayRecap = FirstDayRecapRequest(foods: todaysFoods)
     }
 
-    /// Logs `first_full_day_logged` once, on the user's first-ever full day.
     private func checkFirstFullDay() {
         guard !hasLoggedFirstFullDay, isTodayFull else { return }
+        recordFirstFullDay(completedBy: .meals)
+    }
+
+    /// Logs `first_full_day_logged` once, on the user's first-ever full day.
+    private func recordFirstFullDay(completedBy completion: FirstFullDayCompletion) {
+        guard !hasLoggedFirstFullDay else { return }
         hasLoggedFirstFullDay = true
         // Someone who had full days before this was measured isn't a new user's first day.
         guard !FullLoggingDay.hasEarlierFullDay(
@@ -208,7 +236,8 @@ struct DashboardView: View {
         engagementAnalytics.firstFullDayLogged(
             minutesSinceOnboarding: FirstFullDayTiming.minutes(onboardingStartedAt: onboardingStartedAt, now: now),
             dayNumber: FirstFullDayTiming.dayNumber(onboardingStartedAt: onboardingStartedAt, now: now),
-            foodCount: todaysFoods.count
+            foodCount: todaysFoods.count,
+            completedBy: completion.rawValue
         )
     }
 
@@ -294,6 +323,11 @@ struct DashboardView: View {
                 }
                 StreakCardView(count: loggingStreakCount, unit: "Day", milestones: Self.streakMilestones, onTap: { showStreakStats = true })
                     .padding(.horizontal)
+                if offersDoneForToday {
+                    DoneForTodayCard(action: doneForTodayTapped)
+                        .padding(.horizontal)
+                        .transition(.opacity.combined(with: .scale(scale: 0.96)))
+                }
                 DashboardNutrientSections(date: date, foods: foodItems, consumedFoods: todaysConsumedFoods, allConsumedFoods: consumedFoods)
             }
         }
@@ -310,6 +344,7 @@ struct DashboardView: View {
         .onChange(of: todaysConsumedFoods, initial: true) { fetchFoods() }
         .onChange(of: todaysFoods, initial: true) { _, _ in onTodaysFoodsChanged() }
         .animation(.snappy, value: date)
+        .animation(.snappy, value: offersDoneForToday)
         .animation(.snappy, value: todaysConsumedFoods)
         .animation(.snappy, value: foodItems)
         .navigationDestination(isPresented: $showSearch) {
@@ -494,6 +529,37 @@ struct DashboardView: View {
         )
     }
 
+}
+
+/// "Done for today? See what it was short on." See `DoneForToday` for when it's offered.
+private struct DoneForTodayCard: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.title3)
+                    .foregroundStyle(Color.accentColor)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Done for today?")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(.primary)
+                    Text("See what it was short on.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            .padding()
+            .inCard(backgroundColor: .accentColor)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
 }
 
 // Snapshot of the day's foods for the first-day recap, so the sheet is built with them.

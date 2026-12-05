@@ -154,6 +154,57 @@ struct MealsPerDayTests {
     }
 }
 
+struct DoneForTodayTests {
+
+    private func isOffered(
+        isViewingToday: Bool = true,
+        hasLoggedFoodToday: Bool = true,
+        isFullLoggingDay: Bool = false,
+        hasShownFirstDayRecap: Bool = false
+    ) -> Bool {
+        DoneForToday.isOffered(
+            isViewingToday: isViewingToday,
+            hasLoggedFoodToday: hasLoggedFoodToday,
+            isFullLoggingDay: isFullLoggingDay,
+            hasShownFirstDayRecap: hasShownFirstDayRecap
+        )
+    }
+
+    @Test func offeredOnceSomethingIsLoggedToday() {
+        #expect(isOffered())
+    }
+
+    @Test func notOfferedBeforeAnythingIsLogged() {
+        #expect(!isOffered(hasLoggedFoodToday: false))
+    }
+
+    @Test func notOfferedOnceTheRecapHasBeenShown() {
+        #expect(!isOffered(hasShownFirstDayRecap: true))
+    }
+
+    @Test func notOfferedOnAFullDayWhoseRecapOpensByItself() {
+        #expect(!isOffered(isFullLoggingDay: true))
+    }
+
+    @Test func notOfferedWhileLookingAtAnotherDay() {
+        #expect(!isOffered(isViewingToday: false))
+    }
+
+    @Test func aDayIsDoneOnlyOnTheDateTheUserSaidSo() {
+        let today = SimpleDate(year: 2026, month: 12, day: 4)!
+        let yesterday = today.adding(days: -1)
+
+        #expect(DoneForToday.isDone(today, doneDateRaw: Int(today)))
+        #expect(!DoneForToday.isDone(today, doneDateRaw: Int(yesterday)))
+        #expect(!DoneForToday.isDone(today, doneDateRaw: 0))
+    }
+
+    @Test func completionIsNamedAsAnalyticsExpectsIt() {
+        #expect(FirstFullDayCompletion.meals.rawValue == "meals")
+        #expect(FirstFullDayCompletion.doneButton.rawValue == "done_button")
+    }
+}
+
 struct FirstFullDayTests {
 
     private let friday = SimpleDate(year: 2026, month: 11, day: 6)!

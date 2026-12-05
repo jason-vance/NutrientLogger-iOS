@@ -85,6 +85,41 @@ enum FullLoggingDay {
     }
 }
 
+/// "Done for today" on the Nutrition tab. The first-day recap waits for a full day, and a day
+/// that doesn't fit the user's usual pattern never becomes one. So until the recap has been shown,
+/// a day with food logged offers "Done for today? See what it was short on.", which shows the
+/// recap whatever the meal count.
+enum DoneForToday {
+
+    /// The day the user said they were done with, as a `SimpleDate`. 0 until they've said so.
+    static let dateKey = "doneForTodayDate"
+
+    /// Offered on today's dashboard once something is logged, until the recap has been shown. A
+    /// full day needs no button: its recap opens by itself.
+    static func isOffered(
+        isViewingToday: Bool,
+        hasLoggedFoodToday: Bool,
+        isFullLoggingDay: Bool,
+        hasShownFirstDayRecap: Bool
+    ) -> Bool {
+        isViewingToday && hasLoggedFoodToday && !isFullLoggingDay && !hasShownFirstDayRecap
+    }
+
+    /// Whether the user said they were done with `date`. Such a day gets the next morning's
+    /// nutrient tip like a full one: they've told us nothing more is coming.
+    static func isDone(_ date: SimpleDate, doneDateRaw: Int) -> Bool {
+        doneDateRaw > 0 && doneDateRaw == Int(date)
+    }
+}
+
+/// How a user's first full day came about, sent with `first_full_day_logged`.
+enum FirstFullDayCompletion: String {
+    /// Every meal they normally eat had food in it.
+    case meals
+    /// They tapped "Done for today" on a day that didn't.
+    case doneButton = "done_button"
+}
+
 /// How long a new user took to log their first full day, measured from when onboarding started.
 /// Step one of the first-session plan: if this is days, not minutes, logging is too slow.
 enum FirstFullDayTiming {

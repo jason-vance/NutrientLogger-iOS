@@ -33,7 +33,7 @@ User property `meals_per_day` is set with them from 4.7. It decides what counts 
 ## One-time setup in Firebase / GA4
 
 1. **Custom definitions** (GA4 Admin → Custom definitions):
-    - Event-scoped dimensions: `step_name`, `trigger`, `diet`, `concern`, `meals_per_day`, `source`
+    - Event-scoped dimensions: `step_name`, `trigger`, `diet`, `concern`, `meals_per_day`, `source`, `completed_by` (on `first_full_day_logged`: `meals` or `done_button`, from 4.7)
     - Event-scoped metrics: `seconds_on_step`, `total_seconds`
     - User-scoped dimensions: `diet`, `nutrition_focus`, `meals_per_day`
     - Data only fills in from when a definition is created, so add these first.
