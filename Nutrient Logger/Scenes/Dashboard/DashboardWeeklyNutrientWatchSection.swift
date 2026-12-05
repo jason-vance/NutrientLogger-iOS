@@ -66,6 +66,8 @@ struct DashboardWeeklyNutrientWatchSection: View {
     @State private var gapsClosedOffScreen: [DeficientNutrient] = []
     @State private var isVisible = false
     @State private var celebrations = 0
+    /// Whether the card's figures have been worked out at least once (see `body`).
+    @State private var hasLoaded = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -155,6 +157,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
             highNutrients = []
             balances = []
             balanceContributions = [:]
+            hasLoaded = true
             return
         }
 
@@ -190,6 +193,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
             highNutrients = results.highNutrients
             balances = results.balances
             balanceContributions = results.balanceContributions
+            hasLoaded = true
         }
     }
 
@@ -471,7 +475,14 @@ struct DashboardWeeklyNutrientWatchSection: View {
     var body: some View {
         Group {
             if !recentFoods.isEmpty {
-                if !hasAnyWatchItems {
+                if fixedPeriodTitle != nil && !hasLoaded {
+                    // Until the first figures are in there's nothing to watch, which reads as
+                    // "All nutrients on track". The dashboard's card has always started that way,
+                    // far down the page. A fixed period is opened to read this card, so it waits
+                    // for them. Something has to stand here meanwhile: the modifiers below start
+                    // the work, and they don't run on nothing.
+                    Color.clear.frame(height: 1)
+                } else if !hasAnyWatchItems {
                     OnTrackCard()
                 } else if subscriptionManager.isSubscribed || forceUnlocked {
                     WeeklyWatchCard()
