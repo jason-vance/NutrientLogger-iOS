@@ -119,25 +119,25 @@ struct DashboardView: View {
         NotificationCoordinator.reschedule(modelContext: modelContext)
     }
 
-    /// The month the January challenge starts in. A debug build can run it in the current month,
-    /// since January can't be waited for.
-    private var challengeMonth: Int {
+    /// The January challenge's days, if today is one of them. A debug build can run it now over
+    /// a stand-in period, since January can't be waited for.
+    private var challengePeriod: JanuaryChallenge.Period? {
         #if DEBUG
-        if previewsChallenge { return SimpleDate.today.month }
+        if previewsChallenge { return JanuaryChallenge.previewPeriod(containing: .today) }
         #endif
-        return JanuaryChallenge.month
+        return JanuaryChallenge.period(containing: .today)
     }
 
     /// Where the user stands in the January challenge (see `JanuaryChallenge`). Nil outside its
     /// days, which is most of the year and costs no pass over the log, and in App Store screenshots.
     private var challengeProgress: JanuaryChallenge.Progress? {
-        guard !DataController.isScreenshots else { return nil }
+        guard !DataController.isScreenshots, let period = challengePeriod else { return nil }
         return JanuaryChallenge.progress(
             consumedFoods,
             mealsPerDay: userService.currentUser.mealsPerDay,
+            in: period,
             today: .today,
-            lookDateRaw: challengeLookDateRaw,
-            month: challengeMonth
+            lookDateRaw: challengeLookDateRaw
         )
     }
 

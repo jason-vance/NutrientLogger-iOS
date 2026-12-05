@@ -70,14 +70,38 @@ struct JanuaryChallengeTests {
         #expect(JanuaryChallenge.period(containing: day(7, 4)) == nil)
     }
 
-    @Test func aDebugBuildCanRunItInAnotherMonth() {
-        let december = JanuaryChallenge.period(containing: day(12, 5, year: 2026), month: 12)
-        #expect(december == JanuaryChallenge.Period(
-            start: day(12, 1, year: 2026),
+    @Test func thePreviewRunsFromLastMonthThroughThisOne() {
+        #expect(JanuaryChallenge.previewPeriod(containing: day(12, 5, year: 2026)) == JanuaryChallenge.Period(
+            start: day(11, 1, year: 2026),
             lastStart: day(12, 31, year: 2026),
             end: day(1, 6),
             lastLook: day(1, 13)
         ))
+        // Last month can be last year's.
+        #expect(JanuaryChallenge.previewPeriod(containing: day(1, 3)) == JanuaryChallenge.Period(
+            start: day(12, 1, year: 2026),
+            lastStart: day(1, 31),
+            end: day(2, 6),
+            lastLook: day(2, 13)
+        ))
+    }
+
+    @Test func thePreviewHasRoomForSevenDaysEvenOnTheFirstOfAMonth() {
+        let today = day(12, 1, year: 2026)
+        let preview = JanuaryChallenge.previewPeriod(containing: today)
+        let nothingYet = JanuaryChallenge.progress([], mealsPerDay: .one, in: preview, today: today, lookDateRaw: 0)
+        #expect(nothingYet.status == .counting(fullDays: 0, isTodayFull: false))
+
+        let dates = (20...26).map { day(11, $0, year: 2026) }
+        let filledIn = JanuaryChallenge.progress(
+            dates.flatMap { fullDay($0) },
+            mealsPerDay: .threeOrMore,
+            in: preview,
+            today: today,
+            lookDateRaw: 0
+        )
+        #expect(filledIn.fullDays == dates)
+        #expect(filledIn.status == .lookReady)
     }
 
     // MARK: - Counting days
@@ -196,22 +220,32 @@ struct JanuaryChallengeTests {
 
     @Test func progressPutsThePeriodTheDaysAndTheStatusTogether() {
         let foods = fullDay(day(1, 2), day(1, 3))
-        let progress = JanuaryChallenge.progress(foods, mealsPerDay: .threeOrMore, today: day(1, 3), lookDateRaw: 0)
+        let progress = JanuaryChallenge.progress(
+            foods,
+            mealsPerDay: .threeOrMore,
+            in: january,
+            today: day(1, 3),
+            lookDateRaw: 0
+        )
         #expect(progress == JanuaryChallenge.Progress(
             period: january,
             fullDays: [day(1, 2), day(1, 3)],
             status: .counting(fullDays: 2, isTodayFull: true)
         ))
-        #expect(JanuaryChallenge.progress(foods, mealsPerDay: .threeOrMore, today: day(3, 1), lookDateRaw: 0) == nil)
     }
 
     @Test func progressStillFindsAFinishedWeekWhileTheLookWaits() {
         let dates = [day(1, 31)] + (1...6).map { day(2, $0) }
         // February 8 is past the last day that counts.
         let foods = dates.flatMap { fullDay($0) } + fullDay(day(2, 8))
-        let progress = JanuaryChallenge.progress(foods, mealsPerDay: .threeOrMore, today: day(2, 9), lookDateRaw: 0)
+        let progress = JanuaryChallenge.progress(
+            foods,
+            mealsPerDay: .threeOrMore,
+            in: january,
+            today: day(2, 9),
+            lookDateRaw: 0
+        )
         #expect(progress == JanuaryChallenge.Progress(period: january, fullDays: dates, status: .lookReady))
-        #expect(JanuaryChallenge.progress(foods, mealsPerDay: .threeOrMore, today: day(2, 14), lookDateRaw: 0) == nil)
     }
 
     // MARK: - Wording

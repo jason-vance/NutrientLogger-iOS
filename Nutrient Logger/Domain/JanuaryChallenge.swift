@@ -28,8 +28,8 @@ enum JanuaryChallenge {
     /// How far `january_challenge_day` has been sent (see `reportedRaw`).
     static let reportedKey = "januaryChallengeDaysReported"
 
-    /// Debug builds only: run the challenge in the current month, to try the card out when it
-    /// isn't January. Switched from the debug menu on the Profile tab.
+    /// Debug builds only: run the challenge now, to try the card out when it isn't January (see
+    /// `previewPeriod`). Switched from the debug menu on the Profile tab.
     static let debugPreviewKey = "debugJanuaryChallengePreview"
 
     /// The days one year's challenge covers.
@@ -48,14 +48,26 @@ enum JanuaryChallenge {
     }
 
     /// The challenge `today` falls in, if any.
-    ///
-    /// - Parameter month: January. A debug build passes the current month to try the card out.
-    static func period(containing today: SimpleDate, month: Int = month) -> Period? {
+    static func period(containing today: SimpleDate) -> Period? {
         guard let start = SimpleDate(year: today.year, month: month, day: 1) else { return nil }
-        let lastStart = SimpleDate.endOfMonth(containing: start)
-        let end = lastStart.adding(days: goal - 1)
-        let period = Period(start: start, lastStart: lastStart, end: end, lastLook: end.adding(days: goal))
+        let period = period(from: start, lastStart: .endOfMonth(containing: start))
         return period.contains(today) ? period : nil
+    }
+
+    /// Debug builds only: a period to try the card out in when it isn't January. It starts with
+    /// last month, so that there are always past days to fill in, and can be started through the
+    /// end of this one.
+    static func previewPeriod(containing today: SimpleDate) -> Period {
+        let thisMonth = SimpleDate.startOfMonth(containing: today)
+        return period(
+            from: .startOfMonth(containing: thisMonth.adding(days: -1)),
+            lastStart: .endOfMonth(containing: today)
+        )
+    }
+
+    private static func period(from start: SimpleDate, lastStart: SimpleDate) -> Period {
+        let end = lastStart.adding(days: goal - 1)
+        return Period(start: start, lastStart: lastStart, end: end, lastLook: end.adding(days: goal))
     }
 
     /// The challenge's days so far: the first `goal` days of `period`, none after `today`, that are
@@ -138,15 +150,14 @@ enum JanuaryChallenge {
         let status: Status
     }
 
-    /// Nil when `today` is outside the challenge's days.
+    /// - Parameter period: The challenge `today` falls in (see `period(containing:)`).
     static func progress(
         _ foods: [ConsumedFood],
         mealsPerDay: MealsPerDay,
+        in period: Period,
         today: SimpleDate,
-        lookDateRaw: Int,
-        month: Int = month
-    ) -> Progress? {
-        guard let period = period(containing: today, month: month) else { return nil }
+        lookDateRaw: Int
+    ) -> Progress {
         let fullDays = fullDays(foods, mealsPerDay: mealsPerDay, in: period, through: today)
         return Progress(
             period: period,

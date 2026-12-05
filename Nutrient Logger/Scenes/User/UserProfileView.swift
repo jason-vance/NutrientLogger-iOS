@@ -595,7 +595,7 @@ struct UserProfileView: View {
                 Button("Replay Onboarding") {
                     hasCompletedOnboarding = false
                 }
-                // January can't be waited for: this runs the challenge card in the current month.
+                // January can't be waited for: this runs the challenge card now.
                 Button(previewsJanuaryChallenge ? "Stop January Challenge Preview" : "Preview January Challenge") {
                     previewsJanuaryChallenge.toggle()
                 }
@@ -609,7 +609,7 @@ struct UserProfileView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Replay Onboarding keeps your logs, but finishing it re-sorts the Nutrition tab for the diet you pick. Preview January Challenge shows the January card on the Nutrition tab now, counting this month's full days, and Reset January Challenge brings back a look that's been used. Reset Streaks clears the daily logging and weekly body-measurement streaks from local storage and iCloud, so a reinstall won't bring them back.")
+                Text("Replay Onboarding keeps your logs, but finishing it re-sorts the Nutrition tab for the diet you pick. Preview January Challenge shows the January card on the Nutrition tab now, counting full days from the start of last month, and Reset January Challenge brings back a look that's been used. Reset Streaks clears the daily logging and weekly body-measurement streaks from local storage and iCloud, so a reinstall won't bring them back.")
             }
             #endif
     }
