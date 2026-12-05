@@ -33,6 +33,7 @@ enum NotificationCoordinator {
         ) ?? now
 
         let defaults = UserDefaults.standard
+        let user = (swinjectContainer~>UserService.self).currentUser
         let plan = NotificationPlanner.plan(
             now: now,
             loggedSinceNoonToday: todaysFoods.contains { $0.created >= noon },
@@ -46,7 +47,9 @@ enum NotificationCoordinator {
                 ?? NotificationSettings.defaultDailyReminderMinute,
             streakWarningEnabled: defaults.object(forKey: NotificationSettings.streakWarningEnabledKey) as? Bool
                 ?? NotificationSettings.defaultStreakWarningEnabled,
-            firstDay: firstDayProgress(todaysFoods: todaysFoods, today: today, now: now, calendar: calendar, modelContext: modelContext),
+            firstDay: firstDayProgress(
+                todaysFoods: todaysFoods, today: today, now: now, calendar: calendar, user: user, modelContext: modelContext
+            ),
             calendar: calendar
         )
 
@@ -54,7 +57,7 @@ enum NotificationCoordinator {
             ?? NotificationSettings.defaultGapTipEnabled
         let gapTip = GapTip.fireDate(
             now: now,
-            isFullLoggingDay: FullLoggingDay.isComplete(todaysFoods, on: today),
+            isFullLoggingDay: FullLoggingDay.isComplete(todaysFoods, on: today, mealsPerDay: user.mealsPerDay),
             enabled: gapTipEnabled,
             calendar: calendar
         ).flatMap { fireDate in
@@ -72,11 +75,12 @@ enum NotificationCoordinator {
         today: SimpleDate,
         now: Date,
         calendar: Calendar,
+        user: User,
         modelContext: ModelContext
     ) -> NotificationPlanner.FirstDayProgress? {
         let defaults = UserDefaults.standard
         let hasHadFullDay = defaults.bool(forKey: FirstFullDayTiming.loggedKey)
-            || FullLoggingDay.isComplete(todaysFoods, on: today)
+            || FullLoggingDay.isComplete(todaysFoods, on: today, mealsPerDay: user.mealsPerDay)
         guard FirstDayReminder.applies(
             onboardingStartedAt: defaults.double(forKey: "onboardingStartedAt"),
             hasHadFullDay: hasHadFullDay,
@@ -87,13 +91,15 @@ enum NotificationCoordinator {
         let earlierFoods = (try? modelContext.fetch(FetchDescriptor<ConsumedFood>(
             predicate: #Predicate { $0.dateLogged < today }
         ))) ?? []
-        guard !FullLoggingDay.hasEarlierFullDay(earlierFoods, before: today) else { return nil }
+        guard !FullLoggingDay.hasEarlierFullDay(earlierFoods, before: today, mealsPerDay: user.mealsPerDay) else {
+            return nil
+        }
 
-        let userService: UserService = swinjectContainer~>UserService.self
         return .init(
             mealTimesLoggedToday: Set(todaysFoods.map(\.mealTime)),
             hasLoggedBefore: !earlierFoods.isEmpty,
-            diet: userService.currentUser.dietPreset
+            diet: user.dietPreset,
+            mealsPerDay: user.mealsPerDay
         )
     }
 

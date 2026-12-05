@@ -24,6 +24,7 @@ struct DashboardView: View {
     @Inject private var remoteDatabase: RemoteDatabase
     @Inject private var engagementAnalytics: EngagementAnalytics
     @Inject private var subscriptionAnalytics: SubscriptionAnalytics
+    @Inject private var userService: UserService
 
     @State private var date: SimpleDate = .today
     @State private var showDatePicker: Bool = false
@@ -84,6 +85,11 @@ struct DashboardView: View {
         !todaysFoods.isEmpty
     }
 
+    /// Whether today has every meal this user normally eats (see `FullLoggingDay`).
+    private var isTodayFull: Bool {
+        FullLoggingDay.isComplete(todaysFoods, on: .today, mealsPerDay: userService.currentUser.mealsPerDay)
+    }
+
     private func updateLoggingStreak() {
         let store = LoggingStreakStore()
         let previousCount = loggingStreakCount
@@ -101,7 +107,7 @@ struct DashboardView: View {
 
     /// Returns true when the paywall was shown.
     private func checkAutoMarketingPrompt() -> Bool {
-        let isFullDay = FullLoggingDay.isComplete(todaysFoods, on: .today)
+        let isFullDay = isTodayFull
         let lastShown = SimpleDate(rawValue: UInt32(lastAutoMarketingPromptDateRaw))
 
         guard AutoMarketingPromptTrigger.shouldShow(
@@ -120,7 +126,7 @@ struct DashboardView: View {
     private func checkReviewRequest() {
         guard ReviewRequestTrigger.shouldRequest(
             streakCount: loggingStreakCount,
-            isFullLoggingDay: FullLoggingDay.isComplete(todaysFoods, on: .today),
+            isFullLoggingDay: isTodayFull,
             lastRequestedDate: SimpleDate(rawValue: UInt32(lastReviewRequestDateRaw)),
             hasOptedOut: hasOptedOutOfReviewRequests
         ) else { return }
@@ -170,7 +176,7 @@ struct DashboardView: View {
 
     private func checkFirstDayRecap() -> Bool {
         guard FirstDayRecapTrigger.shouldShow(
-            isFullLoggingDay: FullLoggingDay.isComplete(todaysFoods, on: .today),
+            isFullLoggingDay: isTodayFull,
             hasShownBefore: hasShownFirstDayRecap
         ) else { return false }
 
@@ -192,10 +198,12 @@ struct DashboardView: View {
 
     /// Logs `first_full_day_logged` once, on the user's first-ever full day.
     private func checkFirstFullDay() {
-        guard !hasLoggedFirstFullDay, FullLoggingDay.isComplete(todaysFoods, on: .today) else { return }
+        guard !hasLoggedFirstFullDay, isTodayFull else { return }
         hasLoggedFirstFullDay = true
         // Someone who had full days before this was measured isn't a new user's first day.
-        guard !FullLoggingDay.hasEarlierFullDay(consumedFoods, before: .today) else { return }
+        guard !FullLoggingDay.hasEarlierFullDay(
+            consumedFoods, before: .today, mealsPerDay: userService.currentUser.mealsPerDay
+        ) else { return }
         let now = Date.now
         engagementAnalytics.firstFullDayLogged(
             minutesSinceOnboarding: FirstFullDayTiming.minutes(onboardingStartedAt: onboardingStartedAt, now: now),
@@ -336,6 +344,7 @@ struct DashboardView: View {
             OnboardingPersonalizationView(
                 diet: .constant(ScreenshotScene.diet ?? .carnivore),
                 concern: .constant(.generalHealth),
+                mealsPerDay: .constant(.default),
                 onContinue: {}
             )
         }

@@ -51,6 +51,18 @@ struct OnboardingFunnelAnalyticsTests {
         #expect(engine.userProperties["nutrition_focus"] == "generalHealth")
     }
 
+    @Test func mealsPerDayIsAnEventAndAUserProperty() {
+        analytics.mealsPerDaySelected(2, source: "onboarding")
+        #expect(lastEvent()?.name == "meals_per_day_selected")
+        #expect(lastEvent()?.parameters["meals_per_day"] as? Int == 2)
+        #expect(lastEvent()?.parameters["source"] as? String == "onboarding")
+        #expect(engine.userProperties["meals_per_day"] == "2")
+
+        analytics.mealsPerDaySelected(1, source: "settings")
+        #expect(lastEvent()?.parameters["source"] as? String == "settings")
+        #expect(engine.userProperties["meals_per_day"] == "1")
+    }
+
     @Test func onboardingPaywallHasItsOwnTrigger() {
         analytics.paywallShown(trigger: .onboarding)
         #expect(lastEvent()?.parameters["trigger"] as? String == "onboarding")

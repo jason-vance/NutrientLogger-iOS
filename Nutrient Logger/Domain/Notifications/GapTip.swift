@@ -15,8 +15,8 @@ enum GapTip {
     static let hour = 9
     static let title = "Yesterday's nutrient gap"
 
-    /// Tomorrow at `hour`, but only after a full day (breakfast, lunch and dinner), so the gap
-    /// isn't just a meal that hasn't been logged yet.
+    /// Tomorrow at `hour`, but only after a full day (every meal the user normally eats, see
+    /// `FullLoggingDay`), so the gap isn't just a meal that hasn't been logged yet.
     static func fireDate(now: Date, isFullLoggingDay: Bool, enabled: Bool, calendar: Calendar = .current) -> Date? {
         guard enabled, isFullLoggingDay,
               let tomorrow = calendar.date(byAdding: .day, value: 1, to: now)

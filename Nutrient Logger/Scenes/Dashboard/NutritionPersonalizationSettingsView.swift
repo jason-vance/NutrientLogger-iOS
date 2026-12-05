@@ -14,6 +14,9 @@ import SwinjectAutoregistration
 /// simply changed their mind) get tailored. Reuses `NutritionPersonalizationApplier`: it applies
 /// without clobbering a group the user has already arranged by hand, unless they explicitly choose to
 /// reset that group to the suggested order.
+///
+/// Also holds the meals-a-day question, which decides when a day of logging counts as full. It has
+/// nothing to do with the dashboard's order, so it saves as soon as it's answered.
 struct NutritionPersonalizationSettingsView: View {
 
     @Environment(\.dismiss) private var dismiss
@@ -23,6 +26,7 @@ struct NutritionPersonalizationSettingsView: View {
 
     @State private var diet: NutritionDietPreset = .default
     @State private var concern: NutritionConcern = .default
+    @State private var mealsPerDay: MealsPerDay = .default
     @State private var didLoad = false
     @State private var showResetConfirmation = false
 
@@ -40,6 +44,15 @@ struct NutritionPersonalizationSettingsView: View {
         let user = userService.currentUser
         diet = user.dietPreset ?? .default
         concern = user.nutritionConcern ?? .default
+        mealsPerDay = user.mealsPerDay
+    }
+
+    private func saveMealsPerDay(_ newValue: MealsPerDay) {
+        var user = userService.currentUser
+        guard user.mealsPerDay != newValue else { return }  // just loaded, nothing changed
+        user.mealsPerDay = newValue
+        engagementAnalytics.mealsPerDaySelected(newValue.rawValue, source: "settings")
+        Task { try? await userService.save(user: user) }
     }
 
     private func apply(replacingExisting: Bool) {
@@ -50,6 +63,7 @@ struct NutritionPersonalizationSettingsView: View {
         var user = userService.currentUser
         user.dietPreset = diet
         user.nutritionConcern = concern
+        user.mealsPerDay = mealsPerDay
         Task { try? await userService.save(user: user) }
 
         dismiss()
@@ -113,10 +127,26 @@ struct NutritionPersonalizationSettingsView: View {
                     }
                 }
             }
+
+            Section {
+                ChoiceQuestion(
+                    title: "Meals a day",
+                    options: MealsPerDay.allCases,
+                    label: \.label,
+                    selection: $mealsPerDay,
+                    note: mealsPerDay.reflectBack
+                )
+                .padding(.vertical, 6)
+            } header: {
+                Text("A Full Day")
+            } footer: {
+                Text("Saved as soon as you pick. The Morning Nutrient Tip goes out after a full day.")
+            }
         }
         .navigationTitle("Personalize")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: loadIfNeeded)
+        .onChange(of: mealsPerDay) { _, newValue in saveMealsPerDay(newValue) }
         .confirmationDialog(
             "Reset to suggested order?",
             isPresented: $showResetConfirmation,

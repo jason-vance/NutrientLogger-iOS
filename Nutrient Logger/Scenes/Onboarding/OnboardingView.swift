@@ -24,6 +24,7 @@ struct OnboardingView: View {
     @State private var navigatingBackward = false
     @State private var selectedDiet: NutritionDietPreset = .default
     @State private var selectedConcern: NutritionConcern = .default
+    @State private var selectedMealsPerDay: MealsPerDay = .default
     /// When the current step came on screen, for time-per-step.
     @State private var stepStartedAt: Date = .now
 
@@ -133,6 +134,7 @@ struct OnboardingView: View {
             OnboardingPersonalizationView(
                 diet: $selectedDiet,
                 concern: $selectedConcern,
+                mealsPerDay: $selectedMealsPerDay,
                 onContinue: advance
             )
             .transition(stepTransition)

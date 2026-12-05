@@ -157,7 +157,8 @@ struct NotificationPlannerTests {
         loggedSinceNoonToday: Bool,
         mealTimes: Set<MealTime>,
         hasLoggedBefore: Bool = false,
-        enabled: Bool = true
+        enabled: Bool = true,
+        mealsPerDay: MealsPerDay = .threeOrMore
     ) -> NotificationPlanner.Plan {
         NotificationPlanner.plan(
             now: now,
@@ -167,7 +168,12 @@ struct NotificationPlannerTests {
             dailyReminderEnabled: enabled,
             dailyReminderHour: 20,
             dailyReminderMinute: 0,
-            firstDay: .init(mealTimesLoggedToday: mealTimes, hasLoggedBefore: hasLoggedBefore, diet: .carnivore)
+            firstDay: .init(
+                mealTimesLoggedToday: mealTimes,
+                hasLoggedBefore: hasLoggedBefore,
+                diet: .carnivore,
+                mealsPerDay: mealsPerDay
+            )
         )
     }
 
@@ -183,6 +189,36 @@ struct NotificationPlannerTests {
         let plan = firstDayPlan(now: afternoon, loggedSinceNoonToday: true, mealTimes: [.breakfast, .lunch, .dinner])
 
         #expect(plan.dailyReminderFireDate == nil)
+    }
+
+    @Test func testNoFirstDayReminderOnceATwoMealDayIsFull() throws {
+        let twoMeals: Set<MealTime> = [.lunch, .dinner]
+
+        #expect(firstDayPlan(now: afternoon, loggedSinceNoonToday: true, mealTimes: twoMeals, mealsPerDay: .two).dailyReminderFireDate == nil)
+        // The same two meals leave a three-meal day short of breakfast.
+        #expect(firstDayPlan(now: afternoon, loggedSinceNoonToday: true, mealTimes: twoMeals).dailyReminderFireDate == reminderTime8pm)
+    }
+
+    @Test func testNoFirstDayReminderOnceAOneMealDayIsFull() throws {
+        let plan = firstDayPlan(now: afternoon, loggedSinceNoonToday: true, mealTimes: [.afternoonSnack], mealsPerDay: .one)
+
+        #expect(plan.dailyReminderFireDate == nil)
+    }
+
+    @Test func testFirstDayReminderForATwoMealDayAsksForTheSecondMeal() throws {
+        let plan = firstDayPlan(now: afternoon, loggedSinceNoonToday: true, mealTimes: [.lunch], mealsPerDay: .two)
+
+        #expect(plan.dailyReminderFireDate == reminderTime8pm)
+        #expect(plan.dailyReminderMessage.title == "One meal to go")
+        #expect(plan.dailyReminderMessage.body == "Log your second meal to see which vitamins and minerals your carnivore day is short on.")
+    }
+
+    @Test func testFirstDayReminderPastReminderTimeIsWordedForAOneMealTomorrow() throws {
+        let plan = firstDayPlan(now: lateNight, loggedSinceNoonToday: false, mealTimes: [], hasLoggedBefore: true, mealsPerDay: .one)
+
+        #expect(plan.dailyReminderFireDate == reminderTime8pmTomorrow)
+        #expect(plan.dailyReminderMessage.title == "One meal shows your gaps")
+        #expect(plan.dailyReminderMessage.body == "Log today's meal to see which vitamins and minerals your carnivore day is short on.")
     }
 
     @Test func testFirstDayReminderPastReminderTimeIsWordedForTomorrow() throws {

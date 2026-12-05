@@ -39,6 +39,8 @@ enum NotificationPlanner {
         /// Whether anything was logged on an earlier day.
         var hasLoggedBefore: Bool
         var diet: NutritionDietPreset?
+        /// How many meals make a full day for this user.
+        var mealsPerDay: MealsPerDay = .default
     }
 
     /// The streak must exceed this many days before a "streak at risk" notification is relevant.
@@ -137,12 +139,16 @@ enum NotificationPlanner {
         else { return nil }
 
         if now < reminderTimeToday {
-            let todayIsFull = FullLoggingDay.requiredMealTimes.allSatisfy(progress.mealTimesLoggedToday.contains)
+            let todayIsFull = FullLoggingDay.isComplete(
+                mealTimes: progress.mealTimesLoggedToday,
+                mealsPerDay: progress.mealsPerDay
+            )
             guard !todayIsFull else { return nil }
             return (reminderTimeToday, FirstDayReminder.message(
                 mealTimesLogged: progress.mealTimesLoggedToday,
                 hasLoggedBefore: progress.hasLoggedBefore,
-                diet: progress.diet
+                diet: progress.diet,
+                mealsPerDay: progress.mealsPerDay
             ))
         }
 
@@ -150,7 +156,8 @@ enum NotificationPlanner {
         return (tomorrow, FirstDayReminder.message(
             mealTimesLogged: [],
             hasLoggedBefore: progress.hasLoggedBefore || !progress.mealTimesLoggedToday.isEmpty,
-            diet: progress.diet
+            diet: progress.diet,
+            mealsPerDay: progress.mealsPerDay
         ))
     }
 

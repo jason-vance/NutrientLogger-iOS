@@ -27,12 +27,15 @@ struct User: Codable {
     /// (deficiency insights, future diet "modes") beyond the one-time nutrient reordering they drive.
     public var dietPreset: NutritionDietPreset? = nil
     public var nutritionConcern: NutritionConcern? = nil
+    /// How many meals make a full day of logging for this user (see `FullLoggingDay`). Three for
+    /// anyone who was never asked.
+    public var mealsPerDay: MealsPerDay = .default
 
     enum CodingKeys: String, CodingKey {
         case gender, birthdate, heightCm
         case calorieGoal, carbsGoalGrams, fatGoalGrams, proteinGoalGrams, waterGoalGrams
         case micronutrientGoals, micronutrientUpperLimits
-        case dietPreset, nutritionConcern
+        case dietPreset, nutritionConcern, mealsPerDay
     }
 
     init(
@@ -47,7 +50,8 @@ struct User: Codable {
         micronutrientGoals: [String: Double] = [:],
         micronutrientUpperLimits: [String: Double] = [:],
         dietPreset: NutritionDietPreset? = nil,
-        nutritionConcern: NutritionConcern? = nil
+        nutritionConcern: NutritionConcern? = nil,
+        mealsPerDay: MealsPerDay = .default
     ) {
         self.gender = gender
         self.birthdate = birthdate
@@ -61,6 +65,7 @@ struct User: Codable {
         self.micronutrientUpperLimits = micronutrientUpperLimits
         self.dietPreset = dietPreset
         self.nutritionConcern = nutritionConcern
+        self.mealsPerDay = mealsPerDay
     }
 
     init(from decoder: Decoder) throws {
@@ -77,6 +82,7 @@ struct User: Codable {
         micronutrientUpperLimits = try container.decodeIfPresent([String: Double].self, forKey: .micronutrientUpperLimits) ?? [:]
         dietPreset = try container.decodeIfPresent(NutritionDietPreset.self, forKey: .dietPreset)
         nutritionConcern = try container.decodeIfPresent(NutritionConcern.self, forKey: .nutritionConcern)
+        mealsPerDay = try container.decodeIfPresent(MealsPerDay.self, forKey: .mealsPerDay) ?? .default
     }
 
     public func getUserAge() -> TimeInterval? {

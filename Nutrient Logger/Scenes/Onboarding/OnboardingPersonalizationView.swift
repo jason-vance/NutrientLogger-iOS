@@ -8,14 +8,16 @@
 import SwiftUI
 import SwinjectAutoregistration
 
-/// Onboarding step that asks two quick questions — the user's diet and their main focus — and uses
-/// the answers to reorder the Nutrition tab so the nutrients that matter to them sit up top. Both
-/// default to a neutral option, so a user can continue without changing anything.
+/// Onboarding step that asks three quick questions. The user's diet and main focus reorder the
+/// Nutrition tab so the nutrients that matter to them sit up top; how many meals they eat decides
+/// when a day of logging counts as full (see `FullLoggingDay`). Each defaults to a neutral option,
+/// so a user can continue without changing anything.
 struct OnboardingPersonalizationView: View {
 
     // Owned by OnboardingView so the selection survives going back and forth between steps.
     @Binding var diet: NutritionDietPreset
     @Binding var concern: NutritionConcern
+    @Binding var mealsPerDay: MealsPerDay
     let onContinue: () -> Void
 
     @Inject private var engagementAnalytics: EngagementAnalytics
@@ -24,11 +26,13 @@ struct OnboardingPersonalizationView: View {
     private func continueAction() {
         NutritionPersonalizationApplier.standard().apply(diet: diet, concern: concern, replacingExisting: true)
         engagementAnalytics.onboardingPersonalizationSelected(diet: diet.rawValue, concern: concern.rawValue)
+        engagementAnalytics.mealsPerDaySelected(mealsPerDay.rawValue, source: "onboarding")
 
         // Persist the answers for later reuse; fire-and-forget so the flow stays snappy.
         var user = userService.currentUser
         user.dietPreset = diet
         user.nutritionConcern = concern
+        user.mealsPerDay = mealsPerDay
         Task { try? await userService.save(user: user) }
 
         onContinue()
@@ -57,7 +61,7 @@ struct OnboardingPersonalizationView: View {
                         .foregroundStyle(.primary)
                         .padding(.horizontal, 32)
 
-                    Text("Two quick taps and we'll put the nutrients that matter most to you at the top of your dashboard.")
+                    Text("A few quick taps and we'll put the nutrients that matter most to you at the top of your dashboard.")
                         .font(.body)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.secondary)
@@ -72,6 +76,17 @@ struct OnboardingPersonalizationView: View {
                             label: \.label,
                             selection: $diet,
                             note: diet.reflectBack
+                        )
+                        .padding()
+                        Divider().padding(.horizontal)
+                        // Second, so it's on screen without much scrolling: it decides whether a
+                        // one- or two-meal eater can ever finish a day.
+                        ChoiceQuestion(
+                            title: "How many meals a day?",
+                            options: MealsPerDay.allCases,
+                            label: \.label,
+                            selection: $mealsPerDay,
+                            note: mealsPerDay.reflectBack
                         )
                         .padding()
                         Divider().padding(.horizontal)
@@ -94,7 +109,7 @@ struct OnboardingPersonalizationView: View {
             // Reads back the answers, so the button says what it'll set up.
             LogActionButton(
                 title: "Let's see it in action",
-                detail: "\(diet.label) · \(concern.label)",
+                detail: "\(diet.label) · \(mealsPerDay.readBack) · \(concern.label)",
                 isEnabled: true,
                 action: continueAction
             )
@@ -110,6 +125,11 @@ struct OnboardingPersonalizationView: View {
 
     ZStack {
         Color(.systemBackground).ignoresSafeArea()
-        OnboardingPersonalizationView(diet: .constant(.default), concern: .constant(.default), onContinue: {})
+        OnboardingPersonalizationView(
+            diet: .constant(.default),
+            concern: .constant(.default),
+            mealsPerDay: .constant(.default),
+            onContinue: {}
+        )
     }
 }

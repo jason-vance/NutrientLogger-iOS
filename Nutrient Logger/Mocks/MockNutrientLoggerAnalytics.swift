@@ -31,6 +31,7 @@ class MockEngagementAnalytics: EngagementAnalytics {
     func onboardingPersonalizationSelected(diet: String, concern: String) {}
     func onboardingFoodBreakdownViewed(diet: String) {}
     func settingsPersonalizationUpdated(diet: String, concern: String) {}
+    func mealsPerDaySelected(_ mealsPerDay: Int, source: String) {}
     func onboardingCompleted(totalSeconds: Int, diet: String, concern: String, subscribed: Bool) {}
     func customFoodCreated() {}
     func customFoodEdited() {}

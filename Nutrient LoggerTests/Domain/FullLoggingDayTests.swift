@@ -32,7 +32,7 @@ struct FullLoggingDayTests {
             food(mealTime: .dinner, dateLogged: today),
         ]
 
-        #expect(FullLoggingDay.isComplete(foods, on: today))
+        #expect(FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .threeOrMore))
     }
 
     @Test func testIsNotCompleteWhenAMealTimeIsMissing() throws {
@@ -41,7 +41,7 @@ struct FullLoggingDayTests {
             food(mealTime: .lunch, dateLogged: today),
         ]
 
-        #expect(!FullLoggingDay.isComplete(foods, on: today))
+        #expect(!FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .threeOrMore))
     }
 
     @Test func testSnacksDoNotCountTowardCompletion() throws {
@@ -53,7 +53,7 @@ struct FullLoggingDayTests {
             food(mealTime: .eveningSnack, dateLogged: today),
         ]
 
-        #expect(!FullLoggingDay.isComplete(foods, on: today))
+        #expect(!FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .threeOrMore))
     }
 
     @Test func testOnlyCountsFoodsLoggedOnTheGivenDate() throws {
@@ -63,11 +63,94 @@ struct FullLoggingDayTests {
             food(mealTime: .dinner, dateLogged: yesterday),
         ]
 
-        #expect(!FullLoggingDay.isComplete(foods, on: today))
+        #expect(!FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .threeOrMore))
     }
 
     @Test func testEmptyFoodsIsNotComplete() throws {
-        #expect(!FullLoggingDay.isComplete([], on: today))
+        for mealsPerDay in MealsPerDay.allCases {
+            #expect(!FullLoggingDay.isComplete([], on: today, mealsPerDay: mealsPerDay))
+        }
+    }
+
+    // MARK: - One and two meals a day
+
+    @Test func testOneMealADayIsCompleteAfterAnyMeal() throws {
+        #expect(FullLoggingDay.isComplete([food(mealTime: .dinner, dateLogged: today)], on: today, mealsPerDay: .one))
+    }
+
+    @Test func testOneMealADayCountsAMealFiledUnderASnack() throws {
+        // A 3 pm meal is filed under Afternoon Snack unless the user changes it.
+        let foods = [food(mealTime: .afternoonSnack, dateLogged: today)]
+
+        #expect(FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .one))
+        #expect(!FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .two))
+    }
+
+    @Test func testTwoMealsADayNeedsTwoMealTimes() throws {
+        let foods = [
+            food(mealTime: .lunch, dateLogged: today),
+            food(mealTime: .dinner, dateLogged: today),
+        ]
+
+        #expect(FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .two))
+        #expect(!FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .threeOrMore))
+    }
+
+    @Test func testTwoFoodsInOneMealTimeAreOneMeal() throws {
+        let foods = [
+            food(mealTime: .dinner, dateLogged: today),
+            food(mealTime: .dinner, dateLogged: today),
+        ]
+
+        #expect(!FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .two))
+    }
+
+    @Test func testTwoMealsADayIgnoresOtherDays() throws {
+        let foods = [
+            food(mealTime: .lunch, dateLogged: today),
+            food(mealTime: .dinner, dateLogged: yesterday),
+        ]
+
+        #expect(!FullLoggingDay.isComplete(foods, on: today, mealsPerDay: .two))
+    }
+
+    @Test func testMealTimesAloneDecideCompletion() throws {
+        #expect(FullLoggingDay.isComplete(mealTimes: [.none], mealsPerDay: .one))
+        #expect(FullLoggingDay.isComplete(mealTimes: [.breakfast, .eveningSnack], mealsPerDay: .two))
+        #expect(!FullLoggingDay.isComplete(mealTimes: [.breakfast, .eveningSnack], mealsPerDay: .threeOrMore))
+        #expect(FullLoggingDay.isComplete(mealTimes: [.breakfast, .lunch, .dinner, .morningSnack], mealsPerDay: .threeOrMore))
+    }
+}
+
+struct MealsPerDayTests {
+
+    @Test func threeMealsIsTheDefault() {
+        #expect(MealsPerDay.default == .threeOrMore)
+        #expect(User().mealsPerDay == .threeOrMore)
+    }
+
+    @Test func rawValuesAreTheMealCounts() {
+        #expect(MealsPerDay.allCases.map(\.rawValue) == [1, 2, 3])
+        #expect(MealsPerDay.allCases.map(\.label) == ["1", "2", "3 or more"])
+        #expect(MealsPerDay.allCases.map(\.readBack) == ["1 meal", "2 meals", "3+ meals"])
+    }
+
+    @Test func aUserSavedBeforeTheQuestionExistedEatsThreeMeals() throws {
+        let saved = Data(#"{"gender":"male","micronutrientGoals":{}}"#.utf8)
+
+        let user = try JSONDecoder().decode(User.self, from: saved)
+
+        #expect(user.mealsPerDay == .threeOrMore)
+    }
+
+    @Test func theAnswerSurvivesSavingAndLoading() throws {
+        var user = User.sample
+        user.mealsPerDay = .one
+
+        let loaded = try JSONDecoder().decode(User.self, from: JSONEncoder().encode(user))
+
+        #expect(loaded.mealsPerDay == .one)
+        #expect(loaded == user)
     }
 }
 
@@ -83,9 +166,22 @@ struct FirstFullDayTests {
     @Test func findsAnEarlierFullDay() {
         let thursday = friday.adding(days: -1)
         let full = [food(thursday, .breakfast), food(thursday, .lunch), food(thursday, .dinner)]
-        #expect(FullLoggingDay.hasEarlierFullDay(full, before: friday))
-        #expect(!FullLoggingDay.hasEarlierFullDay(full, before: thursday))
-        #expect(!FullLoggingDay.hasEarlierFullDay(Array(full.prefix(2)), before: friday))
+        #expect(FullLoggingDay.hasEarlierFullDay(full, before: friday, mealsPerDay: .threeOrMore))
+        #expect(!FullLoggingDay.hasEarlierFullDay(full, before: thursday, mealsPerDay: .threeOrMore))
+        #expect(!FullLoggingDay.hasEarlierFullDay(Array(full.prefix(2)), before: friday, mealsPerDay: .threeOrMore))
+    }
+
+    @Test func anEarlierDayIsFullByTheUsersOwnMealCount() {
+        let thursday = friday.adding(days: -1)
+        let oneMeal = [food(thursday, .dinner)]
+        #expect(FullLoggingDay.hasEarlierFullDay(oneMeal, before: friday, mealsPerDay: .one))
+        #expect(!FullLoggingDay.hasEarlierFullDay(oneMeal, before: friday, mealsPerDay: .two))
+        #expect(!FullLoggingDay.hasEarlierFullDay(oneMeal, before: thursday, mealsPerDay: .one))
+
+        // One meal on each of two days is never a two-meal day.
+        let wednesday = friday.adding(days: -2)
+        let spread = [food(wednesday, .lunch), food(thursday, .dinner)]
+        #expect(!FullLoggingDay.hasEarlierFullDay(spread, before: friday, mealsPerDay: .two))
     }
 
     @Test func timesFromOnboardingStart() {

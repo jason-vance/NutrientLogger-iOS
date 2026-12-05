@@ -21,18 +21,21 @@ Before Nov 7 2026 there was no `food_breakdown` step, so `demo` was index 2 and 
 - `onboarding_step_completed` (`step_name`, `step_index`, `seconds_on_step`): the user moved on from a step.
 - `onboarding_step_back` (`step_name`, `step_index`): the user went back from this step.
 - `onboarding_personalization_selected` (`diet`, `concern`)
+- `meals_per_day_selected` (`meals_per_day` = 1, 2 or 3, `source` = `onboarding` or `settings`): the answer to "How many meals a day?" on the same step, or a change under Nutrition Settings → Diet & Focus (added in 4.7). 3 stands for "3 or more".
 - `onboarding_food_breakdown_viewed` (`diet`): each food tapped on the breakdown step. Which food isn't logged, since the privacy policy keeps food names out of analytics.
 - `paywall_shown` and `paywall_dismissed` with `trigger` = `onboarding`. Before Nov 7 2026 the onboarding paywall logged `smart_paywall`, mixed in with the in-app one, and skipping it logged nothing.
 - `onboarding_completed` (`total_seconds`, `diet`, `concern`, `subscribed` = 1 or 0)
 
 User properties `diet` and `nutrition_focus` are set when the diet question is answered (and again from Nutrition Settings), so every later event, including trial starts and purchases, can be split by diet.
 
+User property `meals_per_day` is set with them from 4.7. It decides what counts as a full day (one or two meal times with food, or breakfast, lunch and dinner for three), so split `first_full_day_logged` by it to see whether one- and two-meal users now reach their first full day. Users who were never asked have no value and are held to three meals.
+
 ## One-time setup in Firebase / GA4
 
 1. **Custom definitions** (GA4 Admin → Custom definitions):
-    - Event-scoped dimensions: `step_name`, `trigger`, `diet`, `concern`
+    - Event-scoped dimensions: `step_name`, `trigger`, `diet`, `concern`, `meals_per_day`, `source`
     - Event-scoped metrics: `seconds_on_step`, `total_seconds`
-    - User-scoped dimensions: `diet`, `nutrition_focus`
+    - User-scoped dimensions: `diet`, `nutrition_focus`, `meals_per_day`
     - Data only fills in from when a definition is created, so add these first.
 2. **Funnel** (Explore → Funnel exploration), open funnel off:
     1. `onboarding_step_viewed` where `step_name` = `hero`

@@ -97,7 +97,7 @@ enum FirstDayRecapTrigger {
 
     static let hasShownKey = "firstDayRecapShown"
 
-    /// Shows once, on the first day the user logs breakfast, lunch and dinner (see `FullLoggingDay`).
+    /// Shows once, on the first day the user logs every meal they normally eat (see `FullLoggingDay`).
     static func shouldShow(isFullLoggingDay: Bool, hasShownBefore: Bool) -> Bool {
         isFullLoggingDay && !hasShownBefore
     }

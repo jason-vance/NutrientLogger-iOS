@@ -65,6 +65,7 @@ protocol EngagementAnalytics {
     func onboardingPersonalizationSelected(diet: String, concern: String)
     func onboardingFoodBreakdownViewed(diet: String)
     func settingsPersonalizationUpdated(diet: String, concern: String)
+    func mealsPerDaySelected(_ mealsPerDay: Int, source: String)
     func onboardingCompleted(totalSeconds: Int, diet: String, concern: String, subscribed: Bool)
     func customFoodCreated()
     func customFoodEdited()
@@ -436,6 +437,9 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
     private let parameterSubscribed = "subscribed"
     private let userPropertyDiet = "diet"
     private let userPropertyFocus = "nutrition_focus"
+    private let eventMealsPerDaySelected = "meals_per_day_selected"
+    private let userPropertyMealsPerDay = "meals_per_day"
+    private let parameterMealsPerDay = "meals_per_day"
     private let parameterStepName = "step_name"
     private let parameterStepIndex = "step_index"
     private let parameterDiet = "diet"
@@ -493,6 +497,16 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
         setPersonalizationUserProperties(diet: diet, concern: concern)
     }
 
+    /// How many meals make a full day for this user, answered in onboarding or changed in Nutrition
+    /// Settings (`source`). Also a user property, so `first_full_day_logged` can be split by it.
+    public func mealsPerDaySelected(_ mealsPerDay: Int, source: String) {
+        analytics.log(event: eventMealsPerDaySelected, parameters: [
+            parameterMealsPerDay: mealsPerDay,
+            parameterSource: source,
+        ])
+        analytics.setUserProperty(String(mealsPerDay), forName: userPropertyMealsPerDay)
+    }
+
     public func onboardingCompleted(totalSeconds: Int, diet: String, concern: String, subscribed: Bool) {
         analytics.log(event: eventOnboardingCompleted, parameters: [
             parameterTotalSeconds: totalSeconds,
@@ -543,8 +557,9 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
         ])
     }
 
-    /// The user's first day with breakfast, lunch and dinner logged. `minutesSinceOnboarding` and
-    /// `dayNumber` (1 = the day onboarding started) are -1 when onboarding's start wasn't recorded.
+    /// The user's first full day: every meal they normally eat, logged (see `FullLoggingDay`).
+    /// `minutesSinceOnboarding` and `dayNumber` (1 = the day onboarding started) are -1 when
+    /// onboarding's start wasn't recorded.
     public func firstFullDayLogged(minutesSinceOnboarding: Int?, dayNumber: Int?, foodCount: Int) {
         analytics.log(event: eventFirstFullDayLogged, parameters: [
             "minutes_since_onboarding": minutesSinceOnboarding ?? -1,

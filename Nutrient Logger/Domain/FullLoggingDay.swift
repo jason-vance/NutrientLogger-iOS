@@ -7,30 +7,81 @@
 
 import Foundation
 
+/// How many meals the user eats on a normal day, asked during onboarding and changeable in
+/// Nutrition Settings. Decides when a day of logging counts as full (see `FullLoggingDay`).
+enum MealsPerDay: Int, CaseIterable, Identifiable, Codable, Sendable {
+    case one = 1
+    case two = 2
+    case threeOrMore = 3
+
+    var id: Int { rawValue }
+
+    /// Three meals, which is also the rule everyone had before the question existed.
+    static let `default`: MealsPerDay = .threeOrMore
+
+    /// Short label on the answer's pill.
+    var label: String {
+        switch self {
+        case .one: "1"
+        case .two: "2"
+        case .threeOrMore: "3 or more"
+        }
+    }
+
+    /// The answer as the onboarding button reads it back, next to the diet and focus.
+    var readBack: String {
+        switch self {
+        case .one: "1 meal"
+        case .two: "2 meals"
+        case .threeOrMore: "3+ meals"
+        }
+    }
+
+    /// One-line "we heard you" copy shown under the question.
+    var reflectBack: String {
+        switch self {
+        case .one: "One meal is a full day here. Log it and we'll show what the day ran short on."
+        case .two: "Two meals make a full day here. Log both and we'll show what the day ran short on."
+        case .threeOrMore: "Breakfast, lunch and dinner make a full day. Log all three and we'll show what it ran short on."
+        }
+    }
+}
+
 enum FullLoggingDay {
 
-    /// The meal times that must each have at least one logged food for a day to count as "full."
+    /// The meal times a three-meal day needs food in. Snacks don't count toward it.
     static let requiredMealTimes: [MealTime] = [.breakfast, .lunch, .dinner]
 
-    /// Returns whether `foods` includes at least one entry for `date` in each of `requiredMealTimes`.
-    static func isComplete(_ foods: [ConsumedFood], on date: SimpleDate) -> Bool {
+    /// Whether a day with food logged under `mealTimes` is full for someone who eats `mealsPerDay`
+    /// meals.
+    ///
+    /// Someone who eats once or twice a day needs that many meal times with food, whichever they
+    /// are: a meal logged at 3 pm is filed under Afternoon Snack by default. Three meals keeps the
+    /// original rule of breakfast, lunch and dinner.
+    static func isComplete(mealTimes: Set<MealTime>, mealsPerDay: MealsPerDay) -> Bool {
+        switch mealsPerDay {
+        case .one, .two: mealTimes.count >= mealsPerDay.rawValue
+        case .threeOrMore: requiredMealTimes.allSatisfy(mealTimes.contains)
+        }
+    }
+
+    /// Whether the foods logged on `date` make it a full day.
+    static func isComplete(_ foods: [ConsumedFood], on date: SimpleDate, mealsPerDay: MealsPerDay) -> Bool {
         let loggedMealTimes = Set(
             foods
                 .filter { $0.dateLogged == date }
                 .map { $0.mealTime }
         )
 
-        return requiredMealTimes.allSatisfy { loggedMealTimes.contains($0) }
+        return isComplete(mealTimes: loggedMealTimes, mealsPerDay: mealsPerDay)
     }
 
     /// Whether any day before `date` was already full. Used to tell a user's very first full day
     /// from later ones, including for people who logged full days before this was measured.
-    static func hasEarlierFullDay(_ foods: [ConsumedFood], before date: SimpleDate) -> Bool {
+    static func hasEarlierFullDay(_ foods: [ConsumedFood], before date: SimpleDate, mealsPerDay: MealsPerDay) -> Bool {
         let mealTimesByDate = Dictionary(grouping: foods.filter { $0.dateLogged < date }, by: \.dateLogged)
             .mapValues { Set($0.map(\.mealTime)) }
-        return mealTimesByDate.values.contains { mealTimes in
-            requiredMealTimes.allSatisfy { mealTimes.contains($0) }
-        }
+        return mealTimesByDate.values.contains { isComplete(mealTimes: $0, mealsPerDay: mealsPerDay) }
     }
 }
 
