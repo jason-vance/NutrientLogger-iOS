@@ -102,6 +102,17 @@ struct DashboardWeeklyNutrientWatchSection: View {
         fixedPeriodTitle == nil ? WeeklyWatchWindow.summarySuffix(forDays: windowDays) : "on these days"
     }
 
+    /// Whether a nutrient's chip opens its trend chart. Not under a fixed period: a trend covers
+    /// the days up to today, not the card's days, and it's a Premium feature of its own that the
+    /// January challenge's free look doesn't hand out.
+    private var chipsOpenTrends: Bool { fixedPeriodTitle == nil }
+
+    /// The line under the title saying what can be tapped, if anything can.
+    private var tapHint: String? {
+        if chipsOpenTrends { return "Tap a nutrient for its trend, or a balance for the foods behind it" }
+        return balances.isEmpty ? nil : "Tap a balance for the foods behind it"
+    }
+
     private var user: User { userOverride ?? userService.currentUser.withReferenceAgeIfMissing }
 
     private var effectiveRatios: [NutrientRatio] {
@@ -559,20 +570,17 @@ struct DashboardWeeklyNutrientWatchSection: View {
                     .font(.subheadline.bold())
                 Spacer()
             }
-            Text("Tap a nutrient for its trend, or a balance for the foods behind it")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            if let tapHint {
+                Text(tapHint)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
 
             if !lowChips.isEmpty {
                 SubsectionLabel("Low", color: .orange)
                 FlowLayout(spacing: 6) {
                     ForEach(lowChips, id: \.deficiency.id) { deficiency, isClosed in
-                        NavigationLink {
-                            NutrientTrendView(
-                                nutrient: deficiency.nutrient,
-                                colorPalette: colorPalette(for: deficiency.id)
-                            )
-                        } label: {
+                        TrendChip(deficiency.nutrient, id: deficiency.id) {
                             if isClosed {
                                 ClosedGapChip(text: deficiency.name)
                             } else {
@@ -589,12 +597,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
                 SubsectionLabel("High", color: .red)
                 FlowLayout(spacing: 6) {
                     ForEach(highNutrients) { high in
-                        NavigationLink {
-                            NutrientTrendView(
-                                nutrient: high.nutrient,
-                                colorPalette: colorPalette(for: high.id)
-                            )
-                        } label: {
+                        TrendChip(high.nutrient, id: high.id) {
                             Chip(dotColor: .red, text: high.name)
                         }
                     }
@@ -619,6 +622,23 @@ struct DashboardWeeklyNutrientWatchSection: View {
         .inCard(backgroundColor: .orange)
         .sheet(item: $selectedBalance) { balance in
             BalanceInfoSheet(balance)
+        }
+    }
+
+    /// A nutrient's chip, which opens its trend chart where the card allows it (see `chipsOpenTrends`).
+    @ViewBuilder private func TrendChip<Content: View>(
+        _ nutrient: Nutrient,
+        id: String,
+        @ViewBuilder chip: () -> Content
+    ) -> some View {
+        if chipsOpenTrends {
+            NavigationLink {
+                NutrientTrendView(nutrient: nutrient, colorPalette: colorPalette(for: id))
+            } label: {
+                chip()
+            }
+        } else {
+            chip()
         }
     }
 
