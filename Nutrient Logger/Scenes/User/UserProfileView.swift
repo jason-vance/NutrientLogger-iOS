@@ -33,6 +33,7 @@ struct UserProfileView: View {
     #if DEBUG
     @State private var showDebugMenu: Bool = false
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding: Bool = true
+    @AppStorage(JanuaryChallenge.debugPreviewKey) private var previewsJanuaryChallenge: Bool = false
     #endif
 
     @Query private var consumedFoods: [ConsumedFood]
@@ -594,13 +595,21 @@ struct UserProfileView: View {
                 Button("Replay Onboarding") {
                     hasCompletedOnboarding = false
                 }
+                // January can't be waited for: this runs the challenge card in the current month.
+                Button(previewsJanuaryChallenge ? "Stop January Challenge Preview" : "Preview January Challenge") {
+                    previewsJanuaryChallenge.toggle()
+                }
+                Button("Reset January Challenge") {
+                    UserDefaults.standard.removeObject(forKey: JanuaryChallenge.lookDateKey)
+                    UserDefaults.standard.removeObject(forKey: JanuaryChallenge.reportedKey)
+                }
                 Button("Reset Streaks", role: .destructive) {
                     LoggingStreakStore().reset()
                     BodyMeasurementStreakStore().reset()
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Replay Onboarding keeps your logs, but finishing it re-sorts the Nutrition tab for the diet you pick. Reset Streaks clears the daily logging and weekly body-measurement streaks from local storage and iCloud, so a reinstall won't bring them back.")
+                Text("Replay Onboarding keeps your logs, but finishing it re-sorts the Nutrition tab for the diet you pick. Preview January Challenge shows the January card on the Nutrition tab now, counting this month's full days, and Reset January Challenge brings back a look that's been used. Reset Streaks clears the daily logging and weekly body-measurement streaks from local storage and iCloud, so a reinstall won't bring them back.")
             }
             #endif
     }

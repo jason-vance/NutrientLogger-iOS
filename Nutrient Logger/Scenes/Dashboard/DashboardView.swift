@@ -58,6 +58,12 @@ struct DashboardView: View {
     @AppStorage("onboardingStartedAt") private var onboardingStartedAt: Double = 0
     @AppStorage(FirstFullDayTiming.loggedKey) private var hasLoggedFirstFullDay: Bool = false
     @AppStorage(DoneForToday.dateKey) private var doneForTodayDateRaw: Int = 0
+    @AppStorage(JanuaryChallenge.lookDateKey) private var challengeLookDateRaw: Int = 0
+    @AppStorage(JanuaryChallenge.reportedKey) private var challengeReportedRaw: Int = 0
+    #if DEBUG
+    @AppStorage(JanuaryChallenge.debugPreviewKey) private var previewsChallenge: Bool = false
+    #endif
+    @State private var challengeLook: JanuaryChallengeLookRequest?
 
     private var isInDiscountWindow: Bool {
         guard onboardingStartedAt > 0 else { return false }
@@ -111,6 +117,56 @@ struct DashboardView: View {
         presentFirstDayRecap()
         // Today now earns tomorrow's nutrient tip, and the first-week reminder has done its job.
         NotificationCoordinator.reschedule(modelContext: modelContext)
+    }
+
+    /// The month the January challenge starts in. A debug build can run it in the current month,
+    /// since January can't be waited for.
+    private var challengeMonth: Int {
+        #if DEBUG
+        if previewsChallenge { return SimpleDate.today.month }
+        #endif
+        return JanuaryChallenge.month
+    }
+
+    /// Where the user stands in the January challenge (see `JanuaryChallenge`). Nil outside its
+    /// days, which is most of the year and costs no pass over the log, and in App Store screenshots.
+    private var challengeProgress: JanuaryChallenge.Progress? {
+        guard !DataController.isScreenshots else { return nil }
+        return JanuaryChallenge.progress(
+            consumedFoods,
+            mealsPerDay: userService.currentUser.mealsPerDay,
+            today: .today,
+            lookDateRaw: challengeLookDateRaw,
+            month: challengeMonth
+        )
+    }
+
+    /// Opens the look at the challenge's seven days. Opening it uses it up: it can be opened
+    /// again for the rest of today and not after (see `JanuaryChallenge.status`).
+    private func openChallengeLook(_ progress: JanuaryChallenge.Progress) {
+        let today = Int(SimpleDate.today)
+        if challengeLookDateRaw != today {
+            challengeLookDateRaw = today
+            engagementAnalytics.januaryChallengeLookOpened(isSubscribed: subscriptionManager.isSubscribed)
+        }
+        let days = Set(progress.fullDays)
+        challengeLook = JanuaryChallengeLookRequest(foods: consumedFoods.filter { days.contains($0.dateLogged) })
+    }
+
+    /// Sends `january_challenge_day` for each full day counted since the last time.
+    private func reportChallengeDays() {
+        guard let progress = challengeProgress, progress.status != .hidden else { return }
+        let days = JanuaryChallenge.unreportedDays(
+            fullDayCount: progress.fullDays.count,
+            period: progress.period,
+            reportedRaw: challengeReportedRaw
+        )
+        guard !days.isEmpty else { return }
+        days.forEach { engagementAnalytics.januaryChallengeDayCompleted(day: $0) }
+        challengeReportedRaw = JanuaryChallenge.reportedRaw(
+            fullDayCount: progress.fullDays.count,
+            period: progress.period
+        )
     }
 
     private func updateLoggingStreak() {
@@ -249,6 +305,7 @@ struct DashboardView: View {
     private func onTodaysFoodsChanged() {
         updateLoggingStreak()
         checkFirstFullDay()
+        reportChallengeDays()
         if !checkFirstDayRecap() && !checkAutoMarketingPrompt() {
             checkReviewRequest()
         }
@@ -318,6 +375,8 @@ struct DashboardView: View {
     }
     
     var body: some View {
+        // Worked out once per pass: in January it reads the month's log.
+        let challenge = date == .today ? challengeProgress : nil
         ScrollViewReader { proxy in ScrollView {
             VStack {
                 PremiumCTARow(trigger: .smartPaywall, size: .small)
@@ -328,6 +387,16 @@ struct DashboardView: View {
                 }
                 StreakCardView(count: loggingStreakCount, unit: "Day", milestones: Self.streakMilestones, onTap: { showStreakStats = true })
                     .padding(.horizontal)
+                if let challenge, challenge.status != .hidden {
+                    JanuaryChallengeCard(
+                        status: challenge.status,
+                        diet: userService.currentUser.dietPreset,
+                        mealsPerDay: userService.currentUser.mealsPerDay,
+                        openLook: { openChallengeLook(challenge) }
+                    )
+                    .padding(.horizontal)
+                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
+                }
                 if offersDoneForToday {
                     DoneForTodayCard(action: doneForTodayTapped)
                         .padding(.horizontal)
@@ -350,6 +419,7 @@ struct DashboardView: View {
         .onChange(of: todaysFoods, initial: true) { _, _ in onTodaysFoodsChanged() }
         .animation(.snappy, value: date)
         .animation(.snappy, value: offersDoneForToday)
+        .animation(.snappy, value: challenge?.status)
         .animation(.snappy, value: todaysConsumedFoods)
         .animation(.snappy, value: foodItems)
         .navigationDestination(isPresented: $showSearch) {
@@ -378,6 +448,10 @@ struct DashboardView: View {
         }
         .sheet(item: $firstDayRecap) { request in
             FirstDayRecapView(foods: request.foods)
+                .presentationDragIndicator(.visible)
+        }
+        .sheet(item: $challengeLook) { look in
+            JanuaryChallengeLookView(foods: look.foods, diet: userService.currentUser.dietPreset)
                 .presentationDragIndicator(.visible)
         }
         .fullScreenCover(isPresented: $showScreenshotPersonalize) {
@@ -569,6 +643,12 @@ private struct DoneForTodayCard: View {
 
 // Snapshot of the day's foods for the first-day recap, so the sheet is built with them.
 private struct FirstDayRecapRequest: Identifiable {
+    let id = UUID()
+    let foods: [ConsumedFood]
+}
+
+// Snapshot of the food logged on the January challenge's seven days, for the look at them.
+private struct JanuaryChallengeLookRequest: Identifiable {
     let id = UUID()
     let foods: [ConsumedFood]
 }

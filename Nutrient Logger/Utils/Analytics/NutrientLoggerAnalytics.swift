@@ -32,6 +32,8 @@ enum PaywallTrigger: String {
     case csvExport = "csv_export"
     case weeklyNutrientWatch = "weekly_nutrient_watch"
     case firstDayRecap = "first_day_recap"
+    /// The look at the end of the January challenge (see `JanuaryChallenge`).
+    case januaryChallenge = "january_challenge"
     /// The last step of onboarding, kept apart from the in-app smart paywall.
     case onboarding = "onboarding"
 }
@@ -83,6 +85,8 @@ protocol EngagementAnalytics {
     func customFoodEntryOpened(source: String)
     func firstDayRecapShown(lowCount: Int, unnamedCount: Int, isSubscribed: Bool, usedReferenceAge: Bool)
     func firstDayRecapAction(action: String)
+    func januaryChallengeDayCompleted(day: Int)
+    func januaryChallengeLookOpened(isSubscribed: Bool)
     func searchLogOpened(foodCount: Int)
     func searchLogFoodChanged(action: String)
     func barcodeScanInitiated()
@@ -628,6 +632,21 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
     /// "purchased_all_plans", "not_now" or "done" (subscribers).
     public func firstDayRecapAction(action: String) {
         analytics.log(event: eventFirstDayRecapAction, parameters: [parameterAction: action])
+    }
+
+    private let eventJanuaryChallengeDay = "january_challenge_day"
+    private let eventJanuaryChallengeLookOpened = "january_challenge_look_opened"
+    private let parameterDay = "day"
+
+    /// A full day counted toward the January challenge (see `JanuaryChallenge`). `day` runs from
+    /// 1 to 7 and each is sent once, so the events add up to a funnel.
+    public func januaryChallengeDayCompleted(day: Int) {
+        analytics.log(event: eventJanuaryChallengeDay, parameters: [parameterDay: day])
+    }
+
+    /// The look the challenge ends in was opened for the first time.
+    public func januaryChallengeLookOpened(isSubscribed: Bool) {
+        analytics.log(event: eventJanuaryChallengeLookOpened, parameters: [parameterIsSubscribed: isSubscribed])
     }
 
     private let eventSearchLogOpened = "search_log_opened"

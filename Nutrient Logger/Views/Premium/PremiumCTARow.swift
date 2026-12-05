@@ -30,7 +30,7 @@ struct PremiumCTARow: View {
             return "Export your data to CSV"
         case .healthSync:
             return "Sync with Apple Health"
-        case .weeklyNutrientWatch:
+        case .weeklyNutrientWatch, .januaryChallenge:
             return "Get weekly nutrient alerts"
         case .firstDayRecap:
             return "See every nutrient gap"

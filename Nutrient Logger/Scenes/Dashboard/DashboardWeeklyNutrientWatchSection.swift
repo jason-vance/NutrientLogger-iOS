@@ -88,6 +88,20 @@ struct DashboardWeeklyNutrientWatchSection: View {
     /// the onboarding demo so the sample day shows the actual lows/highs instead of the locked teaser.
     var forceUnlocked: Bool = false
 
+    /// When set, the card covers all the food it's given, whatever the window setting, under this
+    /// title. Used by the January challenge's look at its seven days, which needn't be the last
+    /// seven.
+    var fixedPeriodTitle: String?
+
+    private var periodTitle: String {
+        fixedPeriodTitle ?? WeeklyWatchWindow.title(forDays: windowDays)
+    }
+
+    /// How the period reads after "3 running low" or "Nothing logged".
+    private var periodSuffix: String {
+        fixedPeriodTitle == nil ? WeeklyWatchWindow.summarySuffix(forDays: windowDays) : "on these days"
+    }
+
     private var user: User { userOverride ?? userService.currentUser.withReferenceAgeIfMissing }
 
     private var effectiveRatios: [NutrientRatio] {
@@ -114,6 +128,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
     }
 
     private var recentFoods: [ConsumedFood] {
+        guard fixedPeriodTitle == nil else { return allConsumedFoods }
         let startDate = date.adding(days: -(windowDays - 1))
         return allConsumedFoods.filter { $0.dateLogged >= startDate && $0.dateLogged <= date }
     }
@@ -439,8 +454,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
         if lowCount > 0 { parts.append("\(lowCount) running low") }
         if highCount > 0 { parts.append("\(highCount) over the limit") }
         if balanceCount > 0 { parts.append("\(balanceCount) out of balance") }
-        let suffix = WeeklyWatchWindow.summarySuffix(forDays: windowDays)
-        return parts.joined(separator: ", ") + " \(suffix) — unlock to see which"
+        return parts.joined(separator: ", ") + " \(periodSuffix) — unlock to see which"
     }
 
     var body: some View {
@@ -493,7 +507,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(.orange)
             VStack(alignment: .leading, spacing: 2) {
-                Text(WeeklyWatchWindow.title(forDays: windowDays))
+                Text(periodTitle)
                     .font(.subheadline.bold())
                 Text(summaryText(lowCount: lowCount, highCount: highCount, balanceCount: balanceCount))
                     .font(.caption)
@@ -541,7 +555,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
             HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
-                Text(WeeklyWatchWindow.title(forDays: windowDays))
+                Text(periodTitle)
                     .font(.subheadline.bold())
                 Spacer()
             }
@@ -673,7 +687,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
                 .foregroundStyle(color)
 
             if foods.isEmpty {
-                Text("Nothing logged \(WeeklyWatchWindow.summarySuffix(forDays: windowDays))")
+                Text("Nothing logged \(periodSuffix)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {

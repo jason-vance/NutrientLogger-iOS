@@ -91,6 +91,7 @@
 				Domain/FoodItem.swift,
 				Domain/FullLoggingDay.swift,
 				Domain/GapFoods.swift,
+				Domain/JanuaryChallenge.swift,
 				Domain/LoggingStreak.swift,
 				Domain/LoggingStreakStore.swift,
 				Domain/LogPortionDefaults.swift,
