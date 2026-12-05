@@ -10,38 +10,18 @@ import SwiftData
 import SwinjectAutoregistration
 
 //TODO: Add some Nutrition Facts?
+/// The meal editor, for a new meal, a saved one, or a copy of a saved one.
 struct EditMealView: View {
-    
-    @Environment(\.presentationMode) private var presentationMode
-    @Environment(\.modelContext) private var modelContext
-    
-    @Inject var analytics: UserMealsAnalytics
-    @Inject private var remoteDatabase: RemoteDatabase
-    
+
     private let meal: Meal?
     /// Set when this is a new meal that starts as a copy of another.
     private let duplicate: Meal.Duplicate?
-    /// Every saved meal, so a duplicate gets a name that isn't taken.
-    @Query private var savedMeals: [Meal]
-    /// The copy being made of the meal on screen, open in its own editor.
-    @State private var duplicateBeingMade: Meal.Duplicate?
-    @State private var isPrepopulated: Bool = false
-    @State var mealName: String = ""
-    @State var foodsWithPortions: [Meal.FoodWithPortion] = []
-    @State private var servings: Double = 1
-    /// Calories for the whole meal, worked out from its foods.
-    @State private var totalCalories: Double?
-
-    private static let servingOptions: [Double] = [1, 2, 3, 4, 6, 8, 10, 12]
-    
-    @State private var showFoodSearch: Bool = false
-    @State private var showDiscardDialog: Bool = false
 
     init(mealToEdit meal: Meal) {
         self.meal = meal
         self.duplicate = nil
     }
-    
+
     init() {
         self.meal = nil
         self.duplicate = nil
@@ -52,7 +32,56 @@ struct EditMealView: View {
         self.meal = nil
         self.duplicate = duplicate
     }
+
+    // The editor is handed what it starts with, so its first frame is already complete. It used
+    // to fill in the name and foods once it was on screen. That changed the navigation bar's
+    // title inside an animation while the push was still running, and when the editor was opened
+    // as a copy, the bar and the list never stopped laying out: the app froze.
+    //
+    // The meal is read here and not in an init. An init runs for every row of My Meals; this runs
+    // only for an editor that's being shown.
+    var body: some View {
+        MealEditor(
+            meal: meal,
+            name: meal?.name ?? duplicate?.name ?? "",
+            servings: meal?.servings ?? duplicate?.servings ?? 1,
+            foods: meal?.foodsWithPortions ?? duplicate?.makeFoods() ?? []
+        )
+    }
+}
+
+private struct MealEditor: View {
+
+    @Environment(\.presentationMode) private var presentationMode
+    @Environment(\.modelContext) private var modelContext
     
+    @Inject var analytics: UserMealsAnalytics
+    @Inject private var remoteDatabase: RemoteDatabase
+    
+    /// The saved meal being edited. Nil for a new meal, a copy included.
+    private let meal: Meal?
+    /// Every saved meal, so a duplicate gets a name that isn't taken.
+    @Query private var savedMeals: [Meal]
+    /// The copy being made of the meal on screen, open in its own editor.
+    @State private var duplicateBeingMade: Meal.Duplicate?
+    @State var mealName: String
+    @State var foodsWithPortions: [Meal.FoodWithPortion]
+    @State private var servings: Double
+    /// Calories for the whole meal, worked out from its foods.
+    @State private var totalCalories: Double?
+
+    private static let servingOptions: [Double] = [1, 2, 3, 4, 6, 8, 10, 12]
+    
+    @State private var showFoodSearch: Bool = false
+    @State private var showDiscardDialog: Bool = false
+
+    init(meal: Meal?, name: String, servings: Double, foods: [Meal.FoodWithPortion]) {
+        self.meal = meal
+        _mealName = State(initialValue: name)
+        _servings = State(initialValue: servings)
+        _foodsWithPortions = State(initialValue: foods)
+    }
+
     @State private var isLoading: Bool = true
     
     private var hasFoods: Bool {
@@ -67,20 +96,6 @@ struct EditMealView: View {
         }
     }
     
-    private func prepopulateMeal() {
-        guard !isPrepopulated else { return }
-        if let meal {
-            mealName = meal.name
-            foodsWithPortions = meal.foodsWithPortions
-            servings = meal.servings
-        } else if let duplicate {
-            mealName = duplicate.name
-            foodsWithPortions = duplicate.makeFoods()
-            servings = duplicate.servings
-        }
-        isPrepopulated = true
-    }
-
     /// Copies the meal as it stands on screen, unsaved edits included, into a new editor.
     private func duplicateTapped() {
         duplicateBeingMade = Meal.Duplicate(
@@ -169,7 +184,6 @@ struct EditMealView: View {
                 }
             }
         }
-        .onAppear { prepopulateMeal() }
         .navigationDestination(item: $duplicateBeingMade) { duplicate in
             EditMealView(duplicating: duplicate)
         }
