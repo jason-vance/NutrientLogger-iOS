@@ -544,6 +544,18 @@ These are worth tracking but don't have a clear version slot yet:
 - **App Preview video** (30-second screen recording) — barcode scan → dashboard with nutrient breakdown is a compelling 30 seconds
 - **Localization** — your EU install data (Germany #1, Netherlands, Sweden, Ireland) suggests German and Swedish localizations could meaningfully increase conversion in those markets. v4.0 is the right moment to invest.
 
+**From the Dec 4 2026 brainstorm**, not scheduled. Its picks are v4.7–v4.9 above; its marketing ideas are in `MARKETING_ROADMAP.md`.
+
+- **Copy a whole day** — log yesterday, or any earlier day, again in one tap. v4.8's usuals cover the normal day; this covers "same as Tuesday".
+- **Payoff after each meal** — after a meal is logged, say what it moved: "this meal covered 62% of your B12 and none of your vitamin C". The first-day recap waits for a full day; this doesn't.
+- **Siri, Shortcuts and Lock Screen widgets** — App Intents for "Log water" and "Log my usual breakfast", a Lock Screen widget for today's biggest gap, an interactive water widget. The app has no App Intents, and its widget comes in two Home Screen sizes only. Helps a featuring pitch.
+- **"What should I eat tonight?"** — rank the user's own saved meals and frequent foods by how many of today's gaps they'd close. `GapFoods` does this for a fixed list of everyday foods.
+- **Seed oil and electrolyte tiles** — linoleic acid as a share of calories, ingredient flags on a barcode scan (Open Food Facts returns ingredients), and sodium, potassium and magnesium together in one card for keto and carnivore.
+- **Symptoms and lab results** — a five-second daily check-in (energy, digestion, sleep, cramps) and lab values (vitamin D, ferritin, B12) charted against intake. For people using carnivore as an elimination diet, and for "is it working?"
+- **Pregnancy and breastfeeding targets** — `LifeStageNutrientRdi` knows age and sex only. These users are highly motivated, and "never leaves your phone" matters most to them.
+- **Free first weekly report** — unlock the Weekly Nutrient Watch for a new user's first week so it arrives with their own data, then lock it. The paywall sells trends before there's any data to show. Related: the open question of what day 7 of v4.7's January challenge gives.
+- **Share card** — a picture of a day or a recap to post ("my carnivore day in vitamins and minerals"). Every share is an ad, and it makes the charts for the content series.
+
 ---
 
 ## ROI Summary

@@ -123,6 +123,17 @@ WEBSITE_STRATEGY.md says skip social media — right call for the follow-me trea
 
 ---
 
+## Ideas from the Dec 4 2026 brainstorm (not scheduled)
+
+The picks from it are v4.7–v4.9 in `APP_ROADMAP.md`, along with the "day in micronutrients" post schedule; the app ideas that weren't picked are in that file's Backlog. Already tracked and still open: the featuring nomination and the comparison and "best offline tracker" pages above, and the Carnivore Diet Guide promo card (`APP_ROADMAP.md`, v4.6).
+
+- [ ] **Custom product pages by diet** — carnivore, keto and plant-based pages, each with its own first screenshots. Apple now lets a custom product page take keywords from the app's keyword field, so it shows in search for them in place of the default page. Adds to the two pages in Phase 1 #3.
+- [ ] **Answer two reviews** — 37 have no reply. The two worth one: the 3-star from Sep 1 2026 asking for simpler logging, and the 4-star from Aug 30 2026 asking for a free trial. v4.5 shortened logging, and the trial exists.
+- [ ] **Coaches as a channel** — free Premium and client offer codes for carnivore and keto coaches, plus a PDF report (30-day averages, gaps, top sources) a client can send them. The report would be a new app feature; today there's only the CSV export.
+- [ ] **Free web calculators** — a carnivore gap finder, "how much liver is too much" (the vitamin A and copper upper limits), keto electrolytes. They earn links and double as web pieces for the portfolio. Single-purpose tools, not the web version of the app ruled out below.
+
+---
+
 ## Measurement (monthly review — first Monday of each month)
 
 Check App Store Connect + Plausible and record in the log below:
