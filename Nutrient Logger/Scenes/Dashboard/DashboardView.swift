@@ -144,6 +144,8 @@ struct DashboardView: View {
     /// Opens the look at the challenge's seven days. Opening it uses it up: it can be opened
     /// again for the rest of today and not after (see `JanuaryChallenge.status`).
     private func openChallengeLook(_ progress: JanuaryChallenge.Progress) {
+        // Day 7 goes out before the look it leads to.
+        reportChallengeDays()
         let today = Int(SimpleDate.today)
         if challengeLookDateRaw != today {
             challengeLookDateRaw = today
@@ -153,7 +155,9 @@ struct DashboardView: View {
         challengeLook = JanuaryChallengeLookRequest(foods: consumedFoods.filter { days.contains($0.dateLogged) })
     }
 
-    /// Sends `january_challenge_day` for each full day counted since the last time.
+    /// Sends `january_challenge_day` for each full day counted since the last time. Called
+    /// whenever the count may have gone up: today's food changing is the usual way, but a day
+    /// also fills in when food is added to an earlier one or the meals-a-day setting changes.
     private func reportChallengeDays() {
         guard let progress = challengeProgress, progress.status != .hidden else { return }
         let days = JanuaryChallenge.unreportedDays(
@@ -417,6 +421,7 @@ struct DashboardView: View {
         }
         .onChange(of: todaysConsumedFoods, initial: true) { fetchFoods() }
         .onChange(of: todaysFoods, initial: true) { _, _ in onTodaysFoodsChanged() }
+        .onChange(of: challenge?.fullDays.count) { _, _ in reportChallengeDays() }
         .animation(.snappy, value: date)
         .animation(.snappy, value: offersDoneForToday)
         .animation(.snappy, value: challenge?.status)
