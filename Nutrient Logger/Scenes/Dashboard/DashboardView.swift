@@ -144,12 +144,13 @@ struct DashboardView: View {
         return true
     }
 
-    /// Asks for an App Store rating after a full logged week (see `ReviewRequestTrigger`). Like the
-    /// first-day recap, it waits until the user is back from search.
+    /// Asks for an App Store rating on a full day once food has been logged on three days (see
+    /// `ReviewRequestTrigger`). Like the first-day recap, it waits until the user is back from search.
     private func checkReviewRequest() {
         guard ReviewRequestTrigger.shouldRequest(
-            streakCount: loggingStreakCount,
+            loggedDayCount: ReviewRequestTrigger.loggedDayCount(consumedFoods),
             isFullLoggingDay: isTodayFull,
+            sawRecapOrPaywallThisSession: PromptSession.sawRecapOrPaywall,
             lastRequestedDate: SimpleDate(rawValue: UInt32(lastReviewRequestDateRaw)),
             hasOptedOut: hasOptedOutOfReviewRequests
         ) else { return }
@@ -172,7 +173,10 @@ struct DashboardView: View {
                 isReviewRequestWaitingForSearchToClose = true  // went straight back into search
                 return
             }
-            engagementAnalytics.reviewRequested(streakDays: loggingStreakCount)
+            engagementAnalytics.reviewRequested(
+                streakDays: loggingStreakCount,
+                loggedDays: ReviewRequestTrigger.loggedDayCount(consumedFoods)
+            )
             requestReview()
         }
     }
@@ -214,6 +218,7 @@ struct DashboardView: View {
     private func presentFirstDayRecap() {
         isFirstDayRecapWaitingForSearchToClose = false
         hasShownFirstDayRecap = true
+        PromptSession.recapOrPaywallShown()
         // Counts as this month's automatic paywall, so the generic one doesn't follow it.
         lastAutoMarketingPromptDateRaw = Int(SimpleDate.today)
         firstDayRecap = FirstDayRecapRequest(foods: todaysFoods)

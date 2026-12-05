@@ -72,7 +72,7 @@ protocol EngagementAnalytics {
     func customFoodDeleted()
     func goalSet(goalName: String)
     func streakMilestoneReached(days: Int)
-    func reviewRequested(streakDays: Int)
+    func reviewRequested(streakDays: Int, loggedDays: Int)
     func notificationPermissionResult(_ result: NotificationPermissionResult)
     func searchReturnedNoResults(query: String)
     func searchCorrected(query: String, correctedQuery: String)
@@ -419,6 +419,7 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
     private let parameterSource = "source"
     private let parameterGoalName = "goal_name"
     private let parameterStreakDays = "streak_days"
+    private let parameterLoggedDays = "logged_days"
     private let parameterResult = "result"
 
     public func screenViewed(screenName: String) {
@@ -538,8 +539,12 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
     }
 
     /// Apple's rating prompt was requested. Apple decides whether it actually appears.
-    public func reviewRequested(streakDays: Int) {
-        analytics.log(event: eventReviewRequested, parameters: [parameterStreakDays: streakDays])
+    /// `loggedDays` is how many days have food logged, which is what the request waits on.
+    public func reviewRequested(streakDays: Int, loggedDays: Int) {
+        analytics.log(event: eventReviewRequested, parameters: [
+            parameterStreakDays: streakDays,
+            parameterLoggedDays: loggedDays,
+        ])
     }
 
     public func notificationPermissionResult(_ result: NotificationPermissionResult) {

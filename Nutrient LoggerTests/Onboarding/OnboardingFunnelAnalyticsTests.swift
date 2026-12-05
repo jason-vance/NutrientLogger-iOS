@@ -80,6 +80,13 @@ struct OnboardingFunnelAnalyticsTests {
         #expect(lastEvent()?.parameters["completed_by"] as? String == "meals")
     }
 
+    @Test func reviewRequestCarriesTheDaysLogged() {
+        analytics.reviewRequested(streakDays: 1, loggedDays: 3)
+        #expect(lastEvent()?.name == "review_requested")
+        #expect(lastEvent()?.parameters["streak_days"] as? Int == 1)
+        #expect(lastEvent()?.parameters["logged_days"] as? Int == 3)
+    }
+
     @Test func onboardingPaywallHasItsOwnTrigger() {
         analytics.paywallShown(trigger: .onboarding)
         #expect(lastEvent()?.parameters["trigger"] as? String == "onboarding")

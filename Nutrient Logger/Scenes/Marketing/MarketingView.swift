@@ -170,6 +170,7 @@ struct MarketingView: View {
             .onAppear {
                 subscriptionManager.refreshProducts()
                 subscriptionAnalytics.paywallShown(trigger: trigger)
+                PromptSession.recapOrPaywallShown()
             }
         }
     }

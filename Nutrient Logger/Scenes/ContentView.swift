@@ -51,6 +51,10 @@ struct ContentView: View {
     @State private var bodyTabIcon: String = bodyTabIcons.randomElement()!
 
     private func onScenePhaseChange(old: ScenePhase, new: ScenePhase) {
+        // Only a real trip to the background ends the visit: system sheets (a purchase, the rating
+        // prompt itself) just make the app inactive.
+        if new == .background { PromptSession.appEnteredBackground() }
+
         switch new {
         case .background, .inactive:
             try? modelContext.save()

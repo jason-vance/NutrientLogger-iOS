@@ -189,6 +189,7 @@ struct OnboardingPaywallView: View {
                 subscriptionManager.refreshProducts()
             }
             subscriptionAnalytics.paywallShown(trigger: .onboarding)
+            PromptSession.recapOrPaywallShown()
         }
     }
 
