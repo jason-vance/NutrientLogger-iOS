@@ -48,10 +48,24 @@ enum JanuaryChallenge {
     }
 
     /// The challenge `today` falls in, if any.
-    static func period(containing today: SimpleDate) -> Period? {
-        guard let start = SimpleDate(year: today.year, month: month, day: 1) else { return nil }
+    ///
+    /// - Parameter calendar: The device's. This app's dates are numbered by it (see
+    ///   `SimpleDate`), and where its first month isn't January there's no January challenge.
+    static func period(containing today: SimpleDate, calendar: Calendar = .current) -> Period? {
+        guard hasJanuary(calendar),
+              let start = SimpleDate(year: today.year, month: month, day: 1) else { return nil }
         let period = period(from: start, lastStart: .endOfMonth(containing: start))
         return period.contains(today) ? period : nil
+    }
+
+    /// Whether `calendar`'s first month is January: the Gregorian calendar and the ones that
+    /// share its months. In the Persian or Hebrew calendar, say, month 1 starts in spring or
+    /// autumn, and a "January week" then would be wrong.
+    static func hasJanuary(_ calendar: Calendar) -> Bool {
+        switch calendar.identifier {
+        case .gregorian, .iso8601, .buddhist, .japanese, .republicOfChina: true
+        default: false
+        }
     }
 
     /// Debug builds only: a period to try the card out in when it isn't January. It starts with

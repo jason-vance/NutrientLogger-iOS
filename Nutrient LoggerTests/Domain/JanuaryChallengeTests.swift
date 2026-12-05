@@ -70,6 +70,16 @@ struct JanuaryChallengeTests {
         #expect(JanuaryChallenge.period(containing: day(7, 4)) == nil)
     }
 
+    @Test func isOffWhereTheCalendarHasNoJanuary() {
+        for identifier in [Calendar.Identifier.persian, .hebrew, .islamicUmmAlQura, .chinese] {
+            #expect(JanuaryChallenge.period(containing: day(1, 15), calendar: Calendar(identifier: identifier)) == nil)
+        }
+        // These number their years differently and their months the same.
+        for identifier in [Calendar.Identifier.gregorian, .iso8601, .buddhist, .japanese, .republicOfChina] {
+            #expect(JanuaryChallenge.period(containing: day(1, 15), calendar: Calendar(identifier: identifier)) == january)
+        }
+    }
+
     @Test func thePreviewRunsFromLastMonthThroughThisOne() {
         #expect(JanuaryChallenge.previewPeriod(containing: day(12, 5, year: 2026)) == JanuaryChallenge.Period(
             start: day(11, 1, year: 2026),
