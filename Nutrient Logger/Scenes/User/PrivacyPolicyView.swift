@@ -27,7 +27,7 @@ struct PrivacyPolicyView: View {
 
     (2) Barcode lookups (Open Food Facts). When you scan a packaged food's barcode, the barcode number is sent to the Open Food Facts public database to retrieve its nutrition information. No other information about you is sent with that request.
 
-    (3) Apple Health, only if you turn it on. If you enable Health sync, your calorie, macro, and water data is written to Apple Health, and weight data can be imported from Health. This stays within Apple's Health system on your device and is governed by Apple's own Health privacy protections, not sent to us.
+    (3) Apple Health, only if you turn it on. If you enable Health sync, your daily nutrition totals (calories, macros, fiber, sugar, cholesterol, caffeine, vitamins, minerals, and water) and the weight, body fat, and waist measurements you log are written to Apple Health, and weight, body fat, and waist measurements are read from Health into the app. This stays within Apple's Health system on your device and is governed by Apple's own Health privacy protections, not sent to us.
 
     Nutrient Logger does not show ads. Free-tier users occasionally see a prompt suggesting Premium in a handful of screens throughout the app. It's not served by any ad network, and no information about you is sent anywhere to show it.
 
