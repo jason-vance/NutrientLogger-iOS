@@ -62,6 +62,14 @@ I grafici di tendenza, il controllo settimanale, la sincronizzazione con Apple S
 
 * Termini d'uso Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.7)
+• Mangi una o due volte al giorno? Indica quanti pasti fai: bastano quelli per un giorno completo di registrazione — così il riepilogo del primo giorno e il consiglio del mattino non aspettano più colazione, pranzo e cena. Lo trovi in "Diet & Focus", dentro "Nutrition Settings"
+• Sei nuovo? Tocca "Done for today?" nella scheda Nutrizione per vedere cosa è mancato alla tua giornata, qualunque sia il numero di pasti registrati
+• Registra un pasto salvato a peso: inserisci i grammi che hai mangiato invece di un numero di porzioni
+• Duplica un pasto salvato per creare una variante senza ricominciare da capo
+• Acqua: le ultime tre quantità che hai digitato ora sono pulsanti a un tocco
+• Corretto: se i piani non si caricavano, la schermata Premium restava in caricamento all'infinito e durante la configurazione non c'era modo di superarla
+
 ## What's New (v4.6.1)
 • Corretto: alcuni alimenti offrivano porzioni la cui quantità non corrispondeva al peso — "1 oz" che in realtà pesava 4 oz — e registrarne una contava molte volte più nutrienti del dovuto
 • Export Data: la colonna "Grams" del CSV ora è "Total Grams", il peso che hai mangiato, come le colonne dei nutrienti

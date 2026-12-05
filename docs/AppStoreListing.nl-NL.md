@@ -62,6 +62,14 @@ Trendgrafieken, de wekelijkse voedingscheck, Apple Gezondheid-synchronisatie, ge
 
 * Apple-gebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.7)
+• Eet je één of twee keer per dag? Geef aan hoeveel maaltijden je eet, en dat aantal telt als een volledig gelogde dag — je samenvatting van de eerste dag en de ochtendtip wachten dan niet meer op ontbijt, lunch en avondeten. Je vindt het onder "Diet & Focus" in "Nutrition Settings"
+• Nieuw hier? Tik op "Done for today?" in het Voeding-tabblad en zie wat je dag tekortkwam, hoeveel maaltijden je ook hebt gelogd
+• Log een opgeslagen maaltijd op gewicht: vul de grammen in die je at, in plaats van een aantal porties
+• Dupliceer een opgeslagen maaltijd om een variant te maken zonder opnieuw te beginnen
+• Water: de laatste drie hoeveelheden die je intypte zijn nu knoppen van één tik
+• Opgelost: als de abonnementen niet konden laden, bleef het Premium-scherm eindeloos laden en kwam je er tijdens het instellen niet voorbij
+
 ## What's New (v4.6.1)
 • Opgelost: bij sommige producten klopte de hoeveelheid van een portie niet met het gewicht — "1 oz" die eigenlijk 4 oz woog — waardoor een log een veelvoud van de voedingsstoffen telde
 • Export Data: de kolom "Grams" in de CSV heet nu "Total Grams", het gewicht dat je hebt gegeten, net als de kolommen met voedingsstoffen

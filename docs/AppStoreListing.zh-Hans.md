@@ -62,6 +62,14 @@ Nutrient Logger 适合每一位认真对待营养的人——无论你在坚持�
 
 * Apple 使用条款: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.7)
+• 一天只吃一两餐？告诉我们你每天吃几餐，记满这个数就算完整记录一天——首日总结和早晨小提示不必再等早、午、晚三餐都记齐。可在“Nutrition Settings”的“Diet & Focus”中设置
+• 刚开始使用？在营养页面点按“Done for today?”，无论记了几餐，都能看到当天缺什么
+• 按重量记录保存的餐食：输入吃下的克数，不必再填份数
+• 复制保存的餐食，不用从头开始就能做出变化款
+• 饮水：你最近输入的三个水量变成了一键按钮
+• 修复：订阅方案加载失败时，高级版页面会一直转圈，初次设置时还无法跳过该页面
+
 ## What's New (v4.6.1)
 • 修复：部分食物的份量与重量不符——标着“1 oz”实际重 4 oz——记录后营养素会被算成好几倍
 • Export Data：CSV 中的“Grams”列改为“Total Grams”，显示你吃下的重量，与营养素各列一致

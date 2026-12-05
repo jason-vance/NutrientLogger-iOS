@@ -62,6 +62,14 @@ Trend-Diagramme, der wöchentliche Nährstoff-Check, Apple Health Sync, Gewichts
 
 * Apple-Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.7)
+• Du isst nur ein- oder zweimal am Tag? Sag, wie viele Mahlzeiten du isst, und so viele ergeben einen voll protokollierten Tag — deine Bilanz nach dem ersten Tag und der Tipp am Morgen warten dann nicht mehr auf Frühstück, Mittag- und Abendessen. Zu finden unter „Diet & Focus“ in „Nutrition Settings“
+• Neu hier? Tippe im Ernährungs-Tab auf „Done for today?“ und sieh, was deinem Tag gefehlt hat — egal, wie viele Mahlzeiten du eingetragen hast
+• Gespeicherte Mahlzeit nach Gewicht eintragen: Gib die Gramm ein, die du gegessen hast, statt einer Portionszahl
+• Dupliziere eine gespeicherte Mahlzeit, um eine Variante anzulegen, ohne von vorn anzufangen
+• Wasser: Die letzten drei eingetippten Mengen gibt es jetzt als Buttons — ein Tipp genügt
+• Behoben: Ließen sich die Abo-Optionen nicht laden, drehte sich der Premium-Bildschirm endlos, und bei der Einrichtung kam man nicht daran vorbei
+
 ## What's New (v4.6.1)
 • Behoben: Bei manchen Lebensmitteln passte die Portionsmenge nicht zum Gewicht — „1 oz“, die eigentlich 4 oz wog —, sodass ein Eintrag ein Vielfaches der Nährstoffe zählte
 • Export Data: Die Spalte „Grams“ der CSV heißt jetzt „Total Grams“ — das Gewicht, das du gegessen hast, passend zu den Nährstoffspalten

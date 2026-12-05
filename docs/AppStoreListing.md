@@ -84,6 +84,14 @@ Trend charts, the Weekly Nutrient Watch, Apple Health sync, weight goals and you
 
 * Apple Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.7)
+• Eat once or twice a day? Say how many meals you eat, and that many make a full day - so your first-day recap and morning tip don't wait for breakfast, lunch and dinner. It's under "Diet & Focus" in Nutrition Settings
+• New here? Tap "Done for today?" on the Nutrition tab to see what the day was short on, however many meals you logged
+• Log a saved meal by weight: enter the grams you ate instead of a number of servings
+• Duplicate a saved meal to make a variation without starting over
+• Water: the last three amounts you typed are now one-tap buttons
+• Fixed: when plans couldn't load, the Premium screen spun forever, and during setup there was no way past it
+
 ## What's New (v4.6.1)
 • Fixed: some foods offered portions whose amount didn't match their weight - "1 oz" that really weighed 4 oz - so logging one counted several times the nutrients
 • Export Data: the CSV's "Grams" column is now "Total Grams", the weight you ate, so it matches the nutrient columns

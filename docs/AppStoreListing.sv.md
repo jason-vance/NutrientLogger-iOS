@@ -62,6 +62,14 @@ Trendkurvor, den veckovisa näringskollen, Apple Hälsa-synk, viktmål och egna 
 
 * Apples användarvillkor: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.7)
+• Äter du en eller två gånger om dagen? Ange hur många måltider du äter, så räcker det antalet för en helt loggad dag — då väntar sammanfattningen av din första dag och morgontipset inte längre på frukost, lunch och middag. Du hittar det under "Diet & Focus" i "Nutrition Settings"
+• Ny här? Tryck på "Done for today?" på Näring-fliken för att se vad dagen hade för lite av, oavsett hur många måltider du loggat
+• Logga en sparad måltid efter vikt: ange hur många gram du åt i stället för ett antal portioner
+• Duplicera en sparad måltid för att göra en variant utan att börja om
+• Vatten: de tre senaste mängderna du skrev in är nu knappar med ett tryck
+• Fixat: när prenumerationerna inte kunde laddas snurrade Premium-skärmen i all oändlighet, och vid första starten gick det inte att komma förbi den
+
 ## What's New (v4.6.1)
 • Fixat: vissa livsmedel erbjöd portioner där mängden inte stämde med vikten — "1 oz" som egentligen vägde 4 oz — så att en loggning räknade flera gånger för mycket näringsämnen
 • Export Data: CSV-filens kolumn "Grams" heter nu "Total Grams", vikten du åt, precis som näringsämneskolumnerna

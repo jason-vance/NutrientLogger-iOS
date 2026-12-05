@@ -62,6 +62,14 @@ Les courbes de tendance, le bilan hebdomadaire des nutriments, la synchronisatio
 
 * Conditions d'utilisation Apple : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.7)
+• Vous mangez une ou deux fois par jour ? Indiquez combien de repas vous prenez : ce nombre suffit pour un jour complet de saisie — votre bilan du premier jour et le conseil matinal n'attendent plus le petit-déjeuner, le déjeuner et le dîner. À régler dans « Diet & Focus », sous « Nutrition Settings »
+• Nouveau ? Touchez « Done for today? » dans l'onglet Nutrition pour voir ce qui a manqué à votre journée, quel que soit le nombre de repas saisis
+• Saisissez un repas enregistré au poids : indiquez les grammes mangés plutôt qu'un nombre de portions
+• Dupliquez un repas enregistré pour en faire une variante sans repartir de zéro
+• Eau : les trois dernières quantités que vous avez saisies s'ajoutent désormais d'une seule touche
+• Corrigé : quand les abonnements ne se chargeaient pas, l'écran Premium tournait sans fin et, pendant la configuration, il était impossible d'aller plus loin
+
 ## What's New (v4.6.1)
 • Corrigé : certains aliments proposaient des portions dont la quantité ne correspondait pas au poids — « 1 oz » qui pesait en réalité 4 oz —, si bien qu'en enregistrer une comptait plusieurs fois trop de nutriments
 • Export Data : la colonne « Grams » du CSV devient « Total Grams », le poids que vous avez mangé, comme les colonnes de nutriments

@@ -62,6 +62,14 @@ Os gráficos de tendência, o acompanhamento semanal de nutrientes, a sincroniza
 
 * Termos de Uso da Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.7)
+• Come uma ou duas vezes por dia? Diga quantas refeições você faz, e esse número já vale um dia completo de registro — assim o resumo do seu primeiro dia e a dica da manhã não esperam mais café da manhã, almoço e jantar. Fica em "Diet & Focus", dentro de "Nutrition Settings"
+• Chegou agora? Toque em "Done for today?" na aba de Nutrição para ver o que faltou no seu dia, não importa quantas refeições você registrou
+• Registre uma refeição salva por peso: informe os gramas que você comeu em vez de um número de porções
+• Duplique uma refeição salva para criar uma variação sem começar do zero
+• Água: as três últimas quantidades que você digitou agora são botões de um toque
+• Corrigido: quando os planos não carregavam, a tela do Premium ficava carregando sem parar e, durante a configuração, não havia como passar dela
+
 ## What's New (v4.6.1)
 • Corrigido: alguns alimentos ofereciam porções cuja quantidade não batia com o peso — "1 oz" que na verdade pesava 4 oz — e registrar uma contava várias vezes mais nutrientes do que devia
 • Export Data: a coluna "Grams" do CSV agora é "Total Grams", o peso que você comeu, igual às colunas de nutrientes
