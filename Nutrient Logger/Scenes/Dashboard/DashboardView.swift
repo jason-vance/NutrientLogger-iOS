@@ -143,7 +143,10 @@ struct DashboardView: View {
 
     /// Opens the look at the challenge's seven days. Opening it uses it up: it can be opened
     /// again for the rest of today and not after (see `JanuaryChallenge.status`).
-    private func openChallengeLook(_ progress: JanuaryChallenge.Progress) {
+    private func openChallengeLook() {
+        // Worked out again and not taken from the card: a card left on screen overnight is
+        // yesterday's, and its look may have been used up then.
+        guard let progress = challengeProgress, progress.status == .lookReady else { return }
         // Day 7 goes out before the look it leads to.
         reportChallengeDays()
         let today = Int(SimpleDate.today)
@@ -396,7 +399,7 @@ struct DashboardView: View {
                         status: challenge.status,
                         diet: userService.currentUser.dietPreset,
                         mealsPerDay: userService.currentUser.mealsPerDay,
-                        openLook: { openChallengeLook(challenge) }
+                        openLook: openChallengeLook
                     )
                     .padding(.horizontal)
                     .transition(.opacity.combined(with: .scale(scale: 0.96)))
