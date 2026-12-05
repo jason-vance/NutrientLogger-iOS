@@ -24,6 +24,8 @@ struct Nutrient_LoggerApp: App {
             // The demo day is a full day, which would pop the recap over every scene; the
             // firstDayRecap scene opens it on purpose.
             UserDefaults.standard.set(true, forKey: FirstDayRecapTrigger.hasShownKey)
+            // Likewise the rating prompt: the demo log has food on more than three days.
+            UserDefaults.standard.set(true, forKey: ReviewRequestTrigger.optedOutKey)
             UserDefaults.standard.set(false, forKey: HealthKitManager.healthSyncEnabledKey)
             UserDefaults.standard.set(72.57, forKey: "weightGoalKg")
             UserDefaults.standard.set(18.0, forKey: "bodyFatGoalPercentage")
