@@ -403,6 +403,126 @@ All code is on `dev` (pushed through 86d0982). App Store Connect has 4.4 live an
 
 ---
 
+## v4.7 — "Done for Today"
+**Theme:** The first of three releases planned from the Dec 4 2026 brainstorm. The first-day recap is where the app pays off, and only 5 of 60 new installs reached it between Nov 12 and Dec 2. A "full day" means breakfast, lunch and dinner, which many of the carnivore and keto eaters the listing targets never log. Fix that rule, ask for ratings while people are still around, and have the store ready for January: New Year's resolutions, World Carnivore Month and Veganuary. Aim to submit around Dec 14 so it's live before the holidays.
+
+### Code
+Already on `main`, none of it tried on a phone yet:
+- [x] **Recent water amounts** (Dec 1 2026; iOS `e6abaa8`, Android `1525046`): a second Quick Log row on the water screen with the last three amounts typed.
+- [x] **The paywall survives a failed plan load** (Dec 3 2026; iOS `cc4b97b`): loading always ends, Restore and Skip always show, and both paywalls say "Plans couldn't load" with Try Again. Before, a failed load hid "Skip for Now" and trapped a new user on the onboarding paywall.
+- [x] **Log saved meals by weight** (Dec 3 2026; iOS `426eed2`, Android `73406c3`): Log Meal takes servings or grams. The gram total is the raw ingredient weight.
+
+New, in both apps:
+- [ ] **Meals per day.** `FullLoggingDay.requiredMealTimes` is breakfast, lunch and dinner, and it gates the first-day recap (`FirstDayRecapTrigger`), the rating prompt (`ReviewRequestTrigger`), the monthly paywall (`AutoMarketingPromptTrigger`), the morning gap tip (`GapTip`), the first-week reminder (`FirstDayReminder`) and the `first_full_day_logged` event. Someone who eats once or twice a day gets none of them.
+  - Ask "How many meals do you eat on a normal day?" (1, 2, 3 or more) on the onboarding personalization step and under Nutrition Settings → Diet & Focus, and store it on `User`. Default 3, so nothing changes for existing users.
+  - With 1 or 2, a day is full once that many meal times have food, snacks included: `MealTime.forCurrentTime` files a 3 pm meal under Afternoon Snack. With 3, the rule stays breakfast, lunch and dinner.
+  - `FirstDayReminder.message` lists the missing meals by name; give it wording for one and two meals ("Log today's meal to see…").
+  - Tests: extend the `FullLoggingDay` and reminder-text tests on both platforms for 1, 2 and 3 meals.
+- [ ] **"Done for today" button.** On the Nutrition tab, on a day with food logged, until the first-day recap has been shown: "Done for today? See what it was short on." It opens the recap whatever the meal count, for the day that doesn't match the usual pattern. Add how the day was completed (`meals` or `done_button`) to `first_full_day_logged`.
+- [ ] **Ask for the rating sooner.** `ReviewRequestTrigger` wants a 7-day streak on a full day. With day-1 retention near 3% almost nobody gets there; the last written App Store review is from Sep 22 2026. Ask on a full day once food has been logged on 3 days, consecutive or not, and never in the session that showed the first-day recap or a paywall. Keep the 120 days between asks and the opt-out. Measure with `review_requested`, which already exists.
+- [ ] **Duplicate a saved meal.** A reviewer asked for it on Aug 26 2026. `UserMealsView` only offers delete; add Duplicate there and in `EditMealView`, opening the copy in the editor as "<name> copy". Android: `feature/meals`.
+- [ ] **January challenge card** (the In-App Event below needs it): from Jan 1 to Jan 31, a card on the Nutrition tab counting full days toward 7, built on the streak card's progress bar and named for the diet picked in onboarding ("Your carnivore week: day 3 of 7"). Still to decide: what day 7 gives. The simplest is one free look at that week's Weekly Nutrient Watch.
+
+### Store Listing
+- [ ] **What's New (v4.7)** in `AppStoreListing.md` and the 10 localized docs: meals per day, saved meals by weight, recent water amounts, duplicate meal.
+- [ ] **Keywords:** paste the US field reworked on Dec 3 (`c375fe9`) with the submission. Recheck in Astro a few weeks after 4.7 is live.
+- [ ] **Say what Apple Health sync really writes.** The description lists "calories, protein, fat, carbs, and water". `HealthKitManager.nutrientMappings` has 39 entries: those five, the fat types, cholesterol, fiber, sugar, caffeine, 13 vitamins and 14 minerals. Five of them (biotin, iodine, chromium, molybdenum, chloride) have no values in either bundled USDA database, so the honest claim is "more than 20 vitamins and minerals"; 22 have data. Change the description (3,950 of 4,000 characters, so trim elsewhere) and the website now; the caption under screenshot 8 can wait for the next re-export. First check on a phone that Health shows magnesium after a log. Check what the Android app writes to Health Connect before touching the Play listing.
+
+### App Store Connect: January
+The rules below were checked against Apple's In-App Events and product page optimization pages on Dec 4 2026.
+- [ ] **Start the gap-first screenshot test** (open since v4.5; see `AppStoreListing.md`) as soon as 4.7 is live. At about 120 downloads a month it needs all of January to show anything. Treatment screenshots are reviewed on their own, without a new build. A new app version doesn't end a test, but Apple warns it "may impact the results" if it changes what's being tested, so leave the default screenshots alone until the test is called. That includes the caption-4 re-export: do it before the test starts or after it ends.
+- [ ] **In-App Event for January**, the "First In-App Event" in `MARKETING_ROADMAP.md`. An event can run up to 31 days and be promoted up to 14 days before it starts, and it's reviewed without a new app version. Apple rules out "general promotions that raise awareness about your app", hence the challenge card above.
+  - Jan 1–31 2027, badge Challenge, deep link `nutrientlogger://log` (a custom URL is accepted).
+  - Draft name, 30 characters at most: "7-Day Carnivore Gap Check" (25). "World Carnivore Month" (21) also fits, if the community's name for January should be on it.
+  - Draft short description, 50 at most: "Log 7 days and see what your diet runs short on" (47).
+  - Draft long description, 120 at most: "Log your meals for 7 days in January. Nutrient Logger names the vitamins and minerals your diet is short on." (108)
+  - Art: a 16:9 card image (1920 × 1080 or larger) and a 9:16 detail image (1080 × 1920 or larger).
+  - Submit it the week of Dec 14 so it can be promoted from Dec 18.
+  - A second event with plant-based wording for Veganuary can reuse the same card; up to 10 events can be published at once.
+
+### Release
+- [ ] Try the three merged features on a phone: recent water amounts, a saved meal logged in grams, and the paywall when plans fail to load (airplane mode on a fresh install).
+- [ ] Archive 4.7 with Xcode Cloud, tag it `v4.7(build)`, and submit it with What's New in all 11 languages. Android is already at versionName 4.7, versionCode 102.
+
+**After approval**
+- [ ] Two weeks in: the share of new installs that log `first_full_day_logged` against the 5 of 60 from Nov 12 to Dec 2, the split between `meals` and `done_button`, the meals-per-day answers, and how often `review_requested` fires.
+
+---
+
+## v4.8 — "Your Usual Day"
+**Theme:** Show a new user their own gaps before they've logged anything, and make a repeat day a few taps. People on restrictive diets eat the same things most days, and many take supplements the app can't see. Target: late January 2027. The 90-day plan's day-90 check is Feb 2.
+
+### Code (both apps)
+- [ ] **Usual-day builder in onboarding.** It takes the place of the sample demo day (`OnboardingDemoDashboardView`), and probably of the pick-a-food step too, so onboarding gets no longer: the hero step already loses 29% of the people who start.
+  - After diet and focus: "Tap what you eat on a normal day." A grid of everyday foods at normal servings from the 77 in `GapFoods`, already filtered by diet (`allowedKinds(for:)`), with search for anything missing.
+  - Then their own report, drawn with the real dashboard sections the way the demo day is now: "A day like this runs short on vitamin C, magnesium and folate", with the diet's usual gaps marked.
+  - Building it logs nothing. The picks are kept as the user's usuals.
+  - Analytics: `onboarding_usual_day_built` with the number of foods and of gaps shown, no food names, the same rule as `onboarding_food_breakdown_viewed`. Update `stepNames` in `OnboardingView` and the GA4 funnel exploration.
+  - Tests: the gap list for a built day, and the diet filter.
+- [ ] **Usuals on the Nutrition tab.** A day with nothing logged offers the usuals as a checklist by meal: tick what you ate, change an amount, log. It sits beside "repeat yesterday's meal" (`MealRepeat`) and saved meals. Decide whether usuals are saved meals under another name or a list of their own. People who installed before 4.8 can build theirs from Nutrition Settings.
+- [ ] **Supplements.**
+  - A supplement is a custom food marked as one, with nutrients per dose: vitamin D 50 µg, magnesium 400 mg, or an electrolyte mix's sodium, potassium and magnesium.
+  - "My supplements" is the daily stack, logged with one tap from the Nutrition tab. It isn't logged automatically; the log should show what was taken.
+  - Supplements get their own meal time, so they don't count as a meal for the full-day rule and show as their own card. A new `MealTime` case is a stored-data change on both platforms: check the migrations, the CSV export, the widget and Health sync.
+  - Nutrient details tell food from supplements ("38% from food, 100% from supplements").
+  - They count toward the first-day recap, the Weekly Nutrient Watch and upper limits like any other log. "High this week" is where a doubled-up supplement shows.
+  - Tests: the full-day rule ignores the supplements meal time; totals include it.
+
+### Store Listing
+- [ ] **What's New (v4.8)** and a description line for supplements, in all 11 languages.
+- [ ] Look up "supplement tracker" in Astro before spending keyword characters on it.
+- [ ] New screenshots wait for the gap-first test's result. If it won, the usual-day report is the natural first screenshot.
+
+### Measure
+- Onboarding completion must not fall: 22 of 72 finished between Nov 12 and Dec 2.
+- The share of new installs reaching `first_full_day_logged`, and day-1 retention against the 90-day plan's 20% target.
+- How many people set up a supplement stack, and how often it's logged.
+
+---
+
+## v4.9 — "Say What You Ate"
+**Theme:** Logging friction is the complaint in the genuine reviews since 2022. Answer it the way only an offline app can: describe a meal in words or photograph a label, and nothing leaves the phone. This is also the release to launch in public, with a lifetime unlock and the Android app as news. Target: late February 2027, ahead of National Nutrition Month in March. It could ship as 5.0: `MARKETING_ROADMAP.md` allows one launch per major version, and the Show HN and Product Hunt launches planned for v4.0 are still open there.
+
+### Code (both apps)
+- [ ] **Type or dictate a meal.** One field on the search screen: "3 eggs, 8 oz ribeye and a tablespoon of butter".
+  - Split it into items, read each amount and unit, and match each food with the existing search ranking. Search already splits "bagel with cream cheese" into its parts; this adds amounts.
+  - Show the result as a list to confirm, each row editable (food, portion, amount), then log it all to one meal.
+  - Start with a rule-based parser: it runs on every phone and can be unit-tested. Where the phone has an on-device language model (Apple's Foundation Models framework on iOS 26 with Apple Intelligence, Gemini Nano through ML Kit on the Android phones that have it), use it for the messier sentences, behind the same confirmation list. Never a network call.
+  - Dictation is the keyboard's microphone: no speech framework and no new permission.
+  - Analytics: how many items were parsed, corrected and removed. Counts only, no text.
+  - Tests: a table of amounts and units ("a", "half", "1/2", "8oz", "two"), splitting on commas, "and" and "with", and what happens to a food that isn't found.
+- [ ] **Scan a nutrition label.** On-device text recognition (Vision on iOS, ML Kit's bundled recognizer on Android) reads a Nutrition Facts or Supplement Facts panel into the custom-food form, to check before saving.
+  - Offer it where a barcode scan finds nothing, and on the custom-food form. Keep the barcode on the custom food (`CustomFood.barcode` exists) so the next scan finds it.
+  - US labels first, then the EU's per-100 g tables: Germany is the top install market.
+  - Tests: parse saved label text, including % Daily Value lines and "less than 1 g".
+- [ ] **Lifetime unlock.** A one-time purchase beside the subscriptions: a non-consumable on the App Store, a one-time product on Google Play.
+  - `SubscriptionManager.isSubscribed()` returns on the first entitlement it reads; with two kinds of product it has to look at all of them. The profile's subscription card needs a lifetime state (no renewal date), and both paywalls a third option.
+  - Price still to decide, somewhere from $59.99 to $79.99 against $39.99 a year full and $19.99 at launch. The app has no server costs, so the only risk is taking sales from the yearly plan: compare proceeds per download before and after, as with the Jan 8 2027 price check.
+  - The 7-day trial stays on the subscriptions.
+
+### Launch
+- [ ] **Settle the analytics answer first.** It's the open pre-flight item in `HN_LAUNCH_POST.md`, and neither app can turn Firebase Analytics off. Suggested: a "Share anonymous usage data" switch in Profile (`setAnalyticsCollectionEnabled`), named in the post.
+- [ ] Rewrite `HN_LAUNCH_POST.md`, which is written for v4.0, around on-device logging, the lifetime price and Android, and finish its pre-flight list.
+- [ ] Post to Show HN, Product Hunt, r/androidapps and r/iosapps, linking to the site or a custom product page instead of the raw store link.
+- [ ] Email the Buttondown list.
+
+### Store Listing
+- [ ] **What's New**, the description and screenshots for typed logging and label scan, in all 11 languages. Like search, typed logging reads English food names only; say so in the other 10.
+
+---
+
+## Content: "A day in micronutrients" *(weekly through January)*
+The format of "What a Carnivore Day Looks Like in Micronutrients" (Nov 6 2026): real days logged in the app, every vitamin and mineral from USDA data, and a swap or two that closes gaps. Each post also yields a chart image and a 30-second screen recording to post where a community's rules allow; `MARKETING_ROADMAP.md` still rules out link-dropping. Mondays, like the last three posts.
+
+- [ ] Dec 28: a lion diet day (beef, salt, water), out before World Carnivore Month starts
+- [ ] Jan 4: a vegan day, for Veganuary
+- [ ] Jan 11: a keto day
+- [ ] Jan 18: a one-meal-a-day day, which pairs with 4.7's meals-per-day setting
+- [ ] Jan 25: a fast-food day
+- [ ] Feb 1: Bryan Johnson's Blueprint, from his published protocol with a source for every food; it leans on supplements, which pairs with 4.8
+
+---
+
 ## Backlog (v4.x and beyond)
 
 These are worth tracking but don't have a clear version slot yet:
