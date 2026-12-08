@@ -127,7 +127,7 @@ WEBSITE_STRATEGY.md says skip social media — right call for the follow-me trea
 
 The picks from it are v4.7–v4.9 in `APP_ROADMAP.md`, along with the "day in micronutrients" post schedule; the app ideas that weren't picked are in that file's Backlog. Already tracked and still open: the featuring nomination and the comparison and "best offline tracker" pages above, and the Carnivore Diet Guide promo card (`APP_ROADMAP.md`, v4.6).
 
-- [ ] **Custom product pages by diet** — carnivore, keto and plant-based pages, each with its own first screenshots. Apple now lets a custom product page take keywords from the app's keyword field, so it shows in search for them in place of the default page. Adds to the two pages in Phase 1 #3.
+- [ ] **Custom product pages by diet** — carnivore, keto and plant-based pages, each with its own first screenshots. Apple now lets a custom product page take keywords from the app's keyword field, so it shows in search for them in place of the default page. Adds to the two pages in Phase 1 #3. Carnivore page submitted for review Dec 8 2026 (AppStoreListing.md → Custom Product Pages); keto and plant-based next.
 - [ ] **Answer two reviews** — 37 have no reply. The two worth one: the 3-star from Sep 1 2026 asking for simpler logging, and the 4-star from Aug 30 2026 asking for a free trial. v4.5 shortened logging, and the trial exists.
 - [ ] **Coaches as a channel** — free Premium and client offer codes for carnivore and keto coaches, plus a PDF report (30-day averages, gaps, top sources) a client can send them. The report would be a new app feature; today there's only the CSV export.
 - [ ] **Free web calculators** — a carnivore gap finder, "how much liver is too much" (the vitamin A and copper upper limits), keto electrolytes. They earn links and double as web pieces for the portfolio. Single-purpose tools, not the web version of the app ruled out below.
@@ -156,6 +156,7 @@ Every link to a store from outside the App Store carries a campaign, so App Stor
 - **Google Play:** `https://play.google.com/store/apps/details?id=com.jasonsapps.nutrientlogger&referrer=utm_source%3DSOURCE%26utm_medium%3DMEDIUM%26utm_campaign%3DCAMPAIGN`
 - **Campaign names:** lowercase letters, digits and dashes, at most 30 characters (App Store Connect's limit). A campaign only shows once at least 5 Apple accounts have installed through it, and only for people who share analytics with developers.
 - **The website does this itself** (`website/src/lib/storeLinks.mjs`): `site-home` for the home page buttons, `site-footer` for the footer on every page, and `blog-` plus the post's slug, cut to whole words, for links inside a post. The build fails if two posts would get the same campaign.
+- **Custom product pages:** add `ppid=PRODUCT_PAGE_ID&` after the `?` of an App Store link to open a custom product page. On the website, a post with `productPage: carnivore` in its frontmatter does this for every App Store link in the post and for the footer badge; the page IDs are in `CUSTOM_PRODUCT_PAGES` in `storeLinks.mjs`. The two carnivore posts use it since Dec 8 2026.
 - **Everything else needs a link made by hand:** newsletter (`email-YYYY-MM`), Reddit (`reddit-SUBREDDIT`), each creator (`creator-NAME`), launches (`hn-launch`, `producthunt`).
 
 ---

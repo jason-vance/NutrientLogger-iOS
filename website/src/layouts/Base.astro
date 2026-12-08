@@ -5,9 +5,11 @@ import { appStoreUrl, googlePlayUrl } from '../lib/storeLinks.mjs';
 interface Props {
   title: string;
   description?: string;
+  /** Custom product page for the footer's App Store badge (see CUSTOM_PRODUCT_PAGES). */
+  productPage?: string;
 }
 
-const { title, description = 'Track 80+ vitamins, minerals, and amino acids completely offline. Your food log never leaves your device. Available on the App Store.' } = Astro.props;
+const { title, description = 'Track 80+ vitamins, minerals, and amino acids completely offline. Your food log never leaves your device. Available on the App Store.', productPage } = Astro.props;
 const base = import.meta.env.BASE_URL;
 
 // Cloudflare Web Analytics: Web Analytics → nutrientlogger.com → Manage site, the token in the JS
@@ -70,7 +72,7 @@ const countVisits = import.meta.env.PROD && cloudflareAnalyticsToken !== '';
   <footer class="site-footer">
     <div class="container footer-content">
       <div class="store-badges">
-        <a href={appStoreUrl('site-footer')} class="app-store-link" aria-label="Download on the App Store">
+        <a href={appStoreUrl('site-footer', productPage)} class="app-store-link" aria-label="Download on the App Store">
           <img src={`${base}images/app-store-badge.svg`} alt="Download on the App Store" class="app-store-badge">
         </a>
         <a href={googlePlayUrl('site-footer')} class="google-play-link" aria-label="Get it on Google Play">

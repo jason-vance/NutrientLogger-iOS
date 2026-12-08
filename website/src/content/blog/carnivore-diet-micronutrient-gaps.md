@@ -4,6 +4,7 @@ description: "Carnivore is one of the most nutrient-dense ways to eat — but mu
 date: 2026-07-06
 author: Jason Vance
 tags: [carnivore, micronutrients, diet]
+productPage: carnivore
 ---
 
 I'm going to say something that might get me yelled at in r/carnivore: eating meat doesn't automatically mean you're getting all your micronutrients.

@@ -4,6 +4,7 @@ description: "Two real days of carnivore eating, run through USDA data nutrient 
 date: 2026-11-06
 author: Jason Vance
 tags: [carnivore, micronutrients, diet]
+productPage: carnivore
 ---
 
 A few months ago I wrote about [the carnivore micronutrient gaps nobody talks about](/blog/carnivore-diet-micronutrient-gaps). That post made the case in general terms. This one shows the numbers.

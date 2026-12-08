@@ -10,17 +10,18 @@ Carnivore Diet Vitamin Tracker
 - Primary: Lifestyle
 - Secondary: Health & Fitness
 
-## Keywords (96/100 chars)
-usda,mineral,deficiency,paleo,sodium,protein,cholesterol,d,zinc,potassium,iron,simple,calculator
+## Keywords (95/100 chars)
+usda,mineral,deficiency,carnivore,paleo,sodium,protein,cholesterol,d,zinc,potassium,iron,simple
 
 ### Why (v4.7, from Astro's US data, Dec 3 2026)
 Three weeks after the v4.5 listing went live. The carnivore subtitle is climbing on longer searches: *carnivore diet app tracker* went from #91 to #34, *free carnivore diet app tracker* is #11, *nutrient tracker* is #70 and *food logger* #21. Its main targets, *carnivore diet* (39/38) and *vitamin tracker* (29/21), aren't in the top 250 yet, so the subtitle stays.
 
-- Removed *vitamin*, *carnivore* and *diet*: they're already in the subtitle, so they wasted 23 characters here.
+- Removed *vitamin* and *diet*: they're already in the subtitle, so they wasted 14 characters here.
+- Kept *carnivore* even though the subtitle has it: the carnivore custom product page can only use keywords from this field, and Apple removes a keyword from the page when it leaves the field (Dec 8 2026).
 - Removed *keto*, *macro* and *vegan*: unranked everywhere after three weeks; every tracked keto and macro search has difficulty 59-81.
 - Added *usda* back (now popularity 32, difficulty 7, unranked). Astro showed popularity 5 when it was dropped.
 - Added *zinc* (30/11), *potassium* (22/23) and *iron* (19/23). Bare words, so many searchers may want supplements, not a tracker. *Magnesium* and *electrolyte* were checked too but are both 5/5.
-- Added *simple* (*simple food tracker* 20/23) and *calculator* (*nutrient calculator* 11/23).
+- Added *simple* (*simple food tracker* 20/23). *Calculator* (*nutrient calculator* 11/23) was planned too but gave way to *carnivore*.
 - Kept *deficiency* (*vitamin deficiency* #27, *deficiency* #37) and *mineral*, *paleo*, *sodium*, *protein*, *cholesterol*, *d* for now; none rank yet but all are low-difficulty or on-niche.
 - Popularity numbers moved a lot since Nov 10 (*usda* 5→32, *vitamin tracker* 6→29), so treat them as rough. Check again a few weeks after 4.7 is live.
 
@@ -181,3 +182,45 @@ Apple will require Duo screenshots from April 2027: 1398 × 2034 for the outer d
 Cut for v4.4 (10-screenshot limit), re-add if a slot frees up:
 - Understand Why It Matters
     Quick, clear explanations for every nutrient you track
+## Custom Product Pages
+
+A custom product page is a second version of the store page with its own screenshots, promotional text and keywords. It has its own URL, so links from carnivore posts, creators or ads can land on it, and Apple can show it in search for the keywords assigned to it. App Store Connect → the app → Custom Product Pages. Apple reviews each page on its own, without an app update. Its metrics show up after 5 first-time downloads.
+
+### Carnivore (Dec 2026)
+
+**Keyword:** carnivore. Apple only offers words from the live version's keyword field, so *carnivore* has to stay there: 4.6.1's field and the 4.7 field above both have it. If a version ever ships without it, Apple drops it from this page too.
+
+**Promotional text (165/170 chars)**
+Carnivore can run short on vitamin C, folate, magnesium and manganese. Log your meals and see every vitamin and mineral you're missing. Ad-free, offline, no account.
+
+**Screenshots** (6.9" iPhone, 1290 × 2796, in `docs/store-screenshots/cpp-carnivore/`):
+
+1. What Carnivore Leaves Out
+    Log a day, see which vitamins and minerals ran short
+    (`1-what-carnivore-leaves-out.png`, the first-day recap)
+2. Every Vitamin in Your Steak
+    47 nutrients in one steak, not just protein and fat
+    (`2-every-vitamin-in-your-steak.png`, the food breakdown)
+3. Built for Carnivore
+    Flags the gaps a meat-only diet can leave
+    (`3-built-for-carnivore.png`, the diet picker)
+
+4. Your Data Never Leaves Your Phone
+5. Spot Deficiencies Before They Become Problems
+6. Watch Your Whole Health, Not Just Your Plate
+7. Goals Built for Your Body
+8. Your Go-To Meals, One Tap Away
+9. Log Anything in Seconds
+10. Build a Habit That Sticks
+
+4-10 are the default page's, copied over. Dropped to stay at 10: "Every vitamin and mineral, not just calories" (screenshot 2 says it for carnivore), "Everything in One Place" (Apple Health) and "Understand Why It Matters". They're still in the Asset Library. Only the 6.9" set is changed; the smaller iPhone sizes scale down from it, and iPhone Duo keeps the default page's set.
+
+**In App Store Connect:** reference name "Carnivore", created Dec 8 2026 as a copy of 4.6.1's page and submitted for review the same day. Product page ID `81ce0bb7-a36c-40ad-b80c-c953f35c2f33`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=81ce0bb7-a36c-40ad-b80c-c953f35c2f33` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link). The website's two carnivore posts already link there through their `productPage: carnivore` frontmatter; until Apple approves the page, that link opens the default page.
+
+The raw captures are in `raw/`. To make them again: build for the iPhone 17 Pro Max simulator, override the status bar (`xcrun simctl status_bar <device> override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3`), launch with `-screenshots -screenshotScene <firstDayRecap|foodBreakdown|personalize> -screenshotDiet carnivore` and capture with `xcrun simctl io <device> screenshot`. Then frame each one in the live screenshots' style:
+
+    swift scripts/frame_store_screenshot.swift raw.png out.png "Caption" "Smaller line"
+
+The script's sizes and positions were measured from the live screenshots, and the phone moves down as the text gets longer, as it does in the live set. Keep the smaller line to two lines: check the output for a word left alone on a third.
+
+For keto or plant-based pages, change `-screenshotDiet` (`ketoLowCarb`, `plantBased`, ...) and the captions.
