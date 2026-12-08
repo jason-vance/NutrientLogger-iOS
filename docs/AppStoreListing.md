@@ -10,8 +10,10 @@ Carnivore Diet Vitamin Tracker
 - Primary: Lifestyle
 - Secondary: Health & Fitness
 
-## Keywords (100/100 chars)
-usda,mineral,deficiency,carnivore,paleo,keto,sodium,protein,cholesterol,d,zinc,potassium,iron,simple
+## Keywords (98/100 chars)
+usda,mineral,deficiency,carnivore,paleo,keto,vegan,sodium,cholesterol,d,zinc,potassium,iron,simple
+
+Set on the 4.7 version in App Store Connect on Dec 8 2026.
 
 ### Why (v4.7, from Astro's US data, Dec 3 2026)
 Three weeks after the v4.5 listing went live. The carnivore subtitle is climbing on longer searches: *carnivore diet app tracker* went from #91 to #34, *free carnivore diet app tracker* is #11, *nutrient tracker* is #70 and *food logger* #21. Its main targets, *carnivore diet* (39/38) and *vitamin tracker* (29/21), aren't in the top 250 yet, so the subtitle stays.
@@ -19,11 +21,12 @@ Three weeks after the v4.5 listing went live. The carnivore subtitle is climbing
 - Removed *vitamin* and *diet*: they're already in the subtitle, so they wasted 14 characters here.
 - Kept *carnivore* even though the subtitle has it: the carnivore custom product page can only use keywords from this field, and Apple removes a keyword from the page when it leaves the field (Dec 8 2026).
 - Kept *keto* for the same reason: the keto custom product page uses it (Dec 8 2026). It's unranked, and every tracked keto search has difficulty 59-81, so it's here for the page, not for search.
-- Removed *macro* and *vegan*: unranked everywhere after three weeks; every tracked macro search has difficulty 59-81.
+- Kept *vegan* for the plant-based custom product page (Dec 8 2026), and dropped *protein* to make room: popularity 6, difficulty 45, the least searched for how hard it is.
+- Removed *macro*: unranked everywhere after three weeks; every tracked macro search has difficulty 59-81.
 - Added *usda* back (now popularity 32, difficulty 7, unranked). Astro showed popularity 5 when it was dropped.
 - Added *zinc* (30/11), *potassium* (22/23) and *iron* (19/23). Bare words, so many searchers may want supplements, not a tracker. *Magnesium* and *electrolyte* were checked too but are both 5/5.
 - Added *simple* (*simple food tracker* 20/23). *Calculator* (*nutrient calculator* 11/23) was planned too but gave way to *carnivore*.
-- Kept *deficiency* (*vitamin deficiency* #27, *deficiency* #37) and *mineral*, *paleo*, *sodium*, *protein*, *cholesterol*, *d* for now; none rank yet but all are low-difficulty or on-niche.
+- Kept *deficiency* (*vitamin deficiency* #27, *deficiency* #37) and *mineral*, *paleo*, *sodium*, *cholesterol*, *d* for now; none rank yet but all are low-difficulty or on-niche.
 - Popularity numbers moved a lot since Nov 10 (*usda* 5→32, *vitamin tracker* 6→29), so treat them as rough. Check again a few weeks after 4.7 is live.
 
 ### Why (v4.5, from Astro's US data, Nov 10 2026)
@@ -92,6 +95,7 @@ Trend charts, the Weekly Nutrient Watch, Apple Health sync, weight goals and you
 • Log a saved meal by weight: enter the grams you ate instead of a number of servings
 • Duplicate a saved meal to make a variation without starting over
 • Water: the last three amounts you typed are now one-tap buttons
+• Fixed: a nutrient you got none of could go unflagged. A day of plant foods now shows low B12, and a carnivore day shows low vitamin C
 • Fixed: when plans couldn't load, the Premium screen spun forever, and during setup there was no way past it
 
 ## What's New (v4.6.1)
@@ -228,7 +232,7 @@ For keto or plant-based pages, change `-screenshotDiet` (`ketoLowCarb`, `plantBa
 
 ### Keto (Dec 2026)
 
-**Keyword:** keto. It's in 4.6.1's keyword field and was put back in the 4.7 field above (Dec 8 2026, filling it to 100 characters), so the page keeps it when 4.7 ships. Keep *keto* in the field in later releases too. Keto searches are hard to rank for (difficulty 59-81 in Astro), so the page matters more as a link target than in search.
+**Keyword:** keto. It's in 4.6.1's keyword field and was put back in the 4.7 field above (Dec 8 2026), so the page keeps it when 4.7 ships. Keep *keto* in the field in later releases too. Keto searches are hard to rank for (difficulty 59-81 in Astro), so the page matters more as a link target than in search.
 
 **Promotional text (160/170 chars)**
 Keto can run short on magnesium, potassium, vitamin C and folate. Log your meals and see every vitamin and mineral you're missing. Ad-free, offline, no account.
@@ -250,3 +254,34 @@ Keto can run short on magnesium, potassium, vitamin C and folate. Log your meals
 Captured with `-screenshotDiet ketoLowCarb`.
 
 **In App Store Connect:** reference name "Keto", created Dec 8 2026 as a copy of 4.6.1's page and submitted for review the same day. Product page ID `e791fb9b-b07b-4bce-88a1-e08fc08af4c5`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=e791fb9b-b07b-4bce-88a1-e08fc08af4c5` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link). There are no keto posts on the website yet; when one goes up, add `keto` to `CUSTOM_PRODUCT_PAGES` in `website/src/lib/storeLinks.mjs` and give the post `productPage: keto`.
+
+### Plant-based (Dec 2026)
+
+**Keyword:** vegan. It's in 4.6.1's keyword field and stays in the 4.7 field above (*protein* came out to make room), so the page keeps it when 4.7 ships. Keep *vegan* in the field in later releases too.
+
+**Promotional text (160/170 chars)**
+Plant-based diets can run short on B12, vitamin D, iron and zinc. Log your meals and see every vitamin and mineral you're missing. Ad-free, offline, no account.
+
+**Screenshots** (in `docs/store-screenshots/cpp-plant-based/`). Only two are plant-based. In 4.6.1 the first-day recap can't be used: for the plant-based demo day it says "You got at least half of every vitamin and mineral today", even though the day has no B12 and almost no vitamin D. The app dropped nutrients a food lists as 0, so the gap check read them as unmeasured rather than zero (the same bug hid vitamin C on the carnivore demo day). Fixed for 4.7: the recap then reads "You're low on vitamin B12 and vitamin D today" with the plant-based note, so once 4.7 is live it can become screenshot 3 here. The other dashboard scenes show the generic sample day (eggs, chicken, salmon).
+
+1. Built for Plant-Based
+    Keeps your B12, iron and zinc front and center
+    (`1-built-for-plant-based.png`, the diet picker)
+2. Every Vitamin in Your Oats
+    40 nutrients in one cup, and the B12 it's missing
+    (`2-every-vitamin-in-your-oats.png`, the food breakdown with oatmeal, which shows B12 and vitamin D at 0%)
+
+3. Your Data Never Leaves Your Phone
+4. Spot Deficiencies Before They Become Problems
+5. Watch Your Whole Health, Not Just Your Plate
+6. Goals Built for Your Body
+7. Your Go-To Meals, One Tap Away
+8. Log Anything in Seconds
+9. Understand Why It Matters
+10. Build a Habit That Sticks
+
+3-10 are the default page's. Dropped: "Every vitamin and mineral, not just calories" (screenshot 2 says it for plant-based) and "Everything in One Place" (Apple Health).
+
+Captured with `-screenshotDiet plantBased`. `raw/firstDayRecap.png` is the recap described above, kept for comparison.
+
+**In App Store Connect:** reference name "Plant-Based", created Dec 8 2026 as a copy of 4.6.1's page. It's in a draft submission (App Review → Drafts) but couldn't be submitted: App Store Connect allows two submissions in review at a time, and the carnivore and keto pages held both. Submit the draft once one of them finishes. Product page ID `085afeb3-9243-4bd7-ae63-8a40e377b757`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=085afeb3-9243-4bd7-ae63-8a40e377b757` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link).
