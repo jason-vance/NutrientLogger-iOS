@@ -1,0 +1,66 @@
+// Store links that say where a download came from. App Store links carry a campaign token
+// (App Store Connect → Analytics → Campaigns) and Google Play links carry UTM tags (Play Console →
+// store listing acquisition), so each page's store buttons count as their own campaign.
+
+const APP_STORE_URL = 'https://apps.apple.com/app/nutrient-logger-food-tracker/id1536557332';
+const APP_STORE_PROVIDER_TOKEN = '438865';
+const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.jasonsapps.nutrientlogger';
+
+/** App Store Connect rejects longer campaign names. */
+export const MAX_CAMPAIGN_LENGTH = 30;
+
+export function appStoreUrl(campaign) {
+  return `${APP_STORE_URL}?pt=${APP_STORE_PROVIDER_TOKEN}&ct=${checkedCampaign(campaign)}&mt=8`;
+}
+
+export function googlePlayUrl(campaign) {
+  const referrer = `utm_source=nutrientlogger.com&utm_medium=website&utm_campaign=${checkedCampaign(campaign)}`;
+  return `${GOOGLE_PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
+}
+
+/** "blog-" and as many whole words of the post's slug as fit in 30 characters. */
+export function blogCampaign(slug) {
+  let campaign = 'blog';
+  for (const word of slug.split('-')) {
+    if (campaign.length + 1 + word.length > MAX_CAMPAIGN_LENGTH) break;
+    campaign += `-${word}`;
+  }
+  return campaign;
+}
+
+function checkedCampaign(campaign) {
+  if (!/^[a-z0-9-]+$/.test(campaign) || campaign.length > MAX_CAMPAIGN_LENGTH) {
+    throw new Error(`Store link campaign "${campaign}" must be lowercase letters, digits and dashes, at most ${MAX_CAMPAIGN_LENGTH} characters.`);
+  }
+  return campaign;
+}
+
+const campaignsBySlug = new Map();
+
+/**
+ * Rehype plugin for blog posts: points every App Store and Google Play link in a post at that
+ * post's campaign. Fails the build if two posts would share a campaign.
+ */
+export function rehypeStoreLinks() {
+  return (tree, file) => {
+    const path = file.path ?? file.history?.[0];
+    const slug = path ? path.split('/').pop().replace(/\.mdx?$/, '') : null;
+    if (!slug) return;
+    const campaign = blogCampaign(slug);
+    const owner = [...campaignsBySlug].find(([other, c]) => c === campaign && other !== slug);
+    if (owner) {
+      throw new Error(`Posts "${owner[0]}" and "${slug}" would share the store link campaign "${campaign}".`);
+    }
+    campaignsBySlug.set(slug, campaign);
+    rewriteLinks(tree, campaign);
+  };
+}
+
+function rewriteLinks(node, campaign) {
+  if (node.type === 'element' && node.tagName === 'a' && typeof node.properties?.href === 'string') {
+    const href = node.properties.href;
+    if (href.startsWith(APP_STORE_URL)) node.properties.href = appStoreUrl(campaign);
+    else if (href.startsWith(GOOGLE_PLAY_URL)) node.properties.href = googlePlayUrl(campaign);
+  }
+  for (const child of node.children ?? []) rewriteLinks(child, campaign);
+}

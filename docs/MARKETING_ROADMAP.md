@@ -136,7 +136,7 @@ The picks from it are v4.7–v4.9 in `APP_ROADMAP.md`, along with the "day in mi
 
 ## Measurement (monthly review — first Monday of each month)
 
-Check App Store Connect + Plausible and record in the log below:
+Check App Store Connect, Play Console and Cloudflare Web Analytics (the website, chosen Dec 7 2026 because it's free and cookieless) and record in the log below:
 
 - **Installs by source** (App Store Connect → Sources): which channel is actually moving downloads?
 - **Storefront breakdown**: did DE/NL/SE listing localization lift impressions → installs?
@@ -148,6 +148,16 @@ Check App Store Connect + Plausible and record in the log below:
 
 Rule: after 90 days of data, double down on the top channel and cut the bottom one.
 
+### Tracking links (since Dec 7 2026)
+
+Every link to a store from outside the App Store carries a campaign, so App Store Connect → Analytics → Campaigns and Play Console's UTM report can say which ones bring downloads.
+
+- **App Store:** `https://apps.apple.com/app/nutrient-logger-food-tracker/id1536557332?pt=438865&ct=CAMPAIGN&mt=8`
+- **Google Play:** `https://play.google.com/store/apps/details?id=com.jasonsapps.nutrientlogger&referrer=utm_source%3DSOURCE%26utm_medium%3DMEDIUM%26utm_campaign%3DCAMPAIGN`
+- **Campaign names:** lowercase letters, digits and dashes, at most 30 characters (App Store Connect's limit). A campaign only shows once at least 5 Apple accounts have installed through it, and only for people who share analytics with developers.
+- **The website does this itself** (`website/src/lib/storeLinks.mjs`): `site-home` for the home page buttons, `site-footer` for the footer on every page, and `blog-` plus the post's slug, cut to whole words, for links inside a post. The build fails if two posts would get the same campaign.
+- **Everything else needs a link made by hand:** newsletter (`email-YYYY-MM`), Reddit (`reddit-SUBREDDIT`), each creator (`creator-NAME`), launches (`hn-launch`, `producthunt`).
+
 ---
 
 ## Monthly log
@@ -155,6 +165,7 @@ Rule: after 90 days of data, double down on the top channel and cut the bottom o
 | Month | Installs | MAU | Ratings | Top source | Notes |
 |---|---|---|---|---|---|
 | Jul 2026 (baseline) | | ~300 MAU | | | Phase 1 begins |
+| Sep 8–Dec 6 2026 (90 days) | 223 (209 first-time) | | | App Store search, 170 | ChatGPT sent 26, more than every website together (8). Proceeds $59, about 26 cents a download. Top countries: US 94, Germany 33. Impressions fell from about 105 to about 60 a day on Nov 12, when v4.5's listing went live; downloads didn't. The website has no analytics yet; store links tagged Dec 7. |
 
 ---
 
