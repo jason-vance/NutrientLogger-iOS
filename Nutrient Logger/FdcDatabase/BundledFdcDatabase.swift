@@ -102,13 +102,21 @@ class BundledFdcDatabase: RemoteDatabase {
         var groups = [NutrientGroup]()
         groups.append(group)
 
-        return FoodItem(
+        var item = FoodItem(
             fdcId: food.fdcId,
             name: food.description,
             fdcType: food.dataType,
             nutrientGroups: groups,
             gramWeight: 100
         )
+        item.zeroNutrientNumbers = Self.zeroNutrientNumbers(nutrients)
+        return item
+    }
+
+    /// The nutrients a food lists as 0. `nutrientsFrom` drops them, but the gap check needs to know
+    /// they were measured, or a day with no B12 at all never reads as low on B12.
+    static func zeroNutrientNumbers(_ nutrients: [FdcNutrientLink:FdcNutrient]) -> Set<String> {
+        Set(nutrients.filter { link, _ in link.amount == 0 }.map { _, nutrient in nutrient.nutrientNumber })
     }
 
     private func nutrientsFrom(_ nutrients: [FdcNutrientLink:FdcNutrient]) -> [Nutrient] {

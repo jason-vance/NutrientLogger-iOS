@@ -47,7 +47,13 @@ struct FoodItem: Identifiable, Codable {
     }
     
     public var nutrientGroups: [NutrientGroup] = []
-    
+
+    /// Nutrients the USDA data lists as exactly 0. They're left out of `nutrientGroups` so screens
+    /// don't fill up with empty rows, but they were still measured: oatmeal with 0 B12 has no B12,
+    /// which isn't the same as a food that doesn't report B12 at all. Optional so FoodItem JSON
+    /// without it (the screenshot mocks) still decodes.
+    public var zeroNutrientNumbers: Set<String>? = nil
+
     private var portion: Portion?
     
     public init(fdcId: Int) {
@@ -83,6 +89,14 @@ struct FoodItem: Identifiable, Codable {
         self.nutrientGroups = nutrientGroups
         self.amount = amount
         self.gramWeight = gramWeight
+    }
+
+    /// Whether the food's data gives a value for this nutrient, 0 included.
+    func reports(nutrientNumber: String) -> Bool {
+        if zeroNutrientNumbers?.contains(nutrientNumber) == true { return true }
+        return nutrientGroups.contains { group in
+            group.nutrients.contains { $0.fdcNumber == nutrientNumber }
+        }
     }
 
     //TODO: allow for applying a new portion

@@ -305,7 +305,8 @@ struct DashboardWeeklyNutrientWatchSection: View {
         let foodsByDate = Dictionary(grouping: foods) { $0.dateLogged }
         var totals: [String: (total: Double, nutrient: Nutrient)] = [:]
         var gramsByNutrientAndFood: [String: [String: Double]] = [:]
-        // Food weight eaten, and the part of it from foods that report each nutrient at all.
+        // Food weight eaten, and the part of it from foods that report each nutrient at all
+        // (a reported 0 counts: lentils have no B12, which is different from not knowing).
         var totalFoodGrams = 0.0
         var reportedFoodGrams: [String: Double] = [:]
 
@@ -326,7 +327,9 @@ struct DashboardWeeklyNutrientWatchSection: View {
             for nutrientId in nutrientIds {
                 let pairs = dayAggregator.nutrientsByNutrientNumber[nutrientId] ?? []
                 let amount = pairs.reduce(into: 0.0) { $0 += $1.nutrient.amount }
-                reportedFoodGrams[nutrientId, default: 0] += pairs.reduce(0) { $0 + $1.food.amount * $1.food.gramWeight }
+                reportedFoodGrams[nutrientId, default: 0] += foodItems
+                    .filter { $0.reports(nutrientNumber: nutrientId) }
+                    .reduce(0) { $0 + $1.amount * $1.gramWeight }
 
                 if contributionNutrientIds.contains(nutrientId) {
                     for pair in pairs {
