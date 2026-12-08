@@ -68,6 +68,7 @@ I grafici di tendenza, il controllo settimanale, la sincronizzazione con Apple S
 • Registra un pasto salvato a peso: inserisci i grammi che hai mangiato invece di un numero di porzioni
 • Duplica un pasto salvato per creare una variante senza ricominciare da capo
 • Acqua: le ultime tre quantità che hai digitato ora sono pulsanti a un tocco
+• Corretto: un nutriente che non avevi assunto affatto poteva non essere segnalato come basso. Ora una giornata a base vegetale mostra B12 bassa, e una giornata carnivora vitamina C bassa
 • Corretto: se i piani non si caricavano, la schermata Premium restava in caricamento all'infinito e durante la configurazione non c'era modo di superarla
 
 ## What's New (v4.6.1)

@@ -68,6 +68,7 @@ Trendkurvor, den veckovisa näringskollen, Apple Hälsa-synk, viktmål och egna 
 • Logga en sparad måltid efter vikt: ange hur många gram du åt i stället för ett antal portioner
 • Duplicera en sparad måltid för att göra en variant utan att börja om
 • Vatten: de tre senaste mängderna du skrev in är nu knappar med ett tryck
+• Fixat: ett näringsämne du inte fått i dig alls kunde missas. En växtbaserad dag visar nu för lite B12, och en dag på carnivore för lite C-vitamin
 • Fixat: när prenumerationerna inte kunde laddas snurrade Premium-skärmen i all oändlighet, och vid första starten gick det inte att komma förbi den
 
 ## What's New (v4.6.1)

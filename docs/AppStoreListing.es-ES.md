@@ -68,6 +68,7 @@ Las gráficas de tendencia, la revisión semanal, la sincronización con Apple S
 • Registra una comida guardada por peso: introduce los gramos que has comido en lugar de un número de raciones
 • Duplica una comida guardada para crear una variante sin empezar de cero
 • Agua: las tres últimas cantidades que escribiste son ahora botones de un toque
+• Corregido: un nutriente del que no tomabas nada podía no marcarse como bajo. Ahora un día de alimentación vegetal muestra B12 baja, y un día de dieta carnívora, vitamina C baja
 • Corregido: si los planes no se cargaban, la pantalla de Premium se quedaba cargando sin fin, y durante la configuración no había forma de salir de ella
 
 ## What's New (v4.6.1)

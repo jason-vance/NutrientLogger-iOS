@@ -68,6 +68,7 @@ Os gráficos de tendência, o acompanhamento semanal de nutrientes, a sincroniza
 • Registre uma refeição salva por peso: informe os gramas que você comeu em vez de um número de porções
 • Duplique uma refeição salva para criar uma variação sem começar do zero
 • Água: as três últimas quantidades que você digitou agora são botões de um toque
+• Corrigido: um nutriente do qual você não consumiu nada podia não aparecer como baixo. Agora um dia de alimentação vegetal mostra B12 baixa, e um dia de dieta carnívora, vitamina C baixa
 • Corrigido: quando os planos não carregavam, a tela do Premium ficava carregando sem parar e, durante a configuração, não havia como passar dela
 
 ## What's New (v4.6.1)

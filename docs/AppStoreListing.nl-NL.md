@@ -68,6 +68,7 @@ Trendgrafieken, de wekelijkse voedingscheck, Apple Gezondheid-synchronisatie, ge
 • Log een opgeslagen maaltijd op gewicht: vul de grammen in die je at, in plaats van een aantal porties
 • Dupliceer een opgeslagen maaltijd om een variant te maken zonder opnieuw te beginnen
 • Water: de laatste drie hoeveelheden die je intypte zijn nu knoppen van één tik
+• Opgelost: een voedingsstof waar je helemaal niets van binnenkreeg, werd soms niet als tekort gemarkeerd. Een plantaardige dag toont nu te weinig B12, en een carnivoordag te weinig vitamine C
 • Opgelost: als de abonnementen niet konden laden, bleef het Premium-scherm eindeloos laden en kwam je er tijdens het instellen niet voorbij
 
 ## What's New (v4.6.1)

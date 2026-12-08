@@ -68,6 +68,7 @@ Les courbes de tendance, le bilan hebdomadaire des nutriments, la synchronisatio
 • Saisissez un repas enregistré au poids : indiquez les grammes mangés plutôt qu'un nombre de portions
 • Dupliquez un repas enregistré pour en faire une variante sans repartir de zéro
 • Eau : les trois dernières quantités que vous avez saisies s'ajoutent désormais d'une seule touche
+• Corrigé : un nutriment que vous n'aviez pas du tout consommé pouvait ne pas être signalé. Une journée végétale indique désormais un manque de B12, et une journée carnivore un manque de vitamine C
 • Corrigé : quand les abonnements ne se chargeaient pas, l'écran Premium tournait sans fin et, pendant la configuration, il était impossible d'aller plus loin
 
 ## What's New (v4.6.1)

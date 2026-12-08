@@ -68,6 +68,7 @@ Trend-Diagramme, der wöchentliche Nährstoff-Check, Apple Health Sync, Gewichts
 • Gespeicherte Mahlzeit nach Gewicht eintragen: Gib die Gramm ein, die du gegessen hast, statt einer Portionszahl
 • Dupliziere eine gespeicherte Mahlzeit, um eine Variante anzulegen, ohne von vorn anzufangen
 • Wasser: Die letzten drei eingetippten Mengen gibt es jetzt als Buttons — ein Tipp genügt
+• Behoben: Ein Nährstoff, von dem du gar nichts bekommen hast, wurde manchmal nicht als zu niedrig markiert. Ein pflanzlicher Tag zeigt jetzt zu wenig B12, ein Carnivore-Tag zu wenig Vitamin C
 • Behoben: Ließen sich die Abo-Optionen nicht laden, drehte sich der Premium-Bildschirm endlos, und bei der Einrichtung kam man nicht daran vorbei
 
 ## What's New (v4.6.1)
