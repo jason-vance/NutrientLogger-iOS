@@ -10,15 +10,16 @@ Carnivore Diet Vitamin Tracker
 - Primary: Lifestyle
 - Secondary: Health & Fitness
 
-## Keywords (95/100 chars)
-usda,mineral,deficiency,carnivore,paleo,sodium,protein,cholesterol,d,zinc,potassium,iron,simple
+## Keywords (100/100 chars)
+usda,mineral,deficiency,carnivore,paleo,keto,sodium,protein,cholesterol,d,zinc,potassium,iron,simple
 
 ### Why (v4.7, from Astro's US data, Dec 3 2026)
 Three weeks after the v4.5 listing went live. The carnivore subtitle is climbing on longer searches: *carnivore diet app tracker* went from #91 to #34, *free carnivore diet app tracker* is #11, *nutrient tracker* is #70 and *food logger* #21. Its main targets, *carnivore diet* (39/38) and *vitamin tracker* (29/21), aren't in the top 250 yet, so the subtitle stays.
 
 - Removed *vitamin* and *diet*: they're already in the subtitle, so they wasted 14 characters here.
 - Kept *carnivore* even though the subtitle has it: the carnivore custom product page can only use keywords from this field, and Apple removes a keyword from the page when it leaves the field (Dec 8 2026).
-- Removed *keto*, *macro* and *vegan*: unranked everywhere after three weeks; every tracked keto and macro search has difficulty 59-81.
+- Kept *keto* for the same reason: the keto custom product page uses it (Dec 8 2026). It's unranked, and every tracked keto search has difficulty 59-81, so it's here for the page, not for search.
+- Removed *macro* and *vegan*: unranked everywhere after three weeks; every tracked macro search has difficulty 59-81.
 - Added *usda* back (now popularity 32, difficulty 7, unranked). Astro showed popularity 5 when it was dropped.
 - Added *zinc* (30/11), *potassium* (22/23) and *iron* (19/23). Bare words, so many searchers may want supplements, not a tracker. *Magnesium* and *electrolyte* were checked too but are both 5/5.
 - Added *simple* (*simple food tracker* 20/23). *Calculator* (*nutrient calculator* 11/23) was planned too but gave way to *carnivore*.
@@ -224,3 +225,28 @@ The raw captures are in `raw/`. To make them again: build for the iPhone 17 Pro 
 The script's sizes and positions were measured from the live screenshots, and the phone moves down as the text gets longer, as it does in the live set. Keep the smaller line to two lines: check the output for a word left alone on a third.
 
 For keto or plant-based pages, change `-screenshotDiet` (`ketoLowCarb`, `plantBased`, ...) and the captions.
+
+### Keto (Dec 2026)
+
+**Keyword:** keto. It's in 4.6.1's keyword field and was put back in the 4.7 field above (Dec 8 2026, filling it to 100 characters), so the page keeps it when 4.7 ships. Keep *keto* in the field in later releases too. Keto searches are hard to rank for (difficulty 59-81 in Astro), so the page matters more as a link target than in search.
+
+**Promotional text (160/170 chars)**
+Keto can run short on magnesium, potassium, vitamin C and folate. Log your meals and see every vitamin and mineral you're missing. Ad-free, offline, no account.
+
+**Screenshots** (in `docs/store-screenshots/cpp-keto/`). The diet picker leads here, not the first-day recap: its keto note is about electrolytes, which keto eaters worry about most, while the keto demo day's recap flags manganese and thiamin.
+
+1. Built for Keto
+    Watches your magnesium, potassium and sodium
+    (`1-built-for-keto.png`, the diet picker)
+2. Every Vitamin in Your Eggs
+    54 nutrients in three eggs, more than just macros
+    (`2-every-vitamin-in-your-eggs.png`, the food breakdown)
+3. What Keto Leaves Out
+    Log a day, see which vitamins and minerals ran short
+    (`3-what-keto-leaves-out.png`, the first-day recap)
+
+4-10 are the same seven default screenshots as the carnivore page.
+
+Captured with `-screenshotDiet ketoLowCarb`.
+
+**In App Store Connect:** reference name "Keto", created Dec 8 2026 as a copy of 4.6.1's page and submitted for review the same day. Product page ID `e791fb9b-b07b-4bce-88a1-e08fc08af4c5`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=e791fb9b-b07b-4bce-88a1-e08fc08af4c5` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link). There are no keto posts on the website yet; when one goes up, add `keto` to `CUSTOM_PRODUCT_PAGES` in `website/src/lib/storeLinks.mjs` and give the post `productPage: keto`.
