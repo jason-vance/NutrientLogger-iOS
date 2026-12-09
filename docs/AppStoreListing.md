@@ -220,7 +220,7 @@ Carnivore can run short on vitamin C, folate, magnesium and manganese. Log your 
 
 4-10 are the default page's, copied over. Dropped to stay at 10: "Every vitamin and mineral, not just calories" (screenshot 2 says it for carnivore), "Everything in One Place" (Apple Health) and "Understand Why It Matters". They're still in the Asset Library. Only the 6.9" set is changed; the smaller iPhone sizes scale down from it, and iPhone Duo keeps the default page's set.
 
-**In App Store Connect:** reference name "Carnivore", created Dec 8 2026 as a copy of 4.6.1's page and submitted for review the same day. Product page ID `81ce0bb7-a36c-40ad-b80c-c953f35c2f33`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=81ce0bb7-a36c-40ad-b80c-c953f35c2f33` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link). The website's two carnivore posts already link there through their `productPage: carnivore` frontmatter; until Apple approves the page, that link opens the default page.
+**In App Store Connect:** reference name "Carnivore", created Dec 8 2026 as a copy of 4.6.1's page, submitted for review the same day and approved the same day. Product page ID `81ce0bb7-a36c-40ad-b80c-c953f35c2f33`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=81ce0bb7-a36c-40ad-b80c-c953f35c2f33` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link). The website's two carnivore posts already link there through their `productPage: carnivore` frontmatter; until Apple approves the page, that link opens the default page.
 
 The raw captures are in `raw/`. To make them again: build for the iPhone 17 Pro Max simulator, override the status bar (`xcrun simctl status_bar <device> override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3`), launch with `-screenshots -screenshotScene <firstDayRecap|foodBreakdown|personalize> -screenshotDiet carnivore` and capture with `xcrun simctl io <device> screenshot`. Then frame each one in the live screenshots' style:
 
@@ -253,7 +253,7 @@ Keto can run short on magnesium, potassium, vitamin C and folate. Log your meals
 
 Captured with `-screenshotDiet ketoLowCarb`.
 
-**In App Store Connect:** reference name "Keto", created Dec 8 2026 as a copy of 4.6.1's page and submitted for review the same day. Product page ID `e791fb9b-b07b-4bce-88a1-e08fc08af4c5`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=e791fb9b-b07b-4bce-88a1-e08fc08af4c5` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link). There are no keto posts on the website yet; when one goes up, add `keto` to `CUSTOM_PRODUCT_PAGES` in `website/src/lib/storeLinks.mjs` and give the post `productPage: keto`.
+**In App Store Connect:** reference name "Keto", created Dec 8 2026 as a copy of 4.6.1's page, submitted for review the same day and approved the same day. Product page ID `e791fb9b-b07b-4bce-88a1-e08fc08af4c5`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=e791fb9b-b07b-4bce-88a1-e08fc08af4c5` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link). There are no keto posts on the website yet; when one goes up, add `keto` to `CUSTOM_PRODUCT_PAGES` in `website/src/lib/storeLinks.mjs` and give the post `productPage: keto`.
 
 ### Plant-based (Dec 2026)
 
@@ -284,4 +284,29 @@ Plant-based diets can run short on B12, vitamin D, iron and zinc. Log your meals
 
 Captured with `-screenshotDiet plantBased`. `raw/firstDayRecap.png` is the recap described above, kept for comparison.
 
-**In App Store Connect:** reference name "Plant-Based", created Dec 8 2026 as a copy of 4.6.1's page. It's in a draft submission (App Review → Drafts) but couldn't be submitted: App Store Connect allows two submissions in review at a time, and the carnivore and keto pages held both. Submit the draft once one of them finishes. Product page ID `085afeb3-9243-4bd7-ae63-8a40e377b757`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=085afeb3-9243-4bd7-ae63-8a40e377b757` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link).
+**In App Store Connect:** reference name "Plant-Based", created Dec 8 2026 as a copy of 4.6.1's page. It waited in a draft submission (App Review → Drafts) because App Store Connect allows two submissions in review at a time and the carnivore and keto pages held both; submitted once they were approved, the evening of Dec 8 2026. Product page ID `085afeb3-9243-4bd7-ae63-8a40e377b757`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=085afeb3-9243-4bd7-ae63-8a40e377b757` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link).
+
+### Paleo (Dec 2026)
+
+**Keyword:** paleo. It's in both 4.6.1's and 4.7's keyword fields. Keep *paleo* in the field in later releases too.
+
+**Promotional text (168/170 chars)**
+Skipping dairy and grains can leave paleo short on calcium and vitamin D. Log your meals and see every vitamin and mineral you're missing. Ad-free, offline, no account.
+
+**Screenshots** (in `docs/store-screenshots/cpp-paleo/`). The recap leads, as on the carnivore page. It's from 4.7: with the zero-nutrient fix it reads "You're low on vitamin D and calcium today", while 4.6.1 shows the same day as "You're low on calcium today" (most of the day's food, by weight, lists vitamin D as 0, so 4.6.1 counted it as unmeasured). Submit this page only once 4.7 is live, so the screenshot matches the app people download.
+
+1. What Paleo Leaves Out
+    Log a day, see which vitamins and minerals ran short
+    (`1-what-paleo-leaves-out.png`, the first-day recap)
+2. Every Vitamin in Your Eggs
+    54 nutrients in three eggs, not just protein and fat
+    (`2-every-vitamin-in-your-eggs.png`, the food breakdown)
+3. Built for Paleo
+    Keeps your calcium and vitamin D front and center
+    (`3-built-for-paleo.png`, the diet picker)
+
+4-10 are the same seven default screenshots as the carnivore page.
+
+Captured with `-screenshotDiet paleo` on Dec 8 2026.
+
+**In App Store Connect:** reference name "Paleo", created Dec 8 2026 as a copy of the Carnivore page (so 4-10 came along), with the *paleo* keyword and the promotional text above saved; the three paleo screenshots were uploaded the same evening, replacing the carnivore ones, and the page shows "Ready to Submit". The screenshot order lives in App Store Connect's Asset Library: check it on the page itself after a reload, because the older `appScreenshotSets` API still lists the copied Carnivore files. Product page ID `f0f28844-1f18-4a58-a3b9-9ad9e94bdc5b`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=f0f28844-1f18-4a58-a3b9-9ad9e94bdc5b` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link). Not submitted: wait until 4.7 is live (see Screenshots above).
