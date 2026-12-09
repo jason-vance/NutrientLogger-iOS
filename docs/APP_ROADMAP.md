@@ -479,6 +479,14 @@ The rules below were checked against Apple's In-App Events and product page opti
   - Building it logs nothing. The picks are kept as the user's usuals.
   - Analytics: `onboarding_usual_day_built` with the number of foods and of gaps shown, no food names, the same rule as `onboarding_food_breakdown_viewed`. Update `stepNames` in `OnboardingView` and the GA4 funnel exploration.
   - Tests: the gap list for a built day, and the diet filter.
+- [ ] **Onboarding reordered around that result** (planned Dec 8 2026; clickable mockup at https://claude.ai/artifact/GGiwFLYCa3HTT6iFZcPuWH, source `onboarding-mockup.html` in the folder above the two repos). The aim is the fewest taps from install to "this could be worth paying for": about 6 taps to their own result and the paywall.
+  1. Diet first, with its gap note. The hero step folds into it or goes.
+  2. The usual-day grid above (the mockup says "yesterday"; pick one wording).
+  3. Their own recap, labeled as an estimate from typical portions.
+  4. A Premium preview built from that result: "Is vitamin D low every day, or just yesterday?", a week chart with their day real and the rest blurred, and one line on the Weekly Nutrient Watch.
+  5. The paywall, its headline naming their gaps ("Close your vitamin D and calcium gaps"), "Not now" always visible.
+  6. Notification permission last, its text tied to their gap ("Log dinner to see how your vitamin D did").
+  - Analytics: add `onboarding_personal_result_shown` and compare installs → personal result → trial start against 4.7's funnel. Let 4.7 run about two weeks first for a baseline.
 - [ ] **Usuals on the Nutrition tab.** A day with nothing logged offers the usuals as a checklist by meal: tick what you ate, change an amount, log. It sits beside "repeat yesterday's meal" (`MealRepeat`) and saved meals. Decide whether usuals are saved meals under another name or a list of their own. People who installed before 4.8 can build theirs from Nutrition Settings.
 - [ ] **Supplements.**
   - A supplement is a custom food marked as one, with nutrients per dose: vitamin D 50 µg, magnesium 400 mg, or an electrolyte mix's sodium, potassium and magnesium.
