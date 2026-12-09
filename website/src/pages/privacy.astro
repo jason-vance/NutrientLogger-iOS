@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// Keep in step with PrivacyPolicyView.swift in the app. The "This website" section is site-only.
+// Keep in step with PrivacyPolicyView.swift (iOS) and the privacy_* strings in Android feature/profile.
+// The "This website" section is site-only. Health Connect links here, so item 3 must cover Android.
 ---
 
 <Base
@@ -13,7 +14,7 @@ import Base from '../layouts/Base.astro';
       <header class="post-header">
         <h1>Privacy Policy</h1>
         <div class="post-meta">
-          <span>Last updated December 7, 2026</span>
+          <span>Last updated December 8, 2026</span>
         </div>
       </header>
       <div class="post-content">
@@ -49,13 +50,30 @@ import Base from '../layouts/Base.astro';
           nutrition information. No other information about you is sent with that request.
         </p>
 
-        <h3>3. Apple Health, only if you turn it on</h3>
+        <h3>3. Apple Health or Health Connect, only if you turn it on</h3>
         <p>
-          If you enable Health sync, your daily nutrition totals (calories, macros, fiber, sugar,
-          cholesterol, caffeine, vitamins, minerals, and water) and the weight, body fat, and waist
-          measurements you log are written to Apple Health, and weight, body fat, and waist measurements
-          are read from Health into the app. This stays within Apple's Health system on your device and
-          is governed by Apple's own Health privacy protections, not sent to us.
+          <strong>On iPhone:</strong> if you enable Health sync, your daily nutrition totals (calories,
+          macros, fiber, sugar, cholesterol, caffeine, vitamins, minerals, and water) and the weight,
+          body fat, and waist measurements you log are written to Apple Health, and weight, body fat, and
+          waist measurements are read from Health into the app. This stays within Apple's Health system
+          on your device and is governed by Apple's own Health privacy protections, not sent to us.
+        </p>
+        <p>
+          <strong>On Android:</strong> if you turn on Health sync in your profile, your daily calorie,
+          macro, vitamin, mineral, and water totals and the weight and body fat you log are written to
+          Health Connect. Nutrient Logger also reads weight and body fat from Health Connect, including
+          earlier measurements, so ones from your other apps and devices appear in your history. This
+          data stays in Health Connect on your device and is governed by Health Connect's own privacy
+          protections, not sent to us.
+        </p>
+        <p>
+          On either platform, health data is used only to show and sync your own logs. It is never sold,
+          shared, used for advertising, or included in analytics. Nutrient Logger's use of information
+          received from Health Connect adheres to the
+          <a href="https://support.google.com/googleplay/android-developer/answer/12991134">Health Connect
+          Permissions policy</a>, including its Limited Use requirements. You can turn sync off in the app
+          at any time, or change what Nutrient Logger can access in the Health app's or Health Connect's
+          settings.
         </p>
 
         <h2>No ads</h2>
