@@ -89,6 +89,62 @@ Trend charts, the Weekly Nutrient Watch, Apple Health sync, weight goals and you
 
 * Apple Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## Description for v4.8 (draft, 3417/4000)
+Written Dec 11 2026 to replace the description above when 4.8 is submitted; the one above stays live until then. English only so far.
+
+What changed and why:
+- Headed sections with short bullets in place of eleven feature paragraphs, so it scans.
+- The opening no longer repeats the promotional text, which sits right above it on the store page. Every custom product page shares this description, so the diet section names all four diets' usual gaps, taken from `NutritionDietPreset.reflectBack`.
+- "Can't find a food? Add your own" has its own line. The reviews shown first on the store page (2021-2024) all complain about missing foods, and the old answer was inside the barcode paragraph.
+- Premium is its own list, with what's free stated first (guideline 2.3.2). CSV export is listed now; the paywall has it but the old description didn't.
+
+Before submitting 4.8:
+- Add a supplements bullet, and one for usuals if they ship, under SEE WHAT YOU'RE MISSING or FAST LOGGING (APP_ROADMAP.md v4.8 → Store Listing). About 583 characters are left.
+- Translate it into the other 10 listing docs.
+- The Play listing follows it without the Apple parts, with Health Connect sync in place of Apple Health sync.
+
+Most food trackers stop at calories and macros. Nutrient Logger breaks every food you log into 80+ nutrients - vitamins, minerals and amino acids - and tells you which ones your day came up short on, so you can fix them with food instead of guessing.
+
+YOUR DIET'S USUAL GAPS
+Cutting out whole food groups also cuts the vitamins and minerals they carry. Tell Nutrient Logger how you eat and what you care about most, from energy to bone and joint health, and it puts the nutrients you're most likely to run low on at the top of your Nutrition tab:
+• Carnivore: vitamin C, folate, magnesium and manganese
+• Keto and low-carb: magnesium, potassium and sodium
+• Plant-based: vitamin B12, iron and zinc
+• Paleo: calcium and vitamin D
+Balanced and pescatarian are there too, and you can change your answers anytime.
+
+SEE WHAT YOU'RE MISSING
+• After your first full day of logging, a recap names what the day was short on and everyday foods that would help, picked for your diet. Tap "Done for today?" to see it sooner
+• A full breakdown of every food and every day, from protein and fiber to magnesium and vitamin B12
+• Recommended daily amounts for your age and sex, or set your own calorie and macro goals
+• Choose which nutrients you see, put them in your order, and set how many each group shows
+
+FAST LOGGING
+• Search tens of thousands of foods from the USDA's detailed nutrition data. Smart search understands "whole milk", or shortcuts like "OJ" and "PB"
+• Scan a barcode to pull in a packaged food's nutrition data
+• Can't find a food? Add your own with the numbers from its label, and it shows up in search from then on
+• Save the meals you eat often and log them again in one tap, by servings or by weight. Duplicate one to make a variation
+• Cooking a batch? Add the whole recipe, say how many servings it makes, and log one serving at a time
+• Eat once or twice a day? Set how many meals you eat, from one meal a day (OMAD) up, and that many make a full day
+• Log water with one tap. Your last three amounts become one-tap buttons
+• Track weight, body fat, BMI and waist circumference, and pick the ones that matter to you
+
+PREMIUM
+Logging, nutrient breakdowns, your recap and body metrics are free. Premium is an optional subscription that adds:
+• Trend charts: how any nutrient, or your water, changes over 7 or 30 days, with stats that count only the days you logged
+• Weekly Nutrient Watch: the nutrients you ran low or high on this week, with foods that close the gap. It also watches the pairs that matter in ratio - omega-6 : omega-3, sodium : potassium, zinc : copper, calcium : magnesium - and names the foods on both sides when one drifts
+• Your own vitamin and mineral targets, and upper limits to cap sodium or anything else
+• Weight goals: set a goal and a deadline, and get the pace you need, your projected trend and a BMR/TDEE-based calorie target
+• Apple Health sync: your daily calories, macros, water and 20+ vitamins and minerals go to Health, and weight comes back from it
+• Export your data to CSV
+
+PRIVATE BY DESIGN
+Your food log never leaves your iPhone. There's no account to make, no ads, and everything works offline.
+
+Made for anyone serious about nutrition, whether you're on a specific diet, keeping an eye on one vitamin or mineral, or just curious what's in your food. Go beyond calories.
+
+* Apple Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
+
 ## What's New (v4.7)
 • Eat once or twice a day? Say how many meals you eat, and that many make a full day - so your first-day recap and morning tip don't wait for breakfast, lunch and dinner. It's under "Diet & Focus" in Nutrition Settings
 • New here? Tap "Done for today?" on the Nutrition tab to see what the day was short on, however many meals you logged
