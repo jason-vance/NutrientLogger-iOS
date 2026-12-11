@@ -195,8 +195,8 @@ Made for anyone serious about nutrition, whether you're on a specific diet, keep
 
 ## Screenshots
 
-### v4.5 test: lead with the diet gap (product page optimization)
-Run this as a treatment against the current set below, at 50% of traffic, for at least 4 weeks or until App Store Connect calls a winner on conversion rate. Keep the treatment to 3-4 new screenshots up front; the rest stay as they are.
+### v4.8: lead with the diet gap
+Planned in v4.5 as a product page optimization test; dropped Dec 11 2026, because about 60 impressions a day is too little traffic for a test to call a winner (APP_ROADMAP.md → App Store Connect: January). Use it as the new default set with 4.8 instead. Put 3-4 new screenshots up front; the rest stay as they are. If 4.8's usual-day report ships, it can take the first slot.
 
 1. What Your Diet Leaves Out
     The first-day recap: "You're low on vitamin C, magnesium and folate today" with the carnivore note under it

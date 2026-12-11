@@ -338,7 +338,7 @@ All code is on `dev` (pushed through 86d0982). App Store Connect has 4.4 live an
 - [x] Create iOS version 4.5 and attach the build.
 - [x] English: paste What's New (v4.5) from `AppStoreListing.md`. Compare the description, promotional text and keywords with the doc, too.
 - [x] Other 10 languages: paste What's New (v4.5) and the new promotional text from each localized doc (translated Nov 9 2026). Search examples like "bbq" and "cold brew" stay in English, since the food database is English.
-- [ ] Screenshots: caption 4 is now "Your Food Log Never Leaves Your Phone" (translated in each localized doc). Update it in the `.mockup` files, re-export every language and upload.
+- [ ] Screenshots: caption 4 is now "Your Food Log Never Leaves Your Phone" (translated in each localized doc). Update it in the `.mockup` files, re-export every language and upload. Do it with 4.8's new screenshot set (v4.8 → Store Listing).
 - [x] iPhone Duo screenshots: optional until April 2027. Raw captures are in `docs/store-screenshots/v4.5-duo/`.
 - [x] App Privacy: add **Search History** (used for Analytics, not linked to the user, not used for tracking), and **Health & Fitness** if you count the diet answer as that. Remove any advertising data types left over from AdMob, since the app has no ad SDK now.
 - [x] App Information → Privacy Policy URL: make sure it points to a real policy. The website footer's "Privacy Policy" link goes to Apple's standard terms of use.
@@ -346,7 +346,7 @@ All code is on `dev` (pushed through 86d0982). App Store Connect has 4.4 live an
 
 **After approval**
 - [x] Raise prices (below). They're independent of the release, so this can happen any time.
-- [ ] Start the gap-first product page test (below).
+- [x] ~~Start the gap-first product page test~~ Dropped Dec 11 2026 for too little traffic. The default page goes gap-first with 4.8 instead (v4.8 → Store Listing).
 - [x] Deploy the website so the new "food log" wording goes live, with a privacy policy page at https://nutrientlogger.com/privacy/ (live Nov 11 2026).
 - [ ] Set https://nutrientlogger.com/privacy/ as the Privacy Policy URL in App Store Connect (App Information), if it isn't already.
 - [ ] A week in: check the onboarding funnel. `food_breakdown` → `demo` should be near 100%.
@@ -360,7 +360,7 @@ All code is on `dev` (pushed through 86d0982). App Store Connect has 4.4 live an
   - [x] Choose "keep current price for existing subscribers" on each change
   - [ ] Changed Nov 9 2026. Around Jan 8 2027, compare the following 60 days of proceeds per download with the 60 days before. Too few purchases (~5/month) for an A/B test.
   - No code change needed: paywalls read prices from StoreKit and compute the "% off" labels.
-- [ ] Run the gap-first screenshot test with product page optimization (see `AppStoreListing.md`)
+- [x] ~~Run the gap-first screenshot test with product page optimization~~ Dropped Dec 11 2026; see App Store Connect: January.
 
 
 ---
@@ -447,7 +447,11 @@ New on Dec 4 2026 (the Android ports are from Dec 5), in both apps, none of it t
 
 ### App Store Connect: January
 The rules below were checked against Apple's In-App Events and product page optimization pages on Dec 4 2026.
-- [ ] **Start the gap-first screenshot test** (open since v4.5; see `AppStoreListing.md`) as soon as 4.7 is live. At about 120 downloads a month it needs all of January to show anything. Treatment screenshots are reviewed on their own, without a new build. A new app version doesn't end a test, but Apple warns it "may impact the results" if it changes what's being tested, so leave the default screenshots alone until the test is called. That includes the caption-4 re-export: do it before the test starts or after it ends.
+- [x] ~~**Start the gap-first screenshot test**~~ Dropped Dec 11 2026: too little traffic for a test to call a winner. The default page goes gap-first with 4.8 instead (v4.8 → Store Listing).
+  - Since Nov 12 the default page gets about 60 impressions and 2 downloads a day (about 3.5% conversion). Split 50/50, a month with January's usual bump could only reliably call a lift of about +50%, and Apple's 90-day maximum about +33%. Screenshot changes usually move conversion far less.
+  - Tests only count the default page's traffic, and the four custom product pages now take part of the search traffic.
+  - A test also keeps the default screenshots fixed while it runs: 90 days from January would block 4.8's new set.
+  - Reconsider once the default page gets 500 or more impressions a day, enough to call a 10-20% difference.
 - [ ] **In-App Event for January**, the "First In-App Event" in `MARKETING_ROADMAP.md`. An event can run up to 31 days and be promoted up to 14 days before it starts, and it's reviewed without a new app version. Apple rules out "general promotions that raise awareness about your app", hence the challenge card above.
   - Jan 1–31 2027, badge Challenge, deep link `nutrientlogger://log` (a custom URL is accepted).
   - Draft name, 30 characters at most: "7-Day Carnivore Gap Check" (25). "World Carnivore Month" (21) also fits, if the community's name for January should be on it.
@@ -499,7 +503,9 @@ The rules below were checked against Apple's In-App Events and product page opti
 ### Store Listing
 - [ ] **What's New (v4.8)** and a description line for supplements, in all 11 languages.
 - [ ] Look up "supplement tracker" in Astro before spending keyword characters on it.
-- [ ] New screenshots wait for the gap-first test's result. If it won, the usual-day report is the natural first screenshot.
+- [ ] **Description:** the English rewrite is drafted (`AppStoreListing.md` → Description for v4.8, Dec 11 2026). Add the supplements line, translate it into the other 10 listing docs, and copy it to the Play listing with Health Connect in place of Apple Health.
+- [ ] **Default screenshots lead with the diet gap**, as the custom product pages already do (Carnivore opens with "What Carnivore Leaves Out"). Start from the plan in `AppStoreListing.md` → Screenshots → "v4.8: lead with the diet gap"; the usual-day report is the natural first screenshot if it ships. Do the caption-4 re-export in the same pass, for all 11 languages.
+  - No product page test (dropped Dec 11 2026; see App Store Connect: January). Judge it in App Analytics instead: compare the default page's conversion rate for a few weeks before and after 4.8, and against the four custom pages. Diet searchers convert better, so the custom pages are a rough guide, not a control.
 
 ### Measure
 - Onboarding completion must not fall: 22 of 72 finished between Nov 12 and Dec 2.
