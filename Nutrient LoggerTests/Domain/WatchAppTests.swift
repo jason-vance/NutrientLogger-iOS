@@ -501,3 +501,47 @@ struct WatchAppDayStateTests {
         #expect(demo.gapIds == lowest)
     }
 }
+
+/// 4.8 build 108's corner complications cut "1,420" to "1,4…" on a 45mm watch.
+struct ComplicationTextTests {
+
+    private func nutrient(_ id: String, _ name: String, amount: Double = 248, target: Double = 400) -> WatchAppDay.Nutrient {
+        WatchAppDay.Nutrient(id: id, name: name, amount: amount, unit: "mg", target: target, isDietGap: false)
+    }
+
+    @Test func numbersHaveNoThousandsSeparator() {
+        #expect(ComplicationText.number(1420.4) == "1420")
+        #expect(ComplicationText.number(12000) == "12000")
+        #expect(ComplicationText.number(0) == "0")
+    }
+
+    @Test func caloriesFitAnInlineComplication() {
+        let text = ComplicationText.calories(WatchAppDay.Goal(amount: 1420, goal: 2000))
+        #expect(text == "1420/2000 kcal")
+        #expect(text.count <= 16)
+    }
+
+    @Test func waterIsInTheUsersUnit() {
+        let cups = WatchAppDay.Water(grams: 5 * 237, goalGrams: 2750, unit: "cups", quickAmounts: [])
+        #expect(ComplicationText.water(cups) == "5/11.6 cups")
+        let millilitres = WatchAppDay.Water(grams: 1200, goalGrams: 2750, unit: "mL", quickAmounts: [])
+        #expect(ComplicationText.water(millilitres) == "1200/2750 mL")
+        #expect(ComplicationText.waterAmount(946, unit: "fl oz") == "32")
+    }
+
+    @Test func longNutrientNamesAreShortened() {
+        #expect(ComplicationText.name(of: nutrient("304", "Magnesium")) == "Magnesium")
+        #expect(ComplicationText.name(of: nutrient("328", "Vitamin D")) == "Vitamin D")
+        #expect(ComplicationText.name(of: nutrient("418", "Vitamin B12")) == "Vit B12")
+        #expect(ComplicationText.name(of: nutrient("410", "Pantothenic Acid")) == "B5")
+        #expect(ComplicationText.nutrient(nutrient("304", "Magnesium")) == "Magnesium 62%")
+    }
+
+    @Test func everyNutrientNameFitsInTenCharacters() {
+        let names = WatchAppDay.demo().nutrientChoices
+        #expect(!names.isEmpty)
+        for nutrient in names {
+            #expect(ComplicationText.name(of: nutrient).count <= 10, "\(nutrient.name)")
+        }
+    }
+}

@@ -38,8 +38,8 @@ struct CaloriesComplicationView: View {
         .complicationBackground(WatchStyle.calories)
     }
 
-    private var amount: String { day.map { WatchStyle.whole($0.calories.amount) } ?? "–" }
-    private var goal: String { day.map { WatchStyle.whole($0.calories.goal) } ?? "–" }
+    private var amount: String { day.map { ComplicationText.number($0.calories.amount) } ?? "–" }
+    private var goal: String { day.map { ComplicationText.number($0.calories.goal) } ?? "–" }
     private var progress: Double { min(day?.calories.progress ?? 0, 1) }
 
     private var circular: some View {
@@ -47,27 +47,23 @@ struct CaloriesComplicationView: View {
             Image(systemName: "flame.fill")
         } currentValueLabel: {
             Text(amount)
-                .minimumScaleFactor(0.6)
+                .minimumScaleFactor(0.5)
         }
         .gaugeStyle(.accessoryCircular)
         .tint(WatchStyle.calories)
         .accessibilityLabel("\(amount) of \(goal) calories")
     }
 
+    /// The calories in the corner, and the curved bar toward the goal. The bar's end labels hold
+    /// about three characters, too few for "2000", so it has none.
     private var corner: some View {
-        Image(systemName: "flame.fill")
-            .font(.title3)
-            .foregroundStyle(WatchStyle.calories)
-            .widgetAccentable()
+        Text(amount)
+            .font(.title3.weight(.semibold))
+            .minimumScaleFactor(0.6)
+            .widgetCurvesContent()
             .widgetLabel {
                 Gauge(value: progress) {
-                    Text("kcal")
-                } currentValueLabel: {
-                    Text(amount)
-                } minimumValueLabel: {
-                    Text(amount)
-                } maximumValueLabel: {
-                    Text(goal)
+                    Text("Calories")
                 }
                 .tint(WatchStyle.calories)
             }
@@ -75,7 +71,7 @@ struct CaloriesComplicationView: View {
     }
 
     private var inline: some View {
-        Label("\(amount) of \(goal) kcal", systemImage: "flame.fill")
+        Label(day.map { ComplicationText.calories($0.calories) } ?? "Open on iPhone", systemImage: "flame.fill")
     }
 
     @ViewBuilder private var rectangular: some View {
@@ -120,7 +116,7 @@ private struct MacroBar: View {
                 .frame(width: 10, alignment: .leading)
             ProgressView(value: min(goal.progress, 1))
                 .tint(color)
-            Text("\(WatchStyle.whole(goal.amount))/\(WatchStyle.whole(goal.goal)) g")
+            Text("\(ComplicationText.number(goal.amount))/\(ComplicationText.number(goal.goal)) g")
                 .font(.caption2)
                 .monospacedDigit()
                 .lineLimit(1)

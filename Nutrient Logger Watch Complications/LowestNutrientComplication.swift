@@ -42,12 +42,13 @@ struct LowestNutrientComplicationView: View {
     /// No gap: nothing logged yet, or every nutrient on target.
     private var noGapText: String {
         guard let day else { return "Open on iPhone" }
-        return day.gapIds.isEmpty && day.calories.amount == 0 ? "Nothing logged yet" : "All on target"
+        return day.gapIds.isEmpty && day.calories.amount == 0 ? "Nothing logged" : "All on target"
     }
 
-    private var inline: some View {
+    @ViewBuilder private var inline: some View {
+        // "Lowest: Pantothenic Acid 45%" ran past a round face's inline space.
         if let gap {
-            Text("Lowest: \(gap.name) \(gap.percentText)")
+            Label(ComplicationText.nutrient(gap), systemImage: "arrow.down")
         } else {
             Text(noGapText)
         }

@@ -38,7 +38,7 @@ struct WaterComplicationView: View {
     }
 
     private var progress: Double { min(day?.water.progress ?? 0, 1) }
-    private var amount: String { day?.water.amountText ?? "–" }
+    private var amount: String { day.map { ComplicationText.waterAmount($0.water.grams, unit: $0.water.unit) } ?? "–" }
     private var progressText: String { day?.water.progressText ?? "Open on iPhone" }
 
     private var circular: some View {
@@ -46,27 +46,23 @@ struct WaterComplicationView: View {
             Image(systemName: "drop.fill")
         } currentValueLabel: {
             Text(amount)
-                .minimumScaleFactor(0.6)
+                .minimumScaleFactor(0.5)
         }
         .gaugeStyle(.accessoryCircular)
         .tint(WatchStyle.water)
         .accessibilityLabel("Water: \(progressText)")
     }
 
+    /// The amount in the corner, and the curved bar toward the goal, with no end labels (they
+    /// hold about three characters).
     private var corner: some View {
-        Image(systemName: "drop.fill")
-            .font(.title3)
-            .foregroundStyle(WatchStyle.water)
-            .widgetAccentable()
+        Text(amount)
+            .font(.title3.weight(.semibold))
+            .minimumScaleFactor(0.6)
+            .widgetCurvesContent()
             .widgetLabel {
                 Gauge(value: progress) {
                     Text("Water")
-                } currentValueLabel: {
-                    Text(amount)
-                } minimumValueLabel: {
-                    Text(amount)
-                } maximumValueLabel: {
-                    Text(day.map { $0.water.waterUnit.formatted($0.water.goalGrams) } ?? "")
                 }
                 .tint(WatchStyle.water)
             }
@@ -74,7 +70,7 @@ struct WaterComplicationView: View {
     }
 
     private var inline: some View {
-        Label(progressText, systemImage: "drop.fill")
+        Label(day.map { ComplicationText.water($0.water) } ?? "Open on iPhone", systemImage: "drop.fill")
     }
 
     private var rectangular: some View {

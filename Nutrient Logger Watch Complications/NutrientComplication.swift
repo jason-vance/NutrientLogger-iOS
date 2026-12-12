@@ -153,10 +153,11 @@ struct NutrientComplicationView: View {
             .font(.title3.weight(.semibold))
             .widgetCurvesContent()
             .widgetLabel {
+                // The bar's start label holds about three characters: the short name ("Mg", "B12").
                 Gauge(value: progress) {
                     Text(nutrient?.name ?? "")
                 } currentValueLabel: {
-                    Text(nutrient?.percentText ?? "")
+                    Text("")
                 } minimumValueLabel: {
                     Text(nutrient?.shortName ?? "")
                 } maximumValueLabel: {
@@ -168,7 +169,7 @@ struct NutrientComplicationView: View {
     }
 
     private var inline: some View {
-        Text(nutrient.map { "\($0.name) \($0.percentText)" } ?? "Open on iPhone")
+        Text(nutrient.map { ComplicationText.nutrient($0) } ?? "Open on iPhone")
     }
 
     @ViewBuilder private var rectangular: some View {

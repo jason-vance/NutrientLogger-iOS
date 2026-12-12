@@ -220,3 +220,47 @@ struct WatchAppDay: Codable, Equatable, Sendable {
         return [Self.transferKey: data]
     }
 }
+
+// MARK: - Complication text
+
+/// Text short enough for watch complications. The tightest spots: the ends of a corner's curved
+/// gauge hold about three characters (4.8 build 108 cut "1,420" and "2,000" to "1,4…" and "2,…" on
+/// a 45mm Series 9), a corner's curved label about ten, and an inline complication on a round face
+/// about sixteen. So no thousands separators, and long nutrient names shortened.
+enum ComplicationText {
+
+    /// A whole number with no thousands separator, which costs a character: "1420".
+    static func number(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0)).grouping(.never))
+    }
+
+    /// "1420/2000 kcal"
+    static func calories(_ calories: WatchAppDay.Goal) -> String {
+        "\(number(calories.amount))/\(number(calories.goal)) kcal"
+    }
+
+    /// Water in the user's unit, to a tenth for cups: "5", "11.6", "2750".
+    static func waterAmount(_ grams: Double, unit: String) -> String {
+        let unit = WaterUnit(rawValue: unit) ?? .cups
+        let amount = unit.fromGrams(grams)
+        return amount.formatted(.number.precision(.fractionLength(0...(unit == .cups ? 1 : 0))).grouping(.never))
+    }
+
+    /// "5/11.6 cups"
+    static func water(_ water: WatchAppDay.Water) -> String {
+        "\(waterAmount(water.grams, unit: water.unit))/\(waterAmount(water.goalGrams, unit: water.unit)) \(water.unit)"
+    }
+
+    /// A nutrient's name in at most ten characters: "Magnesium", "Vitamin B12" → "Vit B12",
+    /// "Pantothenic Acid" → "B5".
+    static func name(of nutrient: WatchAppDay.Nutrient) -> String {
+        if nutrient.name.count <= 10 { return nutrient.name }
+        if nutrient.name.hasPrefix("Vitamin ") { return "Vit " + nutrient.name.dropFirst("Vitamin ".count) }
+        return nutrient.shortName
+    }
+
+    /// "Magnesium 62%"
+    static func nutrient(_ nutrient: WatchAppDay.Nutrient) -> String {
+        "\(name(of: nutrient)) \(nutrient.percentText)"
+    }
+}

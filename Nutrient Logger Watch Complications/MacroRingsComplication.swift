@@ -9,7 +9,7 @@ import SwiftUI
 import WidgetKit
 
 /// Carbs, fat and protein as concentric rings, each filling toward its goal (circular, corner).
-/// The corner adds a curved "C 160 · F 52 · P 88 g".
+/// The corner adds the grams as a curved "160 52 88", each number in its ring's color.
 struct MacroRingsComplication: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "MacroRings", provider: DayProvider()) { entry in
@@ -32,8 +32,9 @@ struct MacroRingsComplicationView: View {
                 rings(lineWidth: 3, spacing: 1)
                     .padding(2)
                     .widgetLabel {
-                        Text(label)
+                        label
                     }
+                    .accessibilityLabel(accessibilityText)
             } else {
                 rings(lineWidth: 5, spacing: 1.5)
             }
@@ -51,10 +52,19 @@ struct MacroRingsComplicationView: View {
         )
     }
 
-    /// "C 160 · F 52 · P 88 g"
-    private var label: String {
-        guard let day else { return "Open on iPhone" }
-        return "C \(WatchStyle.whole(day.carbs.amount)) · F \(WatchStyle.whole(day.fat.amount)) · P \(WatchStyle.whole(day.protein.amount)) g"
+    /// "160 52 88": carbs, fat and protein in grams, colored like their rings. The corner's curved
+    /// label holds about ten characters, so no letters or units ("C 160 · F 52 · P 88 g" was cut).
+    private var label: Text {
+        guard let day else { return Text("Open iPhone") }
+        let carbs = Text(ComplicationText.number(day.carbs.amount)).foregroundStyle(WatchStyle.carbs)
+        let fat = Text(ComplicationText.number(day.fat.amount)).foregroundStyle(WatchStyle.fat)
+        let protein = Text(ComplicationText.number(day.protein.amount)).foregroundStyle(WatchStyle.protein)
+        return Text("\(carbs) \(fat) \(protein)")
+    }
+
+    private var accessibilityText: String {
+        guard let day else { return "Macros" }
+        return "Carbs \(ComplicationText.number(day.carbs.amount)) grams, fat \(ComplicationText.number(day.fat.amount)) grams, protein \(ComplicationText.number(day.protein.amount)) grams"
     }
 }
 
