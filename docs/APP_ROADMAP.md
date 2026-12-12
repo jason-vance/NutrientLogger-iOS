@@ -540,7 +540,7 @@ Added Dec 11 2026 at the user's request. Same behavior on iOS and Android. *Buil
 - The share of active users who log from the watch, and whether they log more full days than those who don't.
 
 ### Release
-- [ ] **Xcode Cloud and the two new targets.** The first archive has to build and sign the watch app and its complications. Their App IDs (`com.jasonsapps.NutrientLogger.watchkitapp` and `….watchkitapp.Complications`) need the App Group capability with `group.com.jasonsapps.NutrientLogger`. Automatic signing may create them; if it doesn't, they need adding in the developer portal (ask before changing anything there).
+- [x] **Xcode Cloud and the two new targets** *(Dec 12 2026)*. Build 106, the first with the watch, archived but failed all three exports (development, ad hoc, App Store) on code signing. Both App IDs (`com.jasonsapps.NutrientLogger.watchkitapp` and `….watchkitapp.Complications`) are registered with App Groups → `group.com.jasonsapps.NutrientLogger`. After a local archive and App Store export with automatic signing (`-allowProvisioningUpdates`) on the same commit, a rebuild (build 107) signed, exported and went to TestFlight internal testing. No project changes were needed.
 - [ ] App Store Connect shows an Apple Watch section on the version page once a build with the watch app is attached: watch screenshots go there.
 
 ---
