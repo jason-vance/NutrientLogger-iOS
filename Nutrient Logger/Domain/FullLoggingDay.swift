@@ -57,9 +57,10 @@ enum FullLoggingDay {
     ///
     /// Someone who eats once or twice a day needs that many meal times with food, whichever they
     /// are: a meal logged at 3 pm is filed under Afternoon Snack by default. Three meals keeps the
-    /// original rule of breakfast, lunch and dinner.
+    /// original rule of breakfast, lunch and dinner. Supplements never count as a meal.
     static func isComplete(mealTimes: Set<MealTime>, mealsPerDay: MealsPerDay) -> Bool {
-        switch mealsPerDay {
+        let mealTimes = mealTimes.filter(\.isMeal)
+        return switch mealsPerDay {
         case .one, .two: mealTimes.count >= mealsPerDay.rawValue
         case .threeOrMore: requiredMealTimes.allSatisfy(mealTimes.contains)
         }

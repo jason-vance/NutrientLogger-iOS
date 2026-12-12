@@ -34,6 +34,8 @@ After onboarding, from 4.8:
 
 - `usuals_logged` (`food_count`, `edited_count`): a meal was logged from its "Log your usual breakfast" checklist. `edited_count` is how many foods went in at a different amount than usual. Each food also logs `food_logged`.
 - `usual_day_edited` (`food_count`): Nutrition Settings → Your Usual Day was changed; `food_count` is the new total. Most users who installed before 4.8 build their usuals here.
+- `supplements_logged` (`supplement_count`): the daily supplement stack was logged from the Supplements card on the Nutrition tab. Each supplement also logs `food_logged`.
+- `supplement_created`: a custom food was saved with "This is a supplement" on. Logged instead of `custom_food_created`; editing one still logs `custom_food_edited`.
 
 User properties `diet` and `nutrition_focus` are set when the diet question is answered (and again from Nutrition Settings), so every later event, including trial starts and purchases, can be split by diet.
 

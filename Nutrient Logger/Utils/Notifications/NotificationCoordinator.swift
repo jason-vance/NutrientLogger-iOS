@@ -99,8 +99,9 @@ enum NotificationCoordinator {
         }
 
         return .init(
-            mealTimesLoggedToday: Set(todaysFoods.map(\.mealTime)),
-            hasLoggedBefore: !earlierFoods.isEmpty,
+            // Supplements aren't meals: a day of only supplements still gets the meal reminder.
+            mealTimesLoggedToday: Set(todaysFoods.map(\.mealTime).filter(\.isMeal)),
+            hasLoggedBefore: earlierFoods.contains { $0.mealTime.isMeal },
             diet: user.dietPreset,
             mealsPerDay: user.mealsPerDay
         )

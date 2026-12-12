@@ -90,6 +90,11 @@ struct FoodDetailsView: View {
     }
 
     private var user: User { userService.currentUser }
+
+    /// A custom food made with "This is a supplement": it's logged under Supplements by default.
+    private var isSupplement: Bool {
+        fdcId < 0 && customFoodDatabase.getFood(withId: fdcId)?.isSupplement == true
+    }
     
     private func show(alert: String) {
         showAlert = true
@@ -305,6 +310,9 @@ struct FoodDetailsView: View {
     }
     
     private func populateFieldsIfNeeded() {
+        if isSupplement, !mode.isLoggedFood {
+            selectedMealTime = .supplements
+        }
         if case .loggedFood(let food) = mode {
             self.logDate = food.dateLogged
             self.selectedMealTime = food.mealTime
@@ -477,7 +485,10 @@ struct FoodDetailsView: View {
             if askForDateAndMealTime {
                 LogDateField(logDate: $logDate)
                 Divider().padding(.horizontal)
-                LogMealTimeField(mealTime: $selectedMealTime)
+                LogMealTimeField(
+                    mealTime: $selectedMealTime,
+                    includesSupplements: isSupplement || selectedMealTime == .supplements
+                )
                 Divider().padding(.horizontal)
             }
             PortionField()

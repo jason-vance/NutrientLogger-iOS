@@ -12,6 +12,8 @@ import SwiftUI
 ///
 ///     -screenshots -screenshotScene firstDayRecap -screenshotDiet carnivore
 ///     -screenshots -screenshotScene personalize -screenshotDiet carnivore
+///     -screenshots -screenshotScene usualDayResult -screenshotDiet carnivore
+///     -screenshots -screenshotScene supplementForm
 ///     -screenshots -screenshotScene foodDetails
 ///     -screenshots -screenshotScene logMeal
 ///     -screenshots -screenshotScene customFood
@@ -26,13 +28,17 @@ import SwiftUI
 ///     -screenshots -screenshotScene search
 ///
 /// `firstDayRecap` shows the recap for the diet's onboarding demo day. `personalize` shows the
-/// onboarding diet question with the diet picked. The diet defaults to carnivore. `foodDetails`
+/// onboarding diet question with the diet picked. `usualDayResult` shows onboarding's "a day like
+/// this runs short on…" report for six of the diet's grid foods. `supplementForm` shows the custom
+/// food form for a new supplement. The diet defaults to carnivore. `foodDetails`
 /// and `logMeal` push the logging screens for a sample food and a sample saved meal.
 /// `weeklyWatch` and `vitamins` scroll the dashboard to that card, `profile` scrolls to the
 /// Apple Health row, and `body` and `profile` open those tabs.
 enum ScreenshotScene: String {
     case firstDayRecap
     case personalize
+    case usualDayResult
+    case supplementForm
     case foodDetails
     case logMeal
     case customFood
@@ -78,6 +84,12 @@ enum ScreenshotScene: String {
         guard let target = current?.scrollTarget else { return }
         try? await Task.sleep(for: .seconds(1.5))
         proxy.scrollTo(target, anchor: .top)
+    }
+
+    /// A usual day for the diet: the first six foods of its onboarding grid, two per meal.
+    static var demoUsuals: [UsualFood] {
+        let meals: [MealTime] = [.breakfast, .breakfast, .lunch, .lunch, .dinner, .dinner]
+        return zip(UsualDayFoods.grid(for: diet ?? .carnivore), meals).map { UsualDayFoods.usualFood($0, at: $1) }
     }
 
     /// The diet's demo day as logged foods for today.

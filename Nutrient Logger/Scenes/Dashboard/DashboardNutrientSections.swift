@@ -24,6 +24,10 @@ struct DashboardNutrientSections: View {
     @AppStorage(Usuals.changedAtKey) private var usualsChangedAt: Double = 0
     /// The meal whose usuals checklist is open.
     @State private var usualMeal: UsualMeal?
+    /// Re-reads the supplement stack when it's saved.
+    @AppStorage(Supplements.changedAtKey) private var supplementsChangedAt: Double = 0
+    @ObservedObject private var customFoodDatabase = CustomFoodDatabase.shared
+    @State private var showSupplements = false
 
     private struct UsualMeal: Identifiable {
         let mealTime: MealTime
@@ -65,6 +69,18 @@ struct DashboardNutrientSections: View {
                 onLogged: { dataController.updateDailySummary() }
             )
         }
+        .sheet(isPresented: $showSupplements) {
+            SupplementStackSheet(logDate: date, onLogged: { dataController.updateDailySummary() })
+                .environmentObject(customFoodDatabase)
+        }
+    }
+
+    /// Whether the user takes supplements: a stack, or a supplement food made. Only then does an
+    /// empty Supplements card show.
+    private var takesSupplements: Bool {
+        let _ = supplementsChangedAt
+        return !userService.currentUser.supplementStack.isEmpty
+            || customFoodDatabase.foods.contains(where: \.isSupplement)
     }
 
     /// Adds the foods one at a time, each with a light tap, so the meal visibly fills in rather
@@ -91,7 +107,7 @@ struct DashboardNutrientSections: View {
     @ViewBuilder private func MealsSection() -> some View {
         // DashboardMealList.from always returns every valid meal time (empty ones included), so
         // this section stays visible as a logging entry point even on a day with nothing logged.
-        let meals = DashboardMealList.from(consumedFoods)
+        let meals = DashboardMealList.from(consumedFoods, includesSupplements: takesSupplements)
         let _ = usualsChangedAt
         let usuals = userService.currentUser.usuals
 
@@ -108,20 +124,30 @@ struct DashboardNutrientSections: View {
                             .padding(.leading, 16)
                     }
                     let isOpenMeal = date <= .today && meal.foods.isEmpty
-                    let usualsAtMeal = isOpenMeal ? Usuals.foods(for: meal.mealTime, in: usuals) : []
-                    let previous = isOpenMeal
-                        ? MealRepeat.previous(meal.mealTime, before: date, in: allConsumedFoods)
-                        : nil
-                    // When the last time was the usual, one offer is enough.
-                    let repeatOffer = previous.flatMap { Usuals.isSameAsUsual($0.foods, usualsAtMeal: usualsAtMeal) ? nil : $0 }
-                    DashboardMealRow(
-                        meal: meal,
-                        date: date,
-                        usualLabel: usualsAtMeal.isEmpty ? nil : Usuals.offerLabel(for: meal.mealTime),
-                        onLogUsual: usualsAtMeal.isEmpty ? nil : { usualMeal = UsualMeal(mealTime: meal.mealTime) },
-                        repeatLabel: repeatOffer.map { MealRepeat.label(for: $0, mealTime: meal.mealTime, selectedDate: date) },
-                        onRepeat: repeatOffer.map { previous in { repeatMeal(previous) } }
-                    )
+                    if meal.mealTime == .supplements {
+                        DashboardMealRow(
+                            meal: meal,
+                            date: date,
+                            usualLabel: isOpenMeal ? Supplements.offerLabel : nil,
+                            usualSystemImage: "pills",
+                            onLogUsual: isOpenMeal ? { showSupplements = true } : nil
+                        )
+                    } else {
+                        let usualsAtMeal = isOpenMeal ? Usuals.foods(for: meal.mealTime, in: usuals) : []
+                        let previous = isOpenMeal
+                            ? MealRepeat.previous(meal.mealTime, before: date, in: allConsumedFoods)
+                            : nil
+                        // When the last time was the usual, one offer is enough.
+                        let repeatOffer = previous.flatMap { Usuals.isSameAsUsual($0.foods, usualsAtMeal: usualsAtMeal) ? nil : $0 }
+                        DashboardMealRow(
+                            meal: meal,
+                            date: date,
+                            usualLabel: usualsAtMeal.isEmpty ? nil : Usuals.offerLabel(for: meal.mealTime),
+                            onLogUsual: usualsAtMeal.isEmpty ? nil : { usualMeal = UsualMeal(mealTime: meal.mealTime) },
+                            repeatLabel: repeatOffer.map { MealRepeat.label(for: $0, mealTime: meal.mealTime, selectedDate: date) },
+                            onRepeat: repeatOffer.map { previous in { repeatMeal(previous) } }
+                        )
+                    }
                 }
             }
             .padding(.vertical, 4)

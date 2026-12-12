@@ -26,8 +26,13 @@ struct ConsumedNutrientChart: View {
     private let style: Style
     let accentColor: Color
 
+    /// The meals, plus Supplements on a day that has some.
+    private var chartMealTimes: [MealTime] {
+        MealTime.validFields + (mealTimeValueMap[.supplements, default: 0] > 0 ? [.supplements] : [])
+    }
+
     private var chartValues: [ChartValue] {
-        MealTime.validFields
+        chartMealTimes
             .map { mealTime in
                 ChartValue(mealTime: mealTime, value: mealTimeValueMap[mealTime, default: 0])
             }
@@ -121,7 +126,7 @@ struct ConsumedNutrientChart: View {
             RefLines()
         }
         .chartForegroundStyleScale(
-            domain: MealTime.validFields.map(\.rawValue),
+            domain: chartMealTimes.map(\.rawValue),
             range: mealColorRange
         )
         .chartXAxis(.hidden)
@@ -137,7 +142,9 @@ struct ConsumedNutrientChart: View {
 
     private var mealColorRange: [Color] {
         let opacities: [Double] = [1.0, 0.85, 0.70, 0.55, 0.40, 0.25]
-        return opacities.map { accentColor.opacity($0) }
+        // Supplements in their own color, so food and supplements read apart at a glance.
+        let supplements: [Color] = chartMealTimes.contains(.supplements) ? [Color.purple] : []
+        return opacities.map { accentColor.opacity($0) } + supplements
     }
 
     @ChartContentBuilder private func RefLines() -> some ChartContent {

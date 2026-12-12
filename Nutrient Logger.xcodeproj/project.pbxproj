@@ -145,6 +145,7 @@
 				Domain/ReviewRequestTrigger.swift,
 				Domain/SearchSessionLog.swift,
 				Domain/SimpleDate.swift,
+				Domain/Supplements.swift,
 				Domain/UsualDayFoods.swift,
 				Domain/UsualDayReport.swift,
 				Domain/Usuals.swift,

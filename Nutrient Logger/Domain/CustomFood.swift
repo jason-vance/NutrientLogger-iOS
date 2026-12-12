@@ -17,13 +17,16 @@ struct CustomFood: Identifiable, Codable, Equatable, Hashable {
     var nutrientAmounts: [String: Double]   // fdcNumber → amount (only non-zero stored)
     var isArchived: Bool = false    // soft-delete; archived foods stay in cache for ConsumedFood lookups
     var barcode: String? = nil
+    /// Made with "This is a supplement": its serving is a dose (capsule, tablet…), it's logged
+    /// under Supplements, and it can join the daily stack. False on foods saved before 4.8.
+    var isSupplement: Bool = false
 
     var id: Int { customFoodId }
 
     // MARK: - Codable (custom init so isArchived defaults to false on old JSON)
 
     enum CodingKeys: String, CodingKey {
-        case customFoodId, created, name, servingUnit, servingGramWeight, nutrientAmounts, isArchived, barcode
+        case customFoodId, created, name, servingUnit, servingGramWeight, nutrientAmounts, isArchived, barcode, isSupplement
     }
 
     init(
@@ -34,7 +37,8 @@ struct CustomFood: Identifiable, Codable, Equatable, Hashable {
         servingGramWeight: Double,
         nutrientAmounts: [String: Double],
         isArchived: Bool = false,
-        barcode: String? = nil
+        barcode: String? = nil,
+        isSupplement: Bool = false
     ) {
         self.customFoodId = customFoodId
         self.created = created
@@ -44,6 +48,7 @@ struct CustomFood: Identifiable, Codable, Equatable, Hashable {
         self.nutrientAmounts = nutrientAmounts
         self.isArchived = isArchived
         self.barcode = barcode
+        self.isSupplement = isSupplement
     }
 
     init(from decoder: Decoder) throws {
@@ -56,6 +61,7 @@ struct CustomFood: Identifiable, Codable, Equatable, Hashable {
         nutrientAmounts = try c.decode([String: Double].self, forKey: .nutrientAmounts)
         isArchived = try c.decodeIfPresent(Bool.self, forKey: .isArchived) ?? false
         barcode = try c.decodeIfPresent(String.self, forKey: .barcode)
+        isSupplement = try c.decodeIfPresent(Bool.self, forKey: .isSupplement) ?? false
     }
 
     // MARK: - Conversions

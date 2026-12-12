@@ -189,13 +189,27 @@ struct ConsumedNutrientDetailsView: View {
     }
     
     @ViewBuilder private func AmountRow() -> some View {
-        HStack {
-            Text("Amount Consumed")
-            Spacer()
-            Text(amount)
-                .bold()
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text("Amount Consumed")
+                Spacer()
+                Text(amount)
+                    .bold()
+            }
+            if let splitText {
+                Text(splitText)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
         .listRowDefaultModifiers()
+    }
+
+    /// "38% of your goal from food, 100% from supplements", on a day with supplements.
+    private var splitText: String? {
+        let goal = rdi.map { $0.unit.convertTo(nutrientUnit, $0.recommendedAmount) }
+            .flatMap { $0 > 0 && $0 < .greatestFiniteMagnitude ? $0 : nil }
+        return SupplementSplit(nutrientFoodPairs).text(goal: goal, unit: unitName)
     }
     
     @ViewBuilder private func RecommendedAmountRow() -> some View {

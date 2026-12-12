@@ -15,6 +15,7 @@ struct DashboardMealRow: View {
     let date: SimpleDate
     /// Shown under an empty meal that has usuals: "Log your usual breakfast". Nil to offer nothing.
     var usualLabel: String? = nil
+    var usualSystemImage = "checklist"
     var onLogUsual: (() -> Void)? = nil
     /// Shown under an empty meal: "Repeat yesterday's breakfast". Nil to offer nothing.
     var repeatLabel: String? = nil
@@ -69,7 +70,7 @@ struct DashboardMealRow: View {
         VStack(alignment: .leading, spacing: 0) {
             MealLink()
             if meal.foods.isEmpty, let usualLabel, let onLogUsual {
-                OfferButton(usualLabel, systemImage: "checklist", action: onLogUsual)
+                OfferButton(usualLabel, systemImage: usualSystemImage, action: onLogUsual)
             }
             if meal.foods.isEmpty, let repeatLabel, let onRepeat {
                 OfferButton(repeatLabel, systemImage: "arrow.uturn.backward.circle", action: onRepeat)

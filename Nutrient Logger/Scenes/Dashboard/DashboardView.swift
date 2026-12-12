@@ -44,6 +44,13 @@ struct DashboardView: View {
     @State private var showScreenshotFoodDetails = false
     @State private var screenshotMeal: Meal?
     @State private var showScreenshotCustomFood = false
+    @State private var showScreenshotSupplementForm = false
+    @State private var screenshotUsualDay: ScreenshotUsualDay?
+
+    private struct ScreenshotUsualDay: Identifiable {
+        let id = UUID()
+        let day: UsualDayLoader.Day
+    }
     @State private var screenshotMealToEdit: Meal?
     @State private var showScreenshotWeightEntry = false
     @State private var showScreenshotNutrientLibrary = false
@@ -253,6 +260,17 @@ struct DashboardView: View {
         case .foodDetails: showScreenshotFoodDetails = true
         case .logMeal: screenshotMeal = try? modelContext.fetch(FetchDescriptor<Meal>()).first
         case .customFood: showScreenshotCustomFood = true
+        case .supplementForm: showScreenshotSupplementForm = true
+        case .usualDayResult:
+            Task {
+                let day = await UsualDayLoader.load(
+                    ScreenshotScene.demoUsuals,
+                    diet: ScreenshotScene.diet ?? .carnivore,
+                    rdiLibrary: swinjectContainer~>NutrientRdiLibrary.self,
+                    remoteDatabase: remoteDatabase
+                )
+                screenshotUsualDay = ScreenshotUsualDay(day: day)
+            }
         case .editMeal: screenshotMealToEdit = try? modelContext.fetch(FetchDescriptor<Meal>()).first
         case .logWeight: showScreenshotWeightEntry = true
         case .nutritionSettings: showCustomizeNutrients = true
@@ -485,6 +503,15 @@ struct DashboardView: View {
                 CreateCustomFoodView(initialName: "Homemade Granola") { _ in }
             }
             .environmentObject(CustomFoodDatabase.shared)
+        }
+        .sheet(isPresented: $showScreenshotSupplementForm) {
+            NavigationStack {
+                CreateCustomFoodView(initialName: "Vitamin D3 50 mcg", startsAsSupplement: true) { _ in }
+            }
+            .environmentObject(CustomFoodDatabase.shared)
+        }
+        .fullScreenCover(item: $screenshotUsualDay) { usualDay in
+            OnboardingPersonalResultView(day: usualDay.day, onContinue: {})
         }
         .sheet(isPresented: $showDatePicker) {
             DatePicker(

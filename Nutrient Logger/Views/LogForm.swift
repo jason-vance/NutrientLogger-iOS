@@ -151,9 +151,11 @@ struct LogDateField: View {
     }
 }
 
-/// Always two rows: each snack sits under the meal it follows.
+/// Always two rows: each snack sits under the meal it follows. Supplements get a third row, for a
+/// supplement or a food already logged there.
 struct LogMealTimeField: View {
     @Binding var mealTime: MealTime
+    var includesSupplements = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -166,6 +168,9 @@ struct LogMealTimeField: View {
                 pill(.morningSnack, font: .footnote)
                 pill(.afternoonSnack, font: .footnote)
                 pill(.eveningSnack, font: .footnote)
+                if includesSupplements {
+                    pill(.supplements, font: .footnote)
+                }
             }
         }
         .padding(.horizontal)

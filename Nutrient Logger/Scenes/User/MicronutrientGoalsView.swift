@@ -52,8 +52,10 @@ struct MicronutrientGoalsView: View {
     }
 
     private func saveUser() {
-        guard let user else { return }
+        guard var user else { return }
         guard user != loadedUser else { return }
+        // Usuals and supplements are edited elsewhere; keep their latest.
+        user = user.keepingLists(from: userService.currentUser)
         loadedUser = user
         Task {
             do {

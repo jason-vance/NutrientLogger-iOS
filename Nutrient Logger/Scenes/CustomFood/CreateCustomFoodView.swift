@@ -21,6 +21,9 @@ struct CreateCustomFoodView: View {
     @State private var servingUnit: String = "serving"
     @State private var servingGramWeightText: String = "100"
     @State private var nutrientTexts: [String: String] = [:]
+    /// "This is a supplement": doses instead of servings, logged under Supplements, and it can
+    /// join the daily stack.
+    @State private var isSupplement: Bool = false
 
     @State private var showVitamins: Bool = false
     @State private var showMinerals: Bool = false
@@ -74,14 +77,47 @@ struct CreateCustomFoodView: View {
 
     private var isEditing: Bool { existingFood != nil }
 
+    /// The unit pills: label units for food, dose units for a supplement.
+    private var unitOptions: [String] { isSupplement ? Supplements.doseUnits : Self.commonUnits }
+
     init(
         existingFood: CustomFood? = nil,
         initialName: String = "",
+        startsAsSupplement: Bool = false,
         onSaved: ((CustomFood) -> Void)? = nil
     ) {
         self.existingFood = existingFood
         self.onSaved = onSaved
         _name = State(initialValue: initialName)
+        if startsAsSupplement && existingFood == nil {
+            _isSupplement = State(initialValue: true)
+            _servingUnit = State(initialValue: Supplements.doseUnits[0])
+            _servingGramWeightText = State(initialValue: Supplements.defaultGramWeight.formatted(maxDigits: 2))
+            _showVitamins = State(initialValue: true)
+            _showMinerals = State(initialValue: true)
+        }
+    }
+
+    /// Switching to a supplement picks a dose unit and a token weight, and opens the vitamins and
+    /// minerals, where a label's amounts go. Typed-in values are left alone.
+    private func supplementChanged(_ isSupplement: Bool) {
+        if isSupplement {
+            if !usesOtherUnit && !Supplements.doseUnits.contains(servingUnit) {
+                servingUnit = Supplements.doseUnits[0]
+            }
+            if !hasEditedGrams {
+                servingGramWeightText = Supplements.defaultGramWeight.formatted(maxDigits: 2)
+            }
+            showVitamins = true
+            showMinerals = true
+        } else {
+            if !usesOtherUnit && !Self.commonUnits.contains(servingUnit) {
+                servingUnit = Self.commonUnits[0]
+            }
+            if !hasEditedGrams {
+                servingGramWeightText = "100"
+            }
+        }
     }
 
     // MARK: - Derived
@@ -125,8 +161,9 @@ struct CreateCustomFoodView: View {
 
     private func populate(from food: CustomFood) {
         name = food.name
+        isSupplement = food.isSupplement
         servingUnit = food.servingUnit
-        usesOtherUnit = !Self.commonUnits.contains(food.servingUnit)
+        usesOtherUnit = !(food.isSupplement ? Supplements.doseUnits : Self.commonUnits).contains(food.servingUnit)
         servingGramWeightText = food.servingGramWeight.formatted(maxDigits: 2)
         hasEditedGrams = true
 
@@ -173,11 +210,18 @@ struct CreateCustomFoodView: View {
             name: trimmedName,
             servingUnit: servingUnit.trimmingCharacters(in: .whitespaces),
             servingGramWeight: gramWeight,
-            nutrientAmounts: amounts
+            nutrientAmounts: amounts,
+            // Kept from the food being edited: the form doesn't show them, and saving used to
+            // drop a scanned food's barcode.
+            isArchived: existingFood?.isArchived ?? false,
+            barcode: existingFood?.barcode,
+            isSupplement: isSupplement
         )
         customFoodDatabase.save(food)
         if isEditing {
             engagementAnalytics.customFoodEdited()
+        } else if isSupplement {
+            engagementAnalytics.supplementCreated()
         } else {
             engagementAnalytics.customFoodCreated()
         }
@@ -242,7 +286,7 @@ struct CreateCustomFoodView: View {
 
     @ToolbarContentBuilder private func Toolbar() -> some ToolbarContent {
         ToolbarItem(placement: .principal) {
-            Text(isEditing ? "Edit Food" : "New Custom Food")
+            Text(isEditing ? (isSupplement ? "Edit Supplement" : "Edit Food") : (isSupplement ? "New Supplement" : "New Custom Food"))
                 .bold()
         }
         ToolbarItem(placement: .topBarLeading) {
@@ -293,7 +337,7 @@ struct CreateCustomFoodView: View {
             HStack {
                 Text("Name")
                 Spacer()
-                TextField("e.g. Homemade Granola", text: $name)
+                TextField(isSupplement ? "e.g. Vitamin D3 50 mcg" : "e.g. Homemade Granola", text: $name)
                     .focused($focusedField, equals: Self.nameField)
                     .submitLabel(.next)
                     .onSubmit { focusedField = Self.caloriesField }
@@ -303,10 +347,14 @@ struct CreateCustomFoodView: View {
             }
             .listRowDefaultModifiers()
 
+            Toggle("This is a supplement", isOn: $isSupplement.animation(.snappy))
+                .onChange(of: isSupplement) { _, isSupplement in supplementChanged(isSupplement) }
+                .listRowDefaultModifiers()
+
             ServingUnitRow()
 
             HStack {
-                Text("Grams per \(trimmedUnit.isEmpty ? "serving" : trimmedUnit)")
+                Text("Grams per \(trimmedUnit.isEmpty ? (isSupplement ? "dose" : "serving") : trimmedUnit)")
                 Spacer()
                 TextField("100", text: Binding(
                     get: { servingGramWeightText },
@@ -324,9 +372,9 @@ struct CreateCustomFoodView: View {
 
     /// The serving as one-tap pills, since nearly every label uses one of a few units.
     @ViewBuilder private func ServingUnitRow() -> some View {
-        let options = Self.commonUnits + [Self.otherUnit]
+        let options = unitOptions + [Self.otherUnit]
         VStack(alignment: .leading, spacing: 8) {
-            Text("Serving")
+            Text(isSupplement ? "Dose" : "Serving")
             LogPillRow(
                 items: options,
                 labels: options,

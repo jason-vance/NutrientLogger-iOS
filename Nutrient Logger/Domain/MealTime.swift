@@ -15,7 +15,14 @@ enum MealTime: String {
     case morningSnack = "Morning Snack"
     case afternoonSnack = "Afternoon Snack"
     case eveningSnack = "Evening Snack"
-    
+    /// Vitamins and other supplements, logged from the daily stack. Not a meal: it isn't in
+    /// `validFields`, doesn't count toward a full day, and only gets a card on the Nutrition tab
+    /// when the user takes supplements.
+    case supplements = "Supplements"
+
+    /// False for supplements, which never count as a meal (full days, meal reminders).
+    var isMeal: Bool { self != .supplements }
+
     var order: Int {
         switch self {
         case .breakfast:
@@ -30,8 +37,10 @@ enum MealTime: String {
             return 5
         case .eveningSnack:
             return 6
-        case .none:
+        case .supplements:
             return 7
+        case .none:
+            return 8
         }
     }
     

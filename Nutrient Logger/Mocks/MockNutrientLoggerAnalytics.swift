@@ -33,6 +33,8 @@ class MockEngagementAnalytics: EngagementAnalytics {
     func onboardingPersonalResultShown(gapCount: Int) {}
     func usualsLogged(foodCount: Int, editedCount: Int) {}
     func usualDayEdited(foodCount: Int) {}
+    func supplementsLogged(count: Int) {}
+    func supplementCreated() {}
     func settingsPersonalizationUpdated(diet: String, concern: String) {}
     func mealsPerDaySelected(_ mealsPerDay: Int, source: String) {}
     func onboardingCompleted(totalSeconds: Int, diet: String, concern: String, subscribed: Bool) {}

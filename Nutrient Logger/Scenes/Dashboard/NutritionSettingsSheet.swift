@@ -49,6 +49,7 @@ struct NutritionSettingsSheet: View {
     @State private var showNutrientBalances = false
     @State private var showPersonalization = false
     @State private var showUsualDay = false
+    @State private var showSupplements = false
 
     @State private var vitamins: [String] = []
     @State private var minerals: [String] = []
@@ -72,8 +73,9 @@ struct NutritionSettingsSheet: View {
     private func saveUser() {
         guard var user else { return }
         guard user != loadedUser else { return }
-        // Your Usual Day saves on its own; don't put back the usuals this sheet loaded with.
-        user.usuals = userService.currentUser.usuals
+        // Your Usual Day and Your Supplements save on their own; don't put back the lists this
+        // sheet loaded with.
+        user = user.keepingLists(from: userService.currentUser)
         loadedUser = user
         Task {
             do {
@@ -189,6 +191,11 @@ struct NutritionSettingsSheet: View {
             .navigationDestination(isPresented: $showUsualDay) {
                 UsualDaySettingsView()
             }
+            // Its own sheet: it has its own navigation bar, and the Nutrition tab opens it too.
+            .sheet(isPresented: $showSupplements) {
+                SupplementStackSheet(logDate: nil)
+                    .environmentObject(CustomFoodDatabase.shared)
+            }
             .navigationTitle("Nutrition Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -246,6 +253,26 @@ struct NutritionSettingsSheet: View {
                     }
                     HStack {
                         Text("The foods you eat on a normal day, so an empty meal can be logged in one tap")
+                        Spacer()
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
+                .foregroundStyle(Color.primary)
+            }
+            Button {
+                showSupplements = true
+            } label: {
+                VStack {
+                    HStack {
+                        Text("Your Supplements")
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    HStack {
+                        Text("The vitamins and supplements you take, logged in one tap, with how much of each nutrient they add")
                         Spacer()
                     }
                     .font(.caption)

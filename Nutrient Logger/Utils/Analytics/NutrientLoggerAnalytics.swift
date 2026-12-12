@@ -69,6 +69,8 @@ protocol EngagementAnalytics {
     func onboardingPersonalResultShown(gapCount: Int)
     func usualsLogged(foodCount: Int, editedCount: Int)
     func usualDayEdited(foodCount: Int)
+    func supplementsLogged(count: Int)
+    func supplementCreated()
     func settingsPersonalizationUpdated(diet: String, concern: String)
     func mealsPerDaySelected(_ mealsPerDay: Int, source: String)
     func onboardingCompleted(totalSeconds: Int, diet: String, concern: String, subscribed: Bool)
@@ -441,6 +443,9 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
     private let eventUsualsLogged = "usuals_logged"
     private let eventUsualDayEdited = "usual_day_edited"
     private let parameterEditedCount = "edited_count"
+    private let eventSupplementsLogged = "supplements_logged"
+    private let eventSupplementCreated = "supplement_created"
+    private let parameterSupplementCount = "supplement_count"
     private let eventSettingsPersonalizationUpdated = "settings_personalization_updated"
     private let eventOnboardingCompleted = "onboarding_completed"
     private let eventOnboardingStepCompleted = "onboarding_step_completed"
@@ -523,6 +528,20 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
         analytics.log(event: eventUsualDayEdited, parameters: [
             parameterFoodCount: foodCount,
         ])
+    }
+
+    /// The daily stack was logged from the Supplements card. Each supplement also logs
+    /// `food_logged`.
+    public func supplementsLogged(count: Int) {
+        analytics.log(event: eventSupplementsLogged, parameters: [
+            parameterSupplementCount: count,
+        ])
+    }
+
+    /// A custom food was saved with "This is a supplement" on. Logged instead of
+    /// `custom_food_created`.
+    public func supplementCreated() {
+        analytics.log(event: eventSupplementCreated)
     }
 
     public func settingsPersonalizationUpdated(diet: String, concern: String) {

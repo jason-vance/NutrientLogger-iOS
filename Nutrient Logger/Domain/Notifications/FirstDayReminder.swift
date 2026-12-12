@@ -39,6 +39,8 @@ enum FirstDayReminder {
         diet: NutritionDietPreset?,
         mealsPerDay: MealsPerDay
     ) -> NotificationPlanner.Message {
+        // Supplements aren't a meal: a day with only supplements still asks for its meals.
+        let mealTimesLogged = mealTimesLogged.filter(\.isMeal)
         let day = dayName(diet).map { "your \($0) day" } ?? "your day"
         let payoff = "to see which vitamins and minerals \(day) is short on."
 

@@ -54,6 +54,18 @@ struct OnboardingFunnelAnalyticsTests {
         #expect(lastEvent()?.parameters.count == 1)
     }
 
+    @Test func loggingTheSupplementStackCountsSupplements() {
+        analytics.supplementsLogged(count: 4)
+        #expect(lastEvent()?.name == "supplements_logged")
+        #expect(lastEvent()?.parameters["supplement_count"] as? Int == 4)
+        #expect(lastEvent()?.parameters.count == 1)
+    }
+
+    @Test func makingASupplementLogsItsOwnEvent() {
+        analytics.supplementCreated()
+        #expect(lastEvent()?.name == "supplement_created")
+    }
+
     @Test func thePersonalResultLogsItsGapCount() {
         analytics.onboardingPersonalResultShown(gapCount: 3)
         #expect(lastEvent()?.name == "onboarding_personal_result_shown")

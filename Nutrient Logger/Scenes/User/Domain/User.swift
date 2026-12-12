@@ -33,12 +33,15 @@ struct User: Codable {
     /// The foods the user eats on a normal day, by meal (see `Usuals`). Empty for anyone who
     /// installed before 4.8 until they build theirs.
     public var usuals: [UsualFood] = []
+    /// The supplements taken most days, logged together from the Nutrition tab (see
+    /// `Supplements`). Empty until the user adds one.
+    public var supplementStack: [SupplementDose] = []
 
     enum CodingKeys: String, CodingKey {
         case gender, birthdate, heightCm
         case calorieGoal, carbsGoalGrams, fatGoalGrams, proteinGoalGrams, waterGoalGrams
         case micronutrientGoals, micronutrientUpperLimits
-        case dietPreset, nutritionConcern, mealsPerDay, usuals
+        case dietPreset, nutritionConcern, mealsPerDay, usuals, supplementStack
     }
 
     init(
@@ -55,7 +58,8 @@ struct User: Codable {
         dietPreset: NutritionDietPreset? = nil,
         nutritionConcern: NutritionConcern? = nil,
         mealsPerDay: MealsPerDay = .default,
-        usuals: [UsualFood] = []
+        usuals: [UsualFood] = [],
+        supplementStack: [SupplementDose] = []
     ) {
         self.gender = gender
         self.birthdate = birthdate
@@ -71,6 +75,7 @@ struct User: Codable {
         self.nutritionConcern = nutritionConcern
         self.mealsPerDay = mealsPerDay
         self.usuals = usuals
+        self.supplementStack = supplementStack
     }
 
     init(from decoder: Decoder) throws {
@@ -89,6 +94,17 @@ struct User: Codable {
         nutritionConcern = try container.decodeIfPresent(NutritionConcern.self, forKey: .nutritionConcern)
         mealsPerDay = try container.decodeIfPresent(MealsPerDay.self, forKey: .mealsPerDay) ?? .default
         usuals = try container.decodeIfPresent([UsualFood].self, forKey: .usuals) ?? []
+        supplementStack = try container.decodeIfPresent([SupplementDose].self, forKey: .supplementStack) ?? []
+    }
+
+    /// This user with the usuals and supplement stack of `latest`. Screens that hold a copy of the
+    /// user while open (Profile, Nutrition Settings) never edit those lists, but they can change
+    /// elsewhere meanwhile, so saving the copy keeps the latest ones instead of putting back old ones.
+    func keepingLists(from latest: User) -> User {
+        var user = self
+        user.usuals = latest.usuals
+        user.supplementStack = latest.supplementStack
+        return user
     }
 
     public func getUserAge() -> TimeInterval? {

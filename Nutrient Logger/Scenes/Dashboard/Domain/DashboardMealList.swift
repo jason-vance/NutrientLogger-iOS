@@ -12,15 +12,24 @@ enum DashboardMealList {
     // Always includes every valid meal time, even ones with no logged foods yet, so callers can
     // show an empty "Breakfast" card (etc.) as an invitation to log rather than hiding it. Foods
     // logged under the legacy/edge-case `.none` meal time still get their own card, but only when
-    // they actually exist.
-    public static func from(_ foods: [ConsumedFood]) -> [Meal] {
+    // they actually exist. Supplements get a card when something is logged there, or, with
+    // `includesSupplements` (the user takes some), an empty one that offers the daily stack.
+    public static func from(_ foods: [ConsumedFood], includesSupplements: Bool = false) -> [Meal] {
         var meals: [MealTime: Meal] = [:]
         for mealTime in MealTime.validFields {
             meals[mealTime] = Meal(mealTime: mealTime)
         }
+        if includesSupplements {
+            meals[.supplements] = Meal(mealTime: .supplements)
+        }
 
         for food in foods {
-            meals[food.mealTime, default: Meal(mealTime: food.mealTime)].append(food)
+            // Meal is a class: appending through `meals[key, default:]` would add to a copy that's
+            // never stored, losing foods at meal times without a card yet (No Meal Time,
+            // Supplements). Store the meal first.
+            let meal = meals[food.mealTime] ?? Meal(mealTime: food.mealTime)
+            meal.append(food)
+            meals[food.mealTime] = meal
         }
 
         return meals.values.sorted { $0.mealTime < $1.mealTime }
