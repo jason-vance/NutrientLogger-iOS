@@ -71,6 +71,8 @@ protocol EngagementAnalytics {
     func usualDayEdited(foodCount: Int)
     func supplementsLogged(count: Int)
     func supplementCreated()
+    func watchLogged(kind: String, foodCount: Int)
+    func watchAppInstalled(_ isInstalled: Bool)
     func settingsPersonalizationUpdated(diet: String, concern: String)
     func mealsPerDaySelected(_ mealsPerDay: Int, source: String)
     func onboardingCompleted(totalSeconds: Int, diet: String, concern: String, subscribed: Bool)
@@ -446,6 +448,9 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
     private let eventSupplementsLogged = "supplements_logged"
     private let eventSupplementCreated = "supplement_created"
     private let parameterSupplementCount = "supplement_count"
+    private let eventWatchLogged = "watch_logged"
+    private let parameterKind = "kind"
+    private let userPropertyWatchAppInstalled = "watch_app_installed"
     private let eventSettingsPersonalizationUpdated = "settings_personalization_updated"
     private let eventOnboardingCompleted = "onboarding_completed"
     private let eventOnboardingStepCompleted = "onboarding_step_completed"
@@ -542,6 +547,22 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
     /// `custom_food_created`.
     public func supplementCreated() {
         analytics.log(event: eventSupplementCreated)
+    }
+
+    /// Something logged from the Apple Watch: `kind` is "water" or "usual_meal", and `food_count`
+    /// how many foods a usual meal logged (0 for water). No food names. Each food also logs
+    /// `food_logged`.
+    public func watchLogged(kind: String, foodCount: Int) {
+        analytics.log(event: eventWatchLogged, parameters: [
+            parameterKind: kind,
+            parameterFoodCount: foodCount,
+        ])
+    }
+
+    /// Whether the watch app is on the user's paired Apple Watch, as a user property, so logging
+    /// can be compared between people with and without it.
+    public func watchAppInstalled(_ isInstalled: Bool) {
+        analytics.setUserProperty(isInstalled ? "true" : "false", forName: userPropertyWatchAppInstalled)
     }
 
     public func settingsPersonalizationUpdated(diet: String, concern: String) {

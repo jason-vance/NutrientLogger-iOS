@@ -22,6 +22,9 @@ class DataController: ObservableObject {
     @Inject private var remoteDatabase: RemoteDatabase
     private var cancellables = Set<AnyCancellable>()
     var onNutrientsUpdated: (([String: Double], Date) -> Void)?
+    /// Called after today's totals change, with today's foods: the Apple Watch gets its new numbers
+    /// from here. Set by the app; the widget extension leaves it nil.
+    var onTodayUpdated: ((NutrientDataAggregator) -> Void)?
 
     init() {
         let schema = Schema([
@@ -101,16 +104,13 @@ class DataController: ObservableObject {
         
         let aggregator = NutrientDataAggregator(foodItems)
         let waterGrams = aggregator.waterCups * 237
-        let summary = DailySummary(
-            date: .now,
+        saveTodaysSummary(
             calories: aggregator.calories,
             protein: aggregator.protein,
             carbs: aggregator.carbs,
             fat: aggregator.fat,
             waterGrams: waterGrams
         )
-        container.mainContext.insert(summary)
-        try? container.mainContext.save()
 
         var nutrientTotals: [String: Double] = [:]
         for (fdcNumber, pairs) in aggregator.nutrientsByNutrientNumber {
@@ -119,6 +119,33 @@ class DataController: ObservableObject {
             }
         }
         onNutrientsUpdated?(nutrientTotals, .now)
+        onTodayUpdated?(aggregator)
+    }
+
+    /// Keeps one summary, today's, updated in place. Older ones are deleted: the widget only
+    /// shows today's, and before 4.8 a new one was added after every log.
+    private func saveTodaysSummary(calories: Double, protein: Double, carbs: Double, fat: Double, waterGrams: Double) {
+        let context = container.mainContext
+        let today = DailySummary.storageDate(for: .now)
+        let existing = (try? context.fetch(FetchDescriptor<DailySummary>(predicate: #Predicate { $0.date == today })))?.first
+        if let existing {
+            existing.calories = calories
+            existing.protein = protein
+            existing.carbs = carbs
+            existing.fat = fat
+            existing.waterGrams = waterGrams
+        } else {
+            context.insert(DailySummary(
+                date: today,
+                calories: calories,
+                protein: protein,
+                carbs: carbs,
+                fat: fat,
+                waterGrams: waterGrams
+            ))
+        }
+        try? context.delete(model: DailySummary.self, where: #Predicate { $0.date != today })
+        try? context.save()
     }
         
     

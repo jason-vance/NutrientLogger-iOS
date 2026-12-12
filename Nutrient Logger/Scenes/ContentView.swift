@@ -56,6 +56,9 @@ struct ContentView: View {
         if new == .background { PromptSession.appEnteredBackground() }
 
         switch new {
+        case .active:
+            // The watch may have missed changes while this app wasn't running.
+            WatchConnector.shared.appBecameActive()
         case .background, .inactive:
             try? modelContext.save()
             Task(priority: .background) {

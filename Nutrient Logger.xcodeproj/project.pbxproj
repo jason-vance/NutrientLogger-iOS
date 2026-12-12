@@ -18,6 +18,8 @@
 		56EDD0CC2F19E666006CEE7D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 56EDD0CB2F19E665006CEE7D /* WidgetKit.framework */; };
 		56EDD0CE2F19E666006CEE7D /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 56EDD0CD2F19E666006CEE7D /* SwiftUI.framework */; };
 		56EDD0DD2F19E666006CEE7D /* Nutrient Logger WidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 56EDD0C92F19E665006CEE7D /* Nutrient Logger WidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5A7C0E0C2FDC000000A1B2C3 /* Nutrient Logger Watch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 5A7C0E022FDC000000A1B2C3 /* Nutrient Logger Watch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5A7C0E1C2FDC000000A1B2C3 /* Nutrient Logger Watch Complications.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5A7C0E112FDC000000A1B2C3 /* Nutrient Logger Watch Complications.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -42,6 +44,20 @@
 			remoteGlobalIDString = 56EDD0C82F19E665006CEE7D;
 			remoteInfo = "Nutrient Logger WidgetsExtension";
 		};
+		5A7C0E0D2FDC000000A1B2C3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 567B99172DA3C42B005CC6D3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A7C0E012FDC000000A1B2C3;
+			remoteInfo = "Nutrient Logger Watch";
+		};
+		5A7C0E1D2FDC000000A1B2C3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 567B99172DA3C42B005CC6D3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A7C0E102FDC000000A1B2C3;
+			remoteInfo = "Nutrient Logger Watch Complications";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -56,6 +72,28 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5A7C0E082FDC000000A1B2C3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5A7C0E1C2FDC000000A1B2C3 /* Nutrient Logger Watch Complications.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7C0E0F2FDC000000A1B2C3 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				5A7C0E0C2FDC000000A1B2C3 /* Nutrient Logger Watch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -67,6 +105,8 @@
 		56EDD0CB2F19E665006CEE7D /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		56EDD0CD2F19E666006CEE7D /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		56F3F7B42FEC914100C19A2B /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		5A7C0E022FDC000000A1B2C3 /* Nutrient Logger Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Nutrient Logger Watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A7C0E112FDC000000A1B2C3 /* Nutrient Logger Watch Complications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Nutrient Logger Watch Complications.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -149,6 +189,12 @@
 				Domain/UsualDayFoods.swift,
 				Domain/UsualDayReport.swift,
 				Domain/Usuals.swift,
+				Domain/WatchApp/WatchAppDay.swift,
+				Domain/WatchApp/WatchAppDayBuilder.swift,
+				Domain/WatchApp/WatchAppDayStore.swift,
+				Domain/WatchApp/WatchAppDemoDay.swift,
+				Domain/WatchApp/WatchAppRequest.swift,
+				Domain/WatchApp/WatchAppRequestHandler.swift,
 				Domain/WaterEntry.swift,
 				Domain/WaterUnit.swift,
 				Domain/WeightEntry.swift,
@@ -289,6 +335,54 @@
 			);
 			target = 56EDD0C82F19E665006CEE7D /* Nutrient Logger WidgetsExtension */;
 		};
+		5A7C0E042FDC000000A1B2C3 /* Exceptions for "Nutrient Logger" folder in "Nutrient Logger Watch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Domain/SimpleDate.swift,
+				Domain/WatchApp/WatchAppDay.swift,
+				Domain/WatchApp/WatchAppDayStore.swift,
+				Domain/WatchApp/WatchAppDemoDay.swift,
+				Domain/WatchApp/WatchAppRequest.swift,
+				Domain/WaterUnit.swift,
+				Extensions/DateExtensions.swift,
+				Extensions/DoubleExtensions.swift,
+				Scenes/User/Domain/Gender.swift,
+				Utils/Clock.swift,
+				Views/MacrosPieChart.swift,
+			);
+			target = 5A7C0E012FDC000000A1B2C3 /* Nutrient Logger Watch */;
+		};
+		5A7C0E132FDC000000A1B2C3 /* Exceptions for "Nutrient Logger Watch Complications" folder in "Nutrient Logger Watch Complications" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 5A7C0E102FDC000000A1B2C3 /* Nutrient Logger Watch Complications */;
+		};
+		5A7C0E142FDC000000A1B2C3 /* Exceptions for "Nutrient Logger" folder in "Nutrient Logger Watch Complications" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Domain/SimpleDate.swift,
+				Domain/WatchApp/WatchAppDay.swift,
+				Domain/WatchApp/WatchAppDayStore.swift,
+				Domain/WatchApp/WatchAppDemoDay.swift,
+				Domain/WatchApp/WatchAppRequest.swift,
+				Domain/WaterUnit.swift,
+				Extensions/DateExtensions.swift,
+				Extensions/DoubleExtensions.swift,
+				Scenes/User/Domain/Gender.swift,
+				Utils/Clock.swift,
+			);
+			target = 5A7C0E102FDC000000A1B2C3 /* Nutrient Logger Watch Complications */;
+		};
+		5A7C0E152FDC000000A1B2C3 /* Exceptions for "Nutrient Logger Watch" folder in "Nutrient Logger Watch Complications" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/MacroRingsView.swift,
+				Shared/WatchStyle.swift,
+			);
+			target = 5A7C0E102FDC000000A1B2C3 /* Nutrient Logger Watch Complications */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -297,6 +391,8 @@
 			exceptions = (
 				567B995D2DA3C990005CC6D3 /* Exceptions for "Nutrient Logger" folder in "Nutrient LoggerTests" target */,
 				56EDD0E62F19E9E1006CEE7D /* Exceptions for "Nutrient Logger" folder in "Nutrient Logger WidgetsExtension" target */,
+				5A7C0E042FDC000000A1B2C3 /* Exceptions for "Nutrient Logger" folder in "Nutrient Logger Watch" target */,
+				5A7C0E142FDC000000A1B2C3 /* Exceptions for "Nutrient Logger" folder in "Nutrient Logger Watch Complications" target */,
 			);
 			path = "Nutrient Logger";
 			sourceTree = "<group>";
@@ -317,6 +413,22 @@
 				56EDD0E22F19E666006CEE7D /* Exceptions for "Nutrient Logger Widgets" folder in "Nutrient Logger WidgetsExtension" target */,
 			);
 			path = "Nutrient Logger Widgets";
+			sourceTree = "<group>";
+		};
+		5A7C0E032FDC000000A1B2C3 /* Nutrient Logger Watch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5A7C0E152FDC000000A1B2C3 /* Exceptions for "Nutrient Logger Watch" folder in "Nutrient Logger Watch Complications" target */,
+			);
+			path = "Nutrient Logger Watch";
+			sourceTree = "<group>";
+		};
+		5A7C0E122FDC000000A1B2C3 /* Nutrient Logger Watch Complications */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5A7C0E132FDC000000A1B2C3 /* Exceptions for "Nutrient Logger Watch Complications" folder in "Nutrient Logger Watch Complications" target */,
+			);
+			path = "Nutrient Logger Watch Complications";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -360,6 +472,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5A7C0E062FDC000000A1B2C3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7C0E172FDC000000A1B2C3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -371,6 +497,8 @@
 				567B99312DA3C42C005CC6D3 /* Nutrient LoggerTests */,
 				567B993B2DA3C42C005CC6D3 /* Nutrient LoggerUITests */,
 				56EDD0CF2F19E666006CEE7D /* Nutrient Logger Widgets */,
+				5A7C0E032FDC000000A1B2C3 /* Nutrient Logger Watch */,
+				5A7C0E122FDC000000A1B2C3 /* Nutrient Logger Watch Complications */,
 				56EDD0CA2F19E665006CEE7D /* Frameworks */,
 				567B99202DA3C42B005CC6D3 /* Products */,
 			);
@@ -383,6 +511,8 @@
 				567B992E2DA3C42C005CC6D3 /* Nutrient LoggerTests.xctest */,
 				567B99382DA3C42C005CC6D3 /* Nutrient LoggerUITests.xctest */,
 				56EDD0C92F19E665006CEE7D /* Nutrient Logger WidgetsExtension.appex */,
+				5A7C0E022FDC000000A1B2C3 /* Nutrient Logger Watch.app */,
+				5A7C0E112FDC000000A1B2C3 /* Nutrient Logger Watch Complications.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -408,11 +538,13 @@
 				567B991C2DA3C42B005CC6D3 /* Frameworks */,
 				567B991D2DA3C42B005CC6D3 /* Resources */,
 				56EDD0DE2F19E666006CEE7D /* Embed Foundation Extensions */,
+				5A7C0E0F2FDC000000A1B2C3 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				56EDD0DC2F19E666006CEE7D /* PBXTargetDependency */,
+				5A7C0E0E2FDC000000A1B2C3 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				567B99212DA3C42B005CC6D3 /* Nutrient Logger */,
@@ -500,6 +632,52 @@
 			productReference = 56EDD0C92F19E665006CEE7D /* Nutrient Logger WidgetsExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		5A7C0E012FDC000000A1B2C3 /* Nutrient Logger Watch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A7C0E092FDC000000A1B2C3 /* Build configuration list for PBXNativeTarget "Nutrient Logger Watch" */;
+			buildPhases = (
+				5A7C0E052FDC000000A1B2C3 /* Sources */,
+				5A7C0E062FDC000000A1B2C3 /* Frameworks */,
+				5A7C0E072FDC000000A1B2C3 /* Resources */,
+				5A7C0E082FDC000000A1B2C3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A7C0E1E2FDC000000A1B2C3 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5A7C0E032FDC000000A1B2C3 /* Nutrient Logger Watch */,
+			);
+			name = "Nutrient Logger Watch";
+			packageProductDependencies = (
+			);
+			productName = "Nutrient Logger Watch";
+			productReference = 5A7C0E022FDC000000A1B2C3 /* Nutrient Logger Watch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5A7C0E102FDC000000A1B2C3 /* Nutrient Logger Watch Complications */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A7C0E192FDC000000A1B2C3 /* Build configuration list for PBXNativeTarget "Nutrient Logger Watch Complications" */;
+			buildPhases = (
+				5A7C0E162FDC000000A1B2C3 /* Sources */,
+				5A7C0E172FDC000000A1B2C3 /* Frameworks */,
+				5A7C0E182FDC000000A1B2C3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5A7C0E122FDC000000A1B2C3 /* Nutrient Logger Watch Complications */,
+			);
+			name = "Nutrient Logger Watch Complications";
+			packageProductDependencies = (
+			);
+			productName = "Nutrient Logger Watch Complications";
+			productReference = 5A7C0E112FDC000000A1B2C3 /* Nutrient Logger Watch Complications.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -524,6 +702,12 @@
 					};
 					56EDD0C82F19E665006CEE7D = {
 						CreatedOnToolsVersion = 26.2;
+					};
+					5A7C0E012FDC000000A1B2C3 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					5A7C0E102FDC000000A1B2C3 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -553,6 +737,8 @@
 				567B992D2DA3C42C005CC6D3 /* Nutrient LoggerTests */,
 				567B99372DA3C42C005CC6D3 /* Nutrient LoggerUITests */,
 				56EDD0C82F19E665006CEE7D /* Nutrient Logger WidgetsExtension */,
+				5A7C0E012FDC000000A1B2C3 /* Nutrient Logger Watch */,
+				5A7C0E102FDC000000A1B2C3 /* Nutrient Logger Watch Complications */,
 			);
 		};
 /* End PBXProject section */
@@ -580,6 +766,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		56EDD0C72F19E665006CEE7D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7C0E072FDC000000A1B2C3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7C0E182FDC000000A1B2C3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -617,6 +817,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5A7C0E052FDC000000A1B2C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7C0E162FDC000000A1B2C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -634,6 +848,16 @@
 			isa = PBXTargetDependency;
 			target = 56EDD0C82F19E665006CEE7D /* Nutrient Logger WidgetsExtension */;
 			targetProxy = 56EDD0DB2F19E666006CEE7D /* PBXContainerItemProxy */;
+		};
+		5A7C0E0E2FDC000000A1B2C3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A7C0E012FDC000000A1B2C3 /* Nutrient Logger Watch */;
+			targetProxy = 5A7C0E0D2FDC000000A1B2C3 /* PBXContainerItemProxy */;
+		};
+		5A7C0E1E2FDC000000A1B2C3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A7C0E102FDC000000A1B2C3 /* Nutrient Logger Watch Complications */;
+			targetProxy = 5A7C0E1D2FDC000000A1B2C3 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -984,6 +1208,134 @@
 			};
 			name = Release;
 		};
+		5A7C0E0A2FDC000000A1B2C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Nutrient Logger Watch/Nutrient Logger Watch.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QTXW6735S3;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nutrient Logger";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.jasonsapps.NutrientLogger;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 4.8;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonsapps.NutrientLogger.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		5A7C0E0B2FDC000000A1B2C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Nutrient Logger Watch/Nutrient Logger Watch.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QTXW6735S3;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nutrient Logger";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.jasonsapps.NutrientLogger;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 4.8;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonsapps.NutrientLogger.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		5A7C0E1A2FDC000000A1B2C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Nutrient Logger Watch Complications/Nutrient Logger Watch Complications.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QTXW6735S3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Nutrient Logger Watch Complications/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Nutrient Logger";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 4.8;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonsapps.NutrientLogger.watchkitapp.Complications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		5A7C0E1B2FDC000000A1B2C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Nutrient Logger Watch Complications/Nutrient Logger Watch Complications.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QTXW6735S3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Nutrient Logger Watch Complications/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Nutrient Logger";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 4.8;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonsapps.NutrientLogger.watchkitapp.Complications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1028,6 +1380,24 @@
 			buildConfigurations = (
 				56EDD0DF2F19E666006CEE7D /* Debug */,
 				56EDD0E02F19E666006CEE7D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A7C0E092FDC000000A1B2C3 /* Build configuration list for PBXNativeTarget "Nutrient Logger Watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7C0E0A2FDC000000A1B2C3 /* Debug */,
+				5A7C0E0B2FDC000000A1B2C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A7C0E192FDC000000A1B2C3 /* Build configuration list for PBXNativeTarget "Nutrient Logger Watch Complications" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7C0E1A2FDC000000A1B2C3 /* Debug */,
+				5A7C0E1B2FDC000000A1B2C3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

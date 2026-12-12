@@ -11,27 +11,15 @@ import SwiftData
 
 struct Provider: TimelineProvider {
     
+    /// Today's entry, then a zero entry at the next midnight, so the widget resets with the day
+    /// instead of showing yesterday's totals until something is logged.
     @MainActor
-    func fetchLatestData() -> [SimpleEntry] {
+    func fetchLatestData(now: Date = .now) -> [SimpleEntry] {
         let context = DataController.shared.container.mainContext
-        let descriptor = FetchDescriptor<DailySummary>()
-        let dailySummary = (try? context.fetch(descriptor))?
-            .sorted { $0.date > $1.date }
-            .first
-        
-        guard let dailySummary else {
-            return [.init(date: .now, calories: 0, carbs: 0, fat: 0, protein: 0)]
-        }
-        
-        return [
-            .init(
-                date: dailySummary.date,
-                calories: dailySummary.calories,
-                carbs: dailySummary.carbs,
-                fat: dailySummary.fat,
-                protein: dailySummary.protein
-            )
-        ]
+        let summaries = (try? context.fetch(FetchDescriptor<DailySummary>())) ?? []
+        let today = SimpleEntry(summary: DailySummary.choose(for: now, in: summaries), date: now)
+        let midnight = Calendar.current.startOfDay(for: Calendar.current.date(byAdding: .day, value: 1, to: now)!)
+        return [today, SimpleEntry(date: midnight, calories: 0, carbs: 0, fat: 0, protein: 0)]
     }
     
     func placeholder(in context: Context) -> SimpleEntry {
@@ -52,10 +40,8 @@ struct Provider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
         Task { @MainActor in
             let entries = fetchLatestData()
-            let tomorrow = Calendar.current.date(byAdding: .hour, value: 24, to: .now)!
-            let midnight = Calendar.current.startOfDay(for: tomorrow)
-            let timeline = Timeline(entries: entries, policy: .after(midnight))
-            completion(timeline)
+            // Reload after the midnight entry, ready for the next day.
+            completion(Timeline(entries: entries, policy: .after(entries.last?.date ?? .now)))
         }
     }
 }
@@ -77,6 +63,17 @@ struct SimpleEntry: TimelineEntry {
     }
     
     static let placeholder = SimpleEntry(date: Date(), calories: 1250, carbs: 100, fat: 50, protein: 100, isPlaceholder: true)
+
+    /// The day's totals, or zeros when nothing has been logged on `date`'s day.
+    init(summary: DailySummary?, date: Date) {
+        self.init(
+            date: date,
+            calories: summary?.calories ?? 0,
+            carbs: summary?.carbs ?? 0,
+            fat: summary?.fat ?? 0,
+            protein: summary?.protein ?? 0
+        )
+    }
 }
 
 struct Nutrient_Logger_WidgetsEntryView : View {
@@ -88,10 +85,10 @@ struct Nutrient_Logger_WidgetsEntryView : View {
     
     @Query private var summaries: [DailySummary]
     
+    /// The live summary for this entry's day, so a log shows without waiting for a reload. None at
+    /// the midnight entry until something is logged in the new day.
     private var displaySummary: DailySummary? {
-        summaries
-            .sorted { $0.date > $1.date }
-            .first
+        DailySummary.choose(for: entry.date, in: summaries)
     }
     
     var lineWidth: CGFloat {
@@ -128,7 +125,7 @@ struct Nutrient_Logger_WidgetsEntryView : View {
 
     var body: some View {
         let displaySummary = displaySummary
-        let date = displaySummary?.date ?? entry.date
+        let date = entry.date
         let calories = displaySummary?.calories ?? entry.calories
         let carbs = displaySummary?.carbs ?? entry.carbs
         let fat = displaySummary?.fat ?? entry.fat
@@ -160,9 +157,9 @@ struct Nutrient_Logger_WidgetsEntryView : View {
             if widgetFamily == .systemMedium {
                 Spacer()
                 VStack(alignment: .leading, spacing: 0) {
-                    MacroStat(symbol: "square.fill", color: .indigo, label: "Carbs", amount: entry.carbs, unit: "g")
-                    MacroStat(symbol: "circle.fill", color: .red, label: "Fat", amount: entry.fat, unit: "g")
-                    MacroStat(symbol: "triangle.fill", color: .green, label: "Protein", amount: entry.protein, unit: "g")
+                    MacroStat(symbol: "square.fill", color: .indigo, label: "Carbs", amount: carbs, unit: "g")
+                    MacroStat(symbol: "circle.fill", color: .red, label: "Fat", amount: fat, unit: "g")
+                    MacroStat(symbol: "triangle.fill", color: .green, label: "Protein", amount: protein, unit: "g")
                 }
             }
         }
@@ -251,7 +248,7 @@ struct Nutrient_Logger_Widgets: Widget {
             }
         }
         .configurationDisplayName("My Macros")
-        .description("A dsiplay of your macronutrient intake for today.")
+        .description("Your calories, carbs, fat and protein for today.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

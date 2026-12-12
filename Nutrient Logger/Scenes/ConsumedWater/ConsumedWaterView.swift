@@ -244,6 +244,8 @@ struct ConsumedWaterView: View {
         let entry = WaterEntry(date: date, amountGrams: grams)
         modelContext.insert(entry)
         try? modelContext.save()
+        // So the Apple Watch's water total follows.
+        DataController.shared.updateDailySummary()
         if reachesGoal {
             goalSplash += 1
         } else {
@@ -430,6 +432,7 @@ struct ConsumedWaterView: View {
             .onDelete { indexSet in
                 indexSet.map { waterEntries[$0] }.forEach { modelContext.delete($0) }
                 try? modelContext.save()
+                DataController.shared.updateDailySummary()
             }
         } header: {
             Text("Logged Today")

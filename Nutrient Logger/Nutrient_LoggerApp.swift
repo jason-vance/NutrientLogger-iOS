@@ -36,6 +36,17 @@ struct Nutrient_LoggerApp: App {
                 await HealthKitManager.shared.syncNutrients(nutrientTotals, date: date)
             }
         }
+
+        // The Apple Watch app: today's numbers go to the watch after every change, and the watch's
+        // logs come back through here, even when the phone app was in the background.
+        DataController.shared.onTodayUpdated = { aggregator in
+            WatchConnector.shared.todayUpdated(aggregator: aggregator)
+        }
+        WatchConnector.shared.activate()
+        // A new day: the watch and the widget's summary start again from zero.
+        NotificationCenter.default.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { _ in
+            Task { @MainActor in DataController.shared.updateDailySummary() }
+        }
     }
 
     var body: some Scene {
