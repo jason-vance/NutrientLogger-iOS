@@ -45,6 +45,7 @@ struct DashboardView: View {
     @State private var screenshotMeal: Meal?
     @State private var showScreenshotCustomFood = false
     @State private var showScreenshotSupplementForm = false
+    @State private var showScreenshotSupplementStack = false
     @State private var screenshotUsualDay: ScreenshotUsualDay?
 
     private struct ScreenshotUsualDay: Identifiable {
@@ -261,6 +262,7 @@ struct DashboardView: View {
         case .logMeal: screenshotMeal = try? modelContext.fetch(FetchDescriptor<Meal>()).first
         case .customFood: showScreenshotCustomFood = true
         case .supplementForm: showScreenshotSupplementForm = true
+        case .supplementStack: showScreenshotSupplementStack = true
         case .usualDayResult:
             Task {
                 let day = await UsualDayLoader.load(
@@ -509,6 +511,10 @@ struct DashboardView: View {
                 CreateCustomFoodView(initialName: "Vitamin D3 50 mcg", startsAsSupplement: true) { _ in }
             }
             .environmentObject(CustomFoodDatabase.shared)
+        }
+        .sheet(isPresented: $showScreenshotSupplementStack) {
+            SupplementStackSheet(logDate: .today)
+                .environmentObject(ScreenshotScene.supplementDatabase)
         }
         .fullScreenCover(item: $screenshotUsualDay) { usualDay in
             OnboardingPersonalResultView(day: usualDay.day, onContinue: {})

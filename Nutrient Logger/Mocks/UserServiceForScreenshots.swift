@@ -18,7 +18,8 @@ class UserServiceForScreenshots: UserService {
             fatGoalGrams: 55,
             proteinGoalGrams: 100,
             // Set by the -screenshotDiet launch option (see ScreenshotScene).
-            dietPreset: UserDefaults.standard.string(forKey: "screenshotDiet").flatMap(NutritionDietPreset.init(rawValue:))
+            dietPreset: UserDefaults.standard.string(forKey: "screenshotDiet").flatMap(NutritionDietPreset.init(rawValue:)),
+            supplementStack: ScreenshotScene.sampleStack
         )
     }
 

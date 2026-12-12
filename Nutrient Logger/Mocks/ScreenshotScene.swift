@@ -14,6 +14,7 @@ import SwiftUI
 ///     -screenshots -screenshotScene personalize -screenshotDiet carnivore
 ///     -screenshots -screenshotScene usualDayResult -screenshotDiet carnivore
 ///     -screenshots -screenshotScene supplementForm
+///     -screenshots -screenshotScene supplementStack
 ///     -screenshots -screenshotScene foodDetails
 ///     -screenshots -screenshotScene logMeal
 ///     -screenshots -screenshotScene customFood
@@ -30,7 +31,8 @@ import SwiftUI
 /// `firstDayRecap` shows the recap for the diet's onboarding demo day. `personalize` shows the
 /// onboarding diet question with the diet picked. `usualDayResult` shows onboarding's "a day like
 /// this runs short on…" report for a typical day of the diet's grid foods. `supplementForm` shows the custom
-/// food form for a new supplement. The diet defaults to carnivore. `foodDetails`
+/// food form for a new supplement, and `supplementStack` the daily stack ready to log, from sample
+/// supplements that never touch the user's custom foods. The diet defaults to carnivore. `foodDetails`
 /// and `logMeal` push the logging screens for a sample food and a sample saved meal.
 /// `weeklyWatch` and `vitamins` scroll the dashboard to that card, `profile` scrolls to the
 /// Apple Health row, and `body` and `profile` open those tabs.
@@ -39,6 +41,7 @@ enum ScreenshotScene: String {
     case personalize
     case usualDayResult
     case supplementForm
+    case supplementStack
     case foodDetails
     case logMeal
     case customFood
@@ -106,6 +109,30 @@ enum ScreenshotScene: String {
             }
         }
     }
+
+    /// Sample supplements for the `supplementStack` scene, in a store of their own.
+    static let sampleSupplements: [CustomFood] = [
+        CustomFood(customFoodId: -9001, name: "Vitamin D3 50 mcg", servingUnit: "softgel", servingGramWeight: 1,
+                   nutrientAmounts: [FdcNutrientGroupMapper.NutrientNumber_VitaminD_D2_Plus_D3: 50], isSupplement: true),
+        CustomFood(customFoodId: -9002, name: "Magnesium glycinate", servingUnit: "capsule", servingGramWeight: 1,
+                   nutrientAmounts: [FdcNutrientGroupMapper.NutrientNumber_Magnesium_Mg: 120], isSupplement: true),
+        CustomFood(customFoodId: -9003, name: "Vitamin B12", servingUnit: "tablet", servingGramWeight: 1,
+                   nutrientAmounts: [FdcNutrientGroupMapper.NutrientNumber_VitaminB12: 500], isSupplement: true),
+        CustomFood(customFoodId: -9004, name: "Zinc 15 mg", servingUnit: "tablet", servingGramWeight: 1,
+                   nutrientAmounts: [FdcNutrientGroupMapper.NutrientNumber_Zinc_Zn: 15], isSupplement: true),
+    ]
+
+    /// The screenshot user's stack: everything but zinc, which shows under "Your other supplements".
+    static var sampleStack: [SupplementDose] {
+        guard current == .supplementStack else { return [] }
+        return [
+            SupplementDose(customFoodId: -9001, doses: 1),
+            SupplementDose(customFoodId: -9002, doses: 2),
+            SupplementDose(customFoodId: -9003, doses: 1),
+        ]
+    }
+
+    @MainActor static let supplementDatabase = CustomFoodDatabase(previewFoods: sampleSupplements)
 
     /// The diet's demo day as logged foods for today.
     static var demoDayFoods: [ConsumedFood] {

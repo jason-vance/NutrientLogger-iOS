@@ -43,6 +43,16 @@ class CustomFoodDatabase: ObservableObject {
         load()
     }
 
+    /// Holds just these foods, and saves to a temporary file instead of the user's. For screenshot
+    /// scenes and previews.
+    init(previewFoods: [CustomFood]) {
+        fileURL = FileManager.default.temporaryDirectory.appendingPathComponent("preview_custom_foods.json")
+        _allFoods = previewFoods
+        foods = previewFoods.filter { !$0.isArchived }
+        let cache = Dictionary(uniqueKeysWithValues: previewFoods.map { ($0.customFoodId, $0) })
+        cacheLock.withLock { _cache = cache }
+    }
+
     // MARK: - Nonisolated read path (safe for CompositeRemoteDatabase)
 
     nonisolated func getFoodItem(withId id: Int) -> FoodItem? {
