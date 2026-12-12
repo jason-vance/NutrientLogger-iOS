@@ -67,9 +67,12 @@ I grafici di tendenza, il controllo settimanale, la sincronizzazione con Apple S
 • La tua giornata tipo: un pasto vuoto ora propone "Log your usual breakfast". Spunta quello che hai mangiato, cambia una quantità se serve, ed è registrato. Modifica i tuoi alimenti abituali in "Your Usual Day", dentro "Nutrition Settings"
 • Integratori: aggiungine uno come alimento personalizzato, con "This is a supplement" attivo e le quantità riportate in etichetta. Metti quelli che prendi nella tua lista quotidiana e registrali tutti con un tocco dal riquadro "Supplements" nella scheda Nutrizione. Gli integratori non contano mai come pasto
 • Ogni nutriente ora mostra quanta parte del tuo obiettivo è arrivata dagli alimenti e quanta dagli integratori
+• Apple Watch: registra acqua e i tuoi pasti abituali dal polso, e vedi a colpo d'occhio calorie, macro, acqua e i nutrienti più bassi, con complicazioni per il quadrante. Gratis per tutti
+• Grafici del corpo: scorri nel tempo, pizzica per lo zoom e tieni premuto per leggere qualsiasi giorno. Nuovi intervalli da 1 settimana a tutto lo storico, o scegli le tue date. Nascondi la linea di un obiettivo, o indica quando è iniziato per vedere i progressi da allora
 • Più veloce: nessuna pausa dopo aver scelto i tuoi alimenti durante la configurazione o all'apertura della scheda Nutrizione
 • Corretto: modificando un alimento personalizzato si poteva perdere il suo codice a barre
 • Corretto: gli alimenti registrati senza un pasto non comparivano nell'elenco "Meals"
+• Corretto: i widget dell'iPhone mostravano i totali di ieri finché non registravi qualcosa
 
 ## What's New (v4.7)
 • Mangi una o due volte al giorno? Indica quanti pasti fai: bastano quelli per un giorno completo di registrazione — così il riepilogo del primo giorno e il consiglio del mattino non aspettano più colazione, pranzo e cena. Lo trovi in "Diet & Focus", dentro "Nutrition Settings"

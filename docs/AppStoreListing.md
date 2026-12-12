@@ -129,7 +129,8 @@ FAST LOGGING
 • Cooking a batch? Add the whole recipe, say how many servings it makes, and log one serving at a time
 • Eat once or twice a day? Set how many meals you eat, from one meal a day (OMAD) up, and that many make a full day
 • Log water with one tap. Your last three amounts become one-tap buttons
-• Track weight, body fat, BMI and waist circumference, and pick the ones that matter to you
+• Track weight, body fat, BMI and waist circumference, and pick the ones that matter to you. Scroll and zoom through your history, or read off any day
+• On Apple Watch: log water and your usual meals from your wrist, and keep calories, macros and the nutrients you watch on your watch face
 
 PREMIUM
 Logging, nutrient breakdowns, your recap and body metrics are free. Premium is an optional subscription that adds:
@@ -141,7 +142,7 @@ Logging, nutrient breakdowns, your recap and body metrics are free. Premium is a
 • Export your data to CSV
 
 PRIVATE BY DESIGN
-Your food log never leaves your iPhone. There's no account to make, no ads, and everything works offline.
+Your food log never leaves your iPhone and Apple Watch. There's no account to make, no ads, and everything works offline.
 
 Made for anyone serious about nutrition, whether you're on a specific diet, keeping an eye on one vitamin or mineral, or just curious what's in your food. Go beyond calories.
 
@@ -154,6 +155,7 @@ Drafted Dec 12 2026. Play's release notes have a 500-character limit; use this s
 • New setup: tap what you eat on a normal day and see which vitamins and minerals it runs short on
 • An empty meal offers "Log your usual breakfast": tick, adjust, done
 • Supplements: add them from their labels and log your daily stack in one tap. Each nutrient shows how much came from food and how much from supplements
+• Body charts: scroll through time, zoom, new ranges, and progress since your goal started
 • Faster setup and Nutrition tab
 ```
 
@@ -162,9 +164,12 @@ App Store:
 • Your usual day: an empty meal now offers "Log your usual breakfast". Tick what you ate, change an amount if you need to, and it's logged. Change your usuals under "Your Usual Day" in "Nutrition Settings"
 • Supplements: add one as a custom food, with "This is a supplement" on and the amounts from its label. Put the ones you take in your daily stack and log them all in one tap from the Supplements card on the Nutrition tab. Supplements never count as a meal
 • Each nutrient now shows how much of your goal came from food and how much from supplements
+• Apple Watch: log water and your usual meals from your wrist, and see calories, macros, water and your lowest nutrients at a glance, with complications for your watch face. Free for everyone
+• Body charts: drag through time, pinch to zoom, and press and hold to read any day. New ranges from 1 week to all time, or pick your own dates. Hide a goal line, or set when your goal started to see your progress since
 • Faster: no more pause after picking your foods during setup, or when the Nutrition tab opens
 • Fixed: editing a custom food could drop its barcode
 • Fixed: foods logged without a meal time were missing from the Meals list
+• Fixed: the iPhone widgets kept showing yesterday's totals until you logged something
 
 ## What's New (v4.7)
 • Eat once or twice a day? Say how many meals you eat, and that many make a full day - so your first-day recap and morning tip don't wait for breakfast, lunch and dinner. It's under "Diet & Focus" in Nutrition Settings
@@ -243,6 +248,16 @@ Raw captures for screenshots 1 and 2 (iPhone 17 Pro Max, 1320 × 2868) are in `d
 
 - `-screenshots -screenshotScene firstDayRecap -screenshotDiet carnivore`
 - `-screenshots -screenshotScene personalize -screenshotDiet carnivore`
+
+### Apple Watch (v4.8)
+A watch app needs its own screenshots, in the version page's Apple Watch section once a build with the watch app is attached. Raw captures from the Apple Watch Series 12 (46mm) simulator with the demo day (`-screenshots`, and `-watchScreen water|meals|nutrients` for the other pages) are in `docs/store-screenshots/v4.8/watch/`, Dec 12 2026. They're 416 × 496, a size App Store Connect takes for watch screenshots. watchOS simulators can't override the status bar, so the clock shows the time they were taken. Order and suggested captions, for your approval (most watch listings use the raw screens; captions only if you frame them):
+
+1. `1-today.png`: "Your Day at a Glance" / "Calories, macros and water on your wrist"
+2. `3-meals.png`: "Log Your Usual Meals" / "Breakfast logged without your phone"
+3. `2-water.png`: "Water in One Tap" / "The same amounts as on your iPhone"
+4. `4-nutrients.png`: "See What's Running Low" / "Every vitamin and mineral, lowest first"
+
+A complication on a watch face would make a better first screenshot than any of these, but the simulator can't put one on a face from the command line. Take it from a real watch if you can (side button and Digital Crown together), or in the simulator by long-pressing the face and editing it.
 
 ### iPhone Duo
 Apple will require Duo screenshots from April 2027: 1398 × 2034 for the outer display and 2007 × 2853 for the inner one. Raw captures for every screen in the current set, plus the v4.5 test screens, are in `docs/store-screenshots/v4.5-duo/outer/` and `inner/`, named by screenshot scene. The app runs the inner display in landscape, so those come out 2853 × 2007; if App Store Connect only takes 2007 × 2853, rotate them in the mockup tool. To capture again: fold or unfold the iPhone Duo simulator in Device Hub, launch in screenshot mode, then `xcrun simctl io <device> screenshot --display=1` (outer) or `--display=3` (inner). Every screen has a scene:

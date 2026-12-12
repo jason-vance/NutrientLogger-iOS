@@ -474,7 +474,7 @@ The rules below were checked against Apple's In-App Events and product page opti
 ---
 
 ## v4.8 — "Your Usual Day"
-**Theme:** Show a new user their own gaps before they've logged anything, and make a repeat day a few taps. People on restrictive diets eat the same things most days, and many take supplements the app can't see. Target: late January 2027. The 90-day plan's day-90 check is Feb 2.
+**Theme:** Show a new user their own gaps before they've logged anything, and make a repeat day a few taps. People on restrictive diets eat the same things most days, and many take supplements the app can't see. Since Dec 12 2026 it also carries what was 4.8.1: an Apple Watch app (log water and usual meals from the wrist, complications for macros and nutrients), iPhone widgets that reset at midnight, and more control over the Body charts. Target: late January 2027, now later with the watch folded in; if it would push 4.9's public launch, 4.9 goes first. The 90-day plan's day-90 check is Feb 2.
 
 ### Code (both apps)
 - [ ] **Usual-day builder in onboarding.** *iOS built Dec 11-12 2026 (36a56a8); Android ported Dec 12 2026 (20580f9, 0614b9b) and run on the emulator the same day; its fixes (a 0% gap left out of the result, the button over the search field) are in Android 656547a and iOS 733201b.** It takes the place of the sample demo day (`OnboardingDemoDashboardView`), and probably of the pick-a-food step too, so onboarding gets no longer: the hero step already loses 29% of the people who start.
@@ -501,8 +501,33 @@ The rules below were checked against Apple's In-App Events and product page opti
   - Tests: the full-day rule ignores the supplements meal time; totals include it.
 - [x] **Plural amounts** *(Dec 12 2026: iOS 863512c, Android db1e511)*: "3 eggs", "2¼ cups", "2 softgels" wherever an amount shows. Only nouns on a known list change, so units, sizes and fish stay as they are ("6 oz", "3 large", "2 small cod"); checked against every portion name in the bundled databases.
 
+### Code: Apple Watch (iOS)
+Planned as 4.8.1 on Dec 11 2026 and folded into 4.8 on Dec 12 2026 at the user's request. iOS only; a Wear OS app isn't planned. *Built Dec 12 2026 and checked in the watch simulator (Apple Watch Series 12, watchOS 27.2): every screen with demo data. Not yet seen: complications on a real face, the phone and watch talking to each other, background refreshes and the midnight reset. Those need a real watch; see `v4.8-manual-checks.md` in the folder above the two repos.*
+- [x] **Free:** the watch app and every complication are free, with no Premium on the watch (decided Dec 12 2026).
+- [ ] **Two new targets** embedded in the iPhone app: `Nutrient Logger Watch` (watchOS 26, `com.jasonsapps.NutrientLogger.watchkitapp`) and its complications extension (`….watchkitapp.Complications`). They borrow `Domain/WatchApp/*`, `SimpleDate` and a few helpers through membership exceptions, and share today's numbers through the App Group `group.com.jasonsapps.NutrientLogger` on the watch.
+- [ ] **The phone stays the only food log.** The USDA database stays on the phone; the watch sends requests and shows what the phone sends back, over WatchConnectivity, with no server and no iCloud.
+  - Phone → watch (`WatchConnector`): today's calories, carbs, fat and protein, water with the phone's one-tap amounts, every vitamin and mineral on the Nutrition tab in the user's order with its target, the day's biggest gaps, and the usual meals (`WatchAppDay`). Sent after every log, edit and delete, when the app opens and at midnight; with a complication on the face it goes as a complication update while the budget lasts.
+  - Watch → phone: "log 250 ml of water" or "log my usual lunch" (`WatchAppRequest`), with `sendMessage` when the phone is reachable and `transferUserInfo` otherwise. The phone logs it the way the phone's own screens do, remembers the last 100 request ids so a retry isn't logged twice, and sends the new day back. The watch shows the log at once and keeps it on top of the phone's numbers until the phone confirms it.
+  - Tests: encoding and decoding, the day builder (goals, the user's order, hidden nutrients, gaps, usual meals), the request handler (water, a usual meal, a repeated id logged once), and the watch's merge of pending logs (`WatchAppTests.swift`).
+- [ ] **Screens:** Today (the calories ring, carbs, fat and protein against their goals, water, "Lowest today", and every vitamin and mineral a tap away), Water (the phone's one-tap amounts), and Usual Meals (one row per meal, confirm, log). No food search on the watch. `-screenshots` loads a demo day; `-watchScreen water|meals|nutrients` opens a page for screenshots.
+- [ ] **Complications and Smart Stack** (WidgetKit): Calories (circular, corner, rectangular with carbs, fat and protein, inline); Macro Rings, concentric rings for carbs, fat and protein (circular and corner, added at the user's request); one nutrient the user picks, its own setting per face with the diet's usual gaps listed first and the top one as the default; Water; and Lowest Nutrient (rectangular, inline). Each timeline resets to zero at midnight.
+- [ ] Analytics: `watch_logged` with `kind` (water or usual_meal) and the food count, no food names, and a `watch_app_installed` user property. Register both as custom definitions in GA4.
+- [x] **The iPhone widgets reset at midnight** *(built Dec 12 2026)*. They now take the summary from the entry's own day, or zeros, with a second timeline entry at the next midnight. `updateDailySummary()` keeps one summary per day, updated in place, and deletes earlier ones; water logging and deleting now call it too, and so does the day change. Tests: `DailySummaryTests`.
+
+### Code: Body tab charts (both apps)
+Added Dec 11 2026 at the user's request. Same behavior on iOS and Android. *Built Dec 12 2026 in both apps. Android checked on the emulator (range menu, custom range, panning, press and hold, Show Goal, the goal start and its progress line); iOS checked in the simulator with the range and goal start set by launch arguments. Pinch to zoom isn't checked on either: it needs two fingers.*
+- [ ] **Scrubbing:** press and hold, then drag, to read the date and value under your finger, so a plain drag can pan. Android keeps tap to select.
+- [ ] **Show goal toggle:** in each chart's menu, saved per metric (`bodyChart_<metric>_showGoal`). It hides the goal line and the path to it.
+- [ ] **Ranges:** 1 week, 1 month, 3 and 6 months, 1 year, all time, since the goal started, and a custom first and last day, in a menu. The stored `bodyChartPeriod` still reads the old values; "12M" is a year now.
+- [ ] **Panning and zooming:** the chart holds every reading; drag to move through time and pinch between a week and everything. The value axis fits what's in view. Picking a range snaps back.
+- [ ] **Goal start date:** one date for all goals, beside the deadline in Body Settings (`bodyGoalStartDate`). The charts mark it, the range menu gets "Since Goal Start", and each chart with a goal says "Down 4.2 of 10 lbs since Nov 1 (42%)".
+- [x] Tests: the range and window math and the goal-start progress (`BodyChartWindowTests` on iOS, `BodyChartWindowTest` in core:domain on Android), and the Body tab view model on Android.
+
 ### Store Listing
-- [x] **What's New (v4.8)** and a description line for supplements, in all 11 languages. *What's New drafted in all 11 listing docs Dec 12 2026, with a 354-character version for Play; the supplements and usual-day lines are in the English 4.8 description draft.*
+- [x] **What's New (v4.8)** and a description line for supplements, in all 11 languages. *What's New drafted in all 11 listing docs Dec 12 2026, with a version for Play under its 500-character limit; the supplements and usual-day lines are in the English 4.8 description draft. Lines for the watch, the Body charts and the widget fix added in all 11 the same day (Play's version, without the watch, is 445 characters).*
+- [ ] **Privacy copy for the watch:** "never leaves your iPhone" is now "never leaves your iPhone and Apple Watch" in the 4.8 description draft, and `PrivacyPolicyView` has a fourth item for the watch (Dec 12 2026). The website's privacy page changes when 4.8 ships, not before, since it's live as soon as it's pushed. Android's copy stays as it is.
+- [ ] **Apple Watch screenshots** (required for a watch app): raw captures in `docs/store-screenshots/v4.8/watch/` (Dec 12 2026); captions to approve, see `AppStoreListing.md` → Screenshots.
+- [x] A watch line in `APPLE_FEATURING_NOMINATION.md` (Dec 12 2026), for use once 4.8 is live, along with the Siri/Shortcuts backlog item.
 - [ ] Look up "supplement tracker" in Astro before spending keyword characters on it.
 - [ ] **Description:** *(supplements and usual-day lines added Dec 12 2026, 3698/4000; translation waits for your review of the English)* the English rewrite is drafted (`AppStoreListing.md` → Description for v4.8, Dec 11 2026). Add the supplements line, translate it into the other 10 listing docs, and copy it to the Play listing with Health Connect in place of Apple Health.
 - [ ] **Default screenshots lead with the diet gap** *(raw usual-day captures for five diets in `docs/store-screenshots/v4.8/`, Dec 12 2026; captions and framing still to do)*, as the custom product pages already do (Carnivore opens with "What Carnivore Leaves Out"). Start from the plan in `AppStoreListing.md` → Screenshots → "v4.8: lead with the diet gap"; the usual-day report is the natural first screenshot if it ships. Do the caption-4 re-export in the same pass, for all 11 languages.
@@ -512,48 +537,11 @@ The rules below were checked against Apple's In-App Events and product page opti
 - Onboarding completion must not fall: 22 of 72 finished between Nov 12 and Dec 2.
 - The share of new installs reaching `first_full_day_logged`, and day-1 retention against the 90-day plan's 20% target.
 - How many people set up a supplement stack, and how often it's logged.
+- The share of active users who log from the watch, and whether they log more full days than those who don't.
 
----
-
-## v4.8.1 — Apple Watch
-**Theme:** Log the things you repeat without taking out your phone (water, and 4.8's usual meals), and see your macros and the nutrients you watch on your watch face. Added Dec 11 2026 at the user's request (it came up only once before, in the Dec 11 competitor research, as "Apple Watch logging"). iOS only; a Wear OS app isn't planned. Target: between 4.8 (late January) and 4.9 (late February). If it would push 4.9's public launch, 4.9 goes first.
-
-### Code (iOS)
-- [ ] **A watchOS app target** embedded in the iPhone app, sharing the Domain code it needs through target membership (as with the test target, new Domain files need adding). Xcode Cloud's archive should pick it up; check the workflow.
-- [ ] **The phone stays the only food log.** The USDA database stays on the phone, so the watch sends requests and shows what the phone sends back, over WatchConnectivity, with no server and no iCloud:
-  - Phone → watch: today's calories, carbs, fat and protein, water, and each vitamin and mineral on the Nutrition tab, every one with its amount and the user's target (recommended or their own, worked out on the phone), plus the day's biggest gaps, as the application context. A few dozen numbers, so send them all and let the watch pick. Send it from `DataController.updateDailySummary()`, which already runs after every log, edit and delete for the widget.
-  - Watch → phone: "log 500 ml of water" or "log my usual breakfast" with `transferUserInfo`, which queues until the phone is reachable. The phone writes the `ConsumedFood` or water entry and the totals come back.
-  - Tests: encoding and decoding the messages, and the phone's handler for each request.
-- [ ] **Screens:** today (calories, water, biggest gap), log water with the same one-tap amounts as the phone (4.7's recent amounts), and log a usual meal (4.8's usuals). No food search on the watch.
-- [ ] **Complications and Smart Stack** (WidgetKit), added Dec 11 2026 at the user's request:
-  - Calories and macros: a ring for calories against the goal, and a rectangular one with carbs, fat and protein in grams against their goals, colored like the meal card's rings.
-  - A single nutrient the user picks: any vitamin or mineral, or a macro, as a gauge against its target (circular, corner) or "Magnesium 62%" (inline). The pick is the complication's own setting (an App Intent configuration), so different faces can show different nutrients. Offer the diet's usual gaps first in the list (`NutritionDietPreset.promotedNutrients`).
-  - Water progress, and today's biggest gap.
-  - The watch reloads its complications when new numbers arrive from the phone, and reset to zero at midnight instead of showing yesterday's numbers.
-- [ ] Decide whether the watch app is free or Premium. Water logging on the phone is free. One option: water, calories and macros free, single-nutrient complications Premium, since custom vitamin and mineral targets are.
-- [ ] Analytics: count logs made from the watch (water, usual meal), no food names.
-- [ ] **The iPhone widgets reset at midnight** (added Dec 11 2026 at the user's request). They show the newest `DailySummary`, and that stays yesterday's until something is logged today, so the widget keeps yesterday's date and totals through the morning. The timeline already reloads at midnight (`.after(midnight)`), but `Provider.fetchLatestData()` and the widget view's own `@Query` both take the newest summary whatever its day.
-  - Use a summary only if it's from the entry's day; otherwise show zeros with that day's date. Add a second timeline entry at the next midnight with zeros, so the reset doesn't wait for a reload.
-  - While there: `DataController.updateDailySummary()` inserts a new `DailySummary` dated `.now` after every log, edit and delete, and nothing deletes the old ones. Keep one per day (dated at the start of the day, updated in place) or delete the earlier ones.
-  - The watch complications follow the same rule (see Complications above).
-  - Tests: choosing the summary for a given day, as a Domain function the test target can run.
-
-### Code: Body tab charts (both apps)
-Added Dec 11 2026 at the user's request: more control over the weight, body fat and waist charts on the Body tab. Same behavior on iOS and Android.
-- [ ] **Scrubbing:** press and drag across a chart to read the exact value and date under your finger.
-- [ ] **Show goal toggle:** show or hide the goal line on each chart.
-- [ ] **Finer date ranges:** more choices than today's fixed ranges, plus a custom start and end date.
-- [ ] **Panning and zooming:** drag to move through time and pinch to zoom in or out, within the data that's there.
-- [ ] **Goal start date:** set when a goal began, so the chart shows progress from that day.
-- [ ] Tests: the date range and visible-window math, and the goal-start progress, as Domain functions (pure Kotlin in core:domain on Android).
-
-### Privacy and Store Listing
-- [ ] Copy says the food log "never leaves your iPhone" (the 4.8 description draft, the website's privacy page, `PrivacyPolicyView`). With a watch, today's totals reach the user's own watch; reword it to "your iPhone and Apple Watch" on the iOS side. Android's copy stays as it is.
-- [ ] Apple Watch screenshots (required for a watch app) and a What's New line, in all 11 languages.
-- [ ] A watch app helps an Apple featuring pitch (`APPLE_FEATURING_NOMINATION.md`), along with the Siri/Shortcuts backlog item.
-
-### Measure
-- Share of active users who log from the watch, and whether they log more full days than those who don't.
+### Release
+- [ ] **Xcode Cloud and the two new targets.** The first archive has to build and sign the watch app and its complications. Their App IDs (`com.jasonsapps.NutrientLogger.watchkitapp` and `….watchkitapp.Complications`) need the App Group capability with `group.com.jasonsapps.NutrientLogger`. Automatic signing may create them; if it doesn't, they need adding in the developer portal (ask before changing anything there).
+- [ ] App Store Connect shows an Apple Watch section on the version page once a build with the watch app is attached: watch screenshots go there.
 
 ---
 

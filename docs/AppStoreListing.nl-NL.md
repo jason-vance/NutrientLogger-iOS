@@ -67,9 +67,12 @@ Trendgrafieken, de wekelijkse voedingscheck, Apple Gezondheid-synchronisatie, ge
 • Je gewone dag: een lege maaltijd biedt nu "Log your usual breakfast" aan. Vink aan wat je at, pas zo nodig een hoeveelheid aan, en het is gelogd. Je vaste voedingsmiddelen wijzig je onder "Your Usual Day" in "Nutrition Settings"
 • Supplementen: voeg er een toe als eigen voedingsmiddel, met "This is a supplement" aan en de hoeveelheden van het etiket. Zet de supplementen die je neemt in je dagelijkse lijst en log ze allemaal met één tik via de kaart "Supplements" in het Voeding-tabblad. Supplementen tellen nooit als maaltijd
 • Elke voedingsstof laat nu zien hoeveel van je doel uit voeding kwam en hoeveel uit supplementen
+• Apple Watch: log water en je gewone maaltijden vanaf je pols, en zie in één oogopslag calorieën, macro's, water en je laagste voedingsstoffen, met complicaties voor je wijzerplaat. Gratis voor iedereen
+• Lichaamsgrafieken: sleep door de tijd, knijp om te zoomen en houd ingedrukt om een dag af te lezen. Nieuwe periodes van 1 week tot alles, of kies je eigen datums. Verberg een doellijn, of stel in wanneer je doel begon om je voortgang sindsdien te zien
 • Sneller: geen pauze meer na het kiezen van je voedingsmiddelen bij het instellen, of bij het openen van het Voeding-tabblad
 • Opgelost: bij het bewerken van een eigen voedingsmiddel kon de barcode verdwijnen
 • Opgelost: voedingsmiddelen die zonder maaltijd waren gelogd, ontbraken in de lijst "Meals"
+• Opgelost: de iPhone-widgets bleven de totalen van gisteren tonen tot je iets logde
 
 ## What's New (v4.7)
 • Eet je één of twee keer per dag? Geef aan hoeveel maaltijden je eet, en dat aantal telt als een volledig gelogde dag — je samenvatting van de eerste dag en de ochtendtip wachten dan niet meer op ontbijt, lunch en avondeten. Je vindt het onder "Diet & Focus" in "Nutrition Settings"

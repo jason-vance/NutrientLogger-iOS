@@ -37,6 +37,8 @@ Nutrient Logger is a nutrition tracker built around two ideas most competitors i
 
 **Built natively for Apple platforms** by a solo developer: SwiftUI throughout, SwiftData for persistence, StoreKit 2 subscriptions, HealthKit integration, and a Home Screen widget.
 
+**On Apple Watch from 4.8** (added Dec 12 2026; use this paragraph once 4.8 is live): a free watch app logs water and the user's usual meals from the wrist, and WidgetKit complications put calories, concentric macro rings, water, the day's lowest nutrient or any vitamin or mineral the user picks (an App Intent configuration, offering their diet's usual gaps first) on the watch face and in the Smart Stack. The food log still lives only on the iPhone: the watch gets today's totals over WatchConnectivity, with no server and no account.
+
 Nutrient Logger is an indie answer to a real frustration: the leading micronutrient trackers interrupt logging with full-screen video ads and keep users' food history in the cloud. This app is the opposite — quiet, private, and focused on helping people genuinely understand what they eat.
 
 ---
@@ -56,7 +58,7 @@ Nutrient Logger is an indie answer to a real frustration: the leading micronutri
 | Field | Answer |
 |---|---|
 | What makes it unique | Fully offline - entire USDA database on-device; no account, and no server for the food log. 80+ nutrients tracked vs. calories/macros elsewhere. |
-| Apple technologies | SwiftUI, SwiftData, StoreKit 2, HealthKit, WidgetKit |
+| Apple technologies | SwiftUI, SwiftData, StoreKit 2, HealthKit, WidgetKit, Swift Charts; from 4.8 a watchOS app with WidgetKit complications, App Intents and WatchConnectivity |
 | Business model | Free with native ads; Premium subscription (monthly/yearly, 7-day free trial) removes ads and unlocks trends, insights, body goals, Health sync, CSV export |
 | Team | Solo indie developer |
 | Localization | App Store listing localized in 13 storefronts (EN, DE, SV, NL, ES, FR, IT, JA, KO, PT-BR, ZH-Hans) |

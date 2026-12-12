@@ -67,9 +67,12 @@ Os gráficos de tendência, o acompanhamento semanal de nutrientes, a sincroniza
 • Seu dia de sempre: uma refeição vazia agora oferece "Log your usual breakfast". Marque o que você comeu, mude uma quantidade se precisar, e pronto, está registrado. Altere seus alimentos de sempre em "Your Usual Day", dentro de "Nutrition Settings"
 • Suplementos: adicione um como alimento personalizado, com "This is a supplement" ativado e as quantidades do rótulo. Coloque os que você toma na sua lista diária e registre todos com um toque pelo cartão "Supplements" na aba de Nutrição. Suplementos nunca contam como refeição
 • Cada nutriente agora mostra quanto da sua meta veio dos alimentos e quanto veio dos suplementos
+• Apple Watch: registre água e suas refeições de sempre pelo pulso, e veja de relance calorias, macros, água e os nutrientes mais baixos, com complicações para o mostrador. Grátis para todos
+• Gráficos do corpo: arraste pelo tempo, faça pinça para dar zoom e toque e segure para ler qualquer dia. Novos períodos de 1 semana até todo o histórico, ou escolha suas próprias datas. Oculte a linha de uma meta, ou defina quando sua meta começou para ver seu progresso desde então
 • Mais rápido: sem pausa depois de escolher seus alimentos na configuração ou ao abrir a aba de Nutrição
 • Corrigido: editar um alimento personalizado podia apagar o código de barras dele
 • Corrigido: alimentos registrados sem refeição não apareciam na lista "Meals"
+• Corrigido: os widgets do iPhone continuavam mostrando os totais de ontem até você registrar algo
 
 ## What's New (v4.7)
 • Come uma ou duas vezes por dia? Diga quantas refeições você faz, e esse número já vale um dia completo de registro — assim o resumo do seu primeiro dia e a dica da manhã não esperam mais café da manhã, almoço e jantar. Fica em "Diet & Focus", dentro de "Nutrition Settings"

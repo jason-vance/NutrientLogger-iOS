@@ -67,9 +67,12 @@ Trendkurvor, den veckovisa näringskollen, Apple Hälsa-synk, viktmål och egna 
 • Din vanliga dag: en tom måltid erbjuder nu "Log your usual breakfast". Bocka för det du åt, ändra en mängd om du behöver, så är det loggat. Ändra dina vanliga livsmedel under "Your Usual Day" i "Nutrition Settings"
 • Kosttillskott: lägg till ett som eget livsmedel, med "This is a supplement" påslaget och mängderna från etiketten. Lägg de du tar i din dagliga lista och logga alla med ett tryck från kortet "Supplements" på Näring-fliken. Kosttillskott räknas aldrig som en måltid
 • Varje näringsämne visar nu hur mycket av ditt mål som kom från mat och hur mycket från kosttillskott
+• Apple Watch: logga vatten och dina vanliga måltider från handleden, och se kalorier, makron, vatten och dina lägsta näringsämnen i en blick, med komplikationer för urtavlan. Gratis för alla
+• Kroppsdiagram: dra genom tiden, nyp för att zooma och håll ned för att läsa av en dag. Nya perioder från 1 vecka till allt, eller välj egna datum. Dölj en mållinje, eller ange när ditt mål började för att se dina framsteg sedan dess
 • Snabbare: ingen paus längre efter att du valt dina livsmedel vid start, eller när du öppnar Näring-fliken
 • Åtgärdat: när du redigerade ett eget livsmedel kunde streckkoden försvinna
 • Åtgärdat: livsmedel som loggats utan måltid saknades i listan "Meals"
+• Åtgärdat: iPhone-widgetarna visade gårdagens summor tills du loggade något
 
 ## What's New (v4.7)
 • Äter du en eller två gånger om dagen? Ange hur många måltider du äter, så räcker det antalet för en helt loggad dag — då väntar sammanfattningen av din första dag och morgontipset inte längre på frukost, lunch och middag. Du hittar det under "Diet & Focus" i "Nutrition Settings"
