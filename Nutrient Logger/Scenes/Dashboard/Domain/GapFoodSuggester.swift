@@ -45,6 +45,12 @@ final class GapFoodSuggester {
         )
     }
 
+    /// Reads the serving table now, from a background task, so the first suggestions don't wait
+    /// on it (see `UsualDayLoader.warmUp`).
+    func prepare(remoteDatabase: RemoteDatabase) {
+        _ = table(remoteDatabase)
+    }
+
     private func table(_ remoteDatabase: RemoteDatabase) -> [Int: [String: Nutrient]] {
         lock.lock()
         defer { lock.unlock() }

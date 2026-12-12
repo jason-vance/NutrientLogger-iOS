@@ -60,7 +60,7 @@ struct FirstDayRecapView: View {
         let remoteDatabase = self.remoteDatabase
 
         Task {
-            let results = DashboardWeeklyNutrientWatchSection.computeWeeklyWatch(
+            let results = await DashboardWeeklyNutrientWatchSection.weeklyWatch(
                 foods: foods,
                 ratios: ratios,
                 user: user,

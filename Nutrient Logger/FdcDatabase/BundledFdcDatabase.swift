@@ -27,6 +27,9 @@ class BundledFdcDatabase: RemoteDatabase {
     private let supportingData: FdcSupportingDataDatabase!
     
     private var cache: [Int: FoodItem] = [:]
+    /// Foods are read on the main thread and in background tasks (onboarding's usual-day check),
+    /// so the cache is locked. The SQLite connections serialize their own access.
+    private let cacheLock = NSLock()
 
     public init() async throws {
         try await BundledFdcDatabase.transferDbFileIfNecessary(BundledFdcDatabase.legacyDbName)
@@ -77,19 +80,23 @@ class BundledFdcDatabase: RemoteDatabase {
             return nil
         }
         
-        if let cached = cache[foodIdInt] {
+        if let cached = cacheLock.withLock({ cache[foodIdInt] }) {
             return cached
         }
 
+        var food: FoodItem?
         if let legacyFood = try legacyData.getFood(foodIdInt) {
-            cache[foodIdInt] = try makeFoodItem(legacyFood)
+            food = try makeFoodItem(legacyFood)
         }
 
         if let surveyFood = try surveyData.getFood(foodIdInt) {
-            cache[foodIdInt] = try makeFoodItem(surveyFood)
+            food = try makeFoodItem(surveyFood)
         }
 
-        return cache[foodIdInt]
+        if let food {
+            cacheLock.withLock { cache[foodIdInt] = food }
+        }
+        return food
     }
 
     private func makeFoodItem(_ food: FdcFood) throws -> FoodItem {

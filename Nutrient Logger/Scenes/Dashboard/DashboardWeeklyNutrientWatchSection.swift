@@ -68,6 +68,8 @@ struct DashboardWeeklyNutrientWatchSection: View {
     @State private var celebrations = 0
     /// Whether the card's figures have been worked out at least once (see `body`).
     @State private var hasLoaded = false
+    /// Counts checks started, so a slower earlier check can't land over a newer one.
+    @State private var checkGeneration = 0
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -121,7 +123,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
         NutrientBalanceSettings.effectiveRatios(hiddenRaw: balanceHiddenRaw, customRaw: balanceCustomRaw)
     }
 
-    private static let trackedNutrientIds: [String] =
+    private nonisolated static let trackedNutrientIds: [String] =
         DashboardVitaminsSection.orderedWhitelist + DashboardMineralsSection.orderedWhitelist
 
     struct DeficientNutrient: Identifiable {
@@ -166,14 +168,19 @@ struct DashboardWeeklyNutrientWatchSection: View {
         let remoteDatabase = self.remoteDatabase
         let ratios = self.effectiveRatios
 
+        checkGeneration += 1
+        let generation = checkGeneration
+
         Task {
-            let results = Self.computeWeeklyWatch(
+            let results = await Self.weeklyWatch(
                 foods: foods,
                 ratios: ratios,
                 user: user,
                 rdiLibrary: rdiLibrary,
                 remoteDatabase: remoteDatabase
             )
+            // The foods or settings changed while this one ran; the newer check will land instead.
+            guard generation == checkGeneration else { return }
             let previous = deficiencies
             let stillLow = Set(results.deficiencies.map(\.id))
             // Only the unlocked card names nutrients, so only it can show one closing.
@@ -234,11 +241,70 @@ struct DashboardWeeklyNutrientWatchSection: View {
         var balanceContributions: [String: BalanceContributions] = [:]
     }
 
-    // Hits the on-disk food database, so this must run off the main thread (called from a Task)
-    // rather than as a view body computed property. All three signals share one aggregation pass
-    // over the week's foods so the database is only read once. Also used by the first-day recap.
+    /// What the check reads from each logged food. Copied off the SwiftData model, which belongs to
+    /// the main actor while it's in the main context, so the check can run in a background task.
+    struct WatchFood {
+        let fdcId: Int
+        let portion: Portion
+        let dateLogged: SimpleDate
+
+        init(fdcId: Int, portion: Portion, dateLogged: SimpleDate) {
+            self.fdcId = fdcId
+            self.portion = portion
+            self.dateLogged = dateLogged
+        }
+
+        init(_ food: ConsumedFood) {
+            self.init(fdcId: food.fdcId, portion: food.portion, dateLogged: food.dateLogged)
+        }
+    }
+
+    /// Runs the check in a background task: the first one after launch reads dozens of foods from
+    /// the database, which froze the Nutrition tab when it ran on the main thread. The foods are
+    /// copied here first, on the main actor, where their models live.
+    @MainActor static func weeklyWatch(
+        foods: [ConsumedFood],
+        ratios: [NutrientRatio],
+        user: User,
+        rdiLibrary: NutrientRdiLibrary,
+        remoteDatabase: RemoteDatabase
+    ) async -> WeeklyWatchResults {
+        let entries = foods.map(WatchFood.init)
+        return await Task.detached(priority: .userInitiated) {
+            DashboardWeeklyNutrientWatchSection.computeWeeklyWatch(
+                entries: entries,
+                ratios: ratios,
+                user: user,
+                rdiLibrary: rdiLibrary,
+                remoteDatabase: remoteDatabase
+            )
+        }.value
+    }
+
+    /// Synchronous, for callers already on the main actor that can't wait (the reminder tip).
+    /// Prefer `weeklyWatch`, which doesn't block.
     static func computeWeeklyWatch(
         foods: [ConsumedFood],
+        ratios: [NutrientRatio],
+        user: User,
+        rdiLibrary: NutrientRdiLibrary,
+        remoteDatabase: RemoteDatabase
+    ) -> WeeklyWatchResults {
+        computeWeeklyWatch(
+            entries: foods.map(WatchFood.init),
+            ratios: ratios,
+            user: user,
+            rdiLibrary: rdiLibrary,
+            remoteDatabase: remoteDatabase
+        )
+    }
+
+    // Hits the on-disk food database, so run it off the main thread (see `weeklyWatch`). All
+    // three signals share one aggregation pass over the week's foods so the database is only
+    // read once. Also used by the first-day recap, the reminder tip and onboarding's usual day.
+    // Nonisolated, like the helpers below: a view's static methods are otherwise main-actor only.
+    nonisolated static func computeWeeklyWatch(
+        entries foods: [WatchFood],
         ratios: [NutrientRatio],
         user: User,
         rdiLibrary: NutrientRdiLibrary,
@@ -291,8 +357,8 @@ struct DashboardWeeklyNutrientWatchSection: View {
     /// For the nutrients named in `contributionNutrientIds` it also keeps a per-food breakdown
     /// (in grams, the unit balances are computed in) so the balance sheet can name the foods
     /// driving each side of a ratio.
-    private static func aggregateTotals(
-        foods: [ConsumedFood],
+    private nonisolated static func aggregateTotals(
+        foods: [WatchFood],
         nutrientIds: Set<String>,
         contributionNutrientIds: Set<String>,
         remoteDatabase: RemoteDatabase
@@ -357,7 +423,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
         return (foodsByDate.count, totals, gramsByNutrientAndFood, measuredIds)
     }
 
-    private static func computeDeficiencies(
+    private nonisolated static func computeDeficiencies(
         totals: [String: (total: Double, nutrient: Nutrient)],
         daysWithData: Int,
         user: User,
@@ -392,7 +458,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
         .sorted { $0.percentage < $1.percentage }
     }
 
-    private static func computeHighs(
+    private nonisolated static func computeHighs(
         totals: [String: (total: Double, nutrient: Nutrient)],
         daysWithData: Int,
         user: User,
@@ -430,7 +496,7 @@ struct DashboardWeeklyNutrientWatchSection: View {
         .sorted { $0.percentageOfLimit > $1.percentageOfLimit }
     }
 
-    private static func computeBalances(
+    private nonisolated static func computeBalances(
         totals: [String: (total: Double, nutrient: Nutrient)],
         ratios: [NutrientRatio]
     ) -> [NutrientBalanceResult] {

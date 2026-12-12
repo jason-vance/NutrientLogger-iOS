@@ -72,6 +72,11 @@ class AppSetup {
         let fdc = try! await BundledFdcDatabase()
         let composite = await CompositeRemoteDatabase(fdc: fdc, custom: .shared)
         swinjectContainer.autoregister(RemoteDatabase.self) { composite }
+        // The Weekly Nutrient Watch's food suggestions read 77 foods the first time; start now so
+        // the Nutrition tab's first check doesn't wait on them.
+        Task.detached(priority: .userInitiated) {
+            GapFoodSuggester.shared.prepare(remoteDatabase: composite)
+        }
     }
     
     fileprivate static func setupAnalytics() {

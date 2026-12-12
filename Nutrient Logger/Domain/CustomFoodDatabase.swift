@@ -21,8 +21,15 @@ class CustomFoodDatabase: ObservableObject {
     private var _allFoods: [CustomFood] = []
 
     // Synchronous read cache for nonisolated callers (CompositeRemoteDatabase).
-    // Written only on main actor; nonisolated(unsafe) suppresses actor-isolation checks.
+    // Written only on main actor, but read from background tasks too (the Weekly Nutrient Watch
+    // check), so every access goes through the lock. nonisolated(unsafe) suppresses
+    // actor-isolation checks; the lock is what makes it safe.
     private nonisolated(unsafe) var _cache: [Int: CustomFood] = [:]
+    private nonisolated let cacheLock = NSLock()
+
+    private nonisolated func cached(_ id: Int) -> CustomFood? {
+        cacheLock.withLock { _cache[id] }
+    }
 
     private let fileURL: URL
 
@@ -39,16 +46,16 @@ class CustomFoodDatabase: ObservableObject {
     // MARK: - Nonisolated read path (safe for CompositeRemoteDatabase)
 
     nonisolated func getFoodItem(withId id: Int) -> FoodItem? {
-        _cache[id]?.toFoodItem()
+        cached(id)?.toFoodItem()
     }
 
     nonisolated func getPortions(forId id: Int) -> [Portion] {
-        guard let food = _cache[id] else { return [.defaultPortion] }
+        guard let food = cached(id) else { return [.defaultPortion] }
         return [food.toPortion(), .defaultPortion]
     }
 
     nonisolated func getFood(withId id: Int) -> CustomFood? {
-        _cache[id]
+        cached(id)
     }
 
     // MARK: - Main-actor queries
@@ -66,7 +73,7 @@ class CustomFoodDatabase: ObservableObject {
         } else {
             _allFoods.append(food)
         }
-        _cache[food.customFoodId] = food
+        cacheLock.withLock { _cache[food.customFoodId] = food }
         foods = _allFoods.filter { !$0.isArchived }
         persist()
     }
@@ -75,7 +82,8 @@ class CustomFoodDatabase: ObservableObject {
     func delete(_ food: CustomFood) {
         if let idx = _allFoods.firstIndex(where: { $0.customFoodId == food.customFoodId }) {
             _allFoods[idx].isArchived = true
-            _cache[food.customFoodId] = _allFoods[idx]
+            let archived = _allFoods[idx]
+            cacheLock.withLock { _cache[food.customFoodId] = archived }
         }
         foods = _allFoods.filter { !$0.isArchived }
         persist()
@@ -90,7 +98,8 @@ class CustomFoodDatabase: ObservableObject {
         else { return }
         _allFoods = decoded
         foods = _allFoods.filter { !$0.isArchived }
-        _cache = Dictionary(uniqueKeysWithValues: _allFoods.map { ($0.customFoodId, $0) })
+        let cache = Dictionary(uniqueKeysWithValues: _allFoods.map { ($0.customFoodId, $0) })
+        cacheLock.withLock { _cache = cache }
     }
 
     private func persist() {
