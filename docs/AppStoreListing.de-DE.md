@@ -62,6 +62,15 @@ Trend-Diagramme, der wöchentliche Nährstoff-Check, Apple Health Sync, Gewichts
 
 * Apple-Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.8)
+• Ein neuer Einstieg: Tippe an, was du an einem normalen Tag isst, und sieh, an welchen Vitaminen und Mineralstoffen es so einem Tag fehlt — bevor du irgendetwas einträgst
+• Dein normaler Tag: Eine leere Mahlzeit bietet jetzt „Log your usual breakfast“ an. Hake ab, was du gegessen hast, ändere bei Bedarf eine Menge, und schon ist es eingetragen. Deine üblichen Lebensmittel änderst du unter „Your Usual Day“ in „Nutrition Settings“
+• Nahrungsergänzungsmittel: Lege eins als eigenes Lebensmittel an, mit „This is a supplement“ und den Mengen vom Etikett. Nimm die, die du einnimmst, in deine tägliche Liste auf und trage alle mit einem Tipp über die Karte „Supplements“ im Ernährungs-Tab ein. Sie zählen nie als Mahlzeit
+• Jeder Nährstoff zeigt jetzt, wie viel deines Ziels aus Lebensmitteln kam und wie viel aus Nahrungsergänzungsmitteln
+• Schneller: Keine Pause mehr nach der Auswahl deiner Lebensmittel bei der Einrichtung oder beim Öffnen des Ernährungs-Tabs
+• Behoben: Beim Bearbeiten eines eigenen Lebensmittels konnte der Barcode verloren gehen
+• Behoben: Lebensmittel ohne Mahlzeit fehlten in der Liste „Meals“
+
 ## What's New (v4.7)
 • Du isst nur ein- oder zweimal am Tag? Sag, wie viele Mahlzeiten du isst, und so viele ergeben einen voll protokollierten Tag — deine Bilanz nach dem ersten Tag und der Tipp am Morgen warten dann nicht mehr auf Frühstück, Mittag- und Abendessen. Zu finden unter „Diet & Focus“ in „Nutrition Settings“
 • Neu hier? Tippe im Ernährungs-Tab auf „Done for today?“ und sieh, was deinem Tag gefehlt hat — egal, wie viele Mahlzeiten du eingetragen hast

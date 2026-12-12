@@ -62,6 +62,15 @@ Trendgrafieken, de wekelijkse voedingscheck, Apple Gezondheid-synchronisatie, ge
 
 * Apple-gebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.8)
+• Een nieuwe start: tik aan wat je op een normale dag eet, en zie aan welke vitaminen en mineralen het zo'n dag ontbreekt, nog voor je iets logt
+• Je gewone dag: een lege maaltijd biedt nu "Log your usual breakfast" aan. Vink aan wat je at, pas zo nodig een hoeveelheid aan, en het is gelogd. Je vaste voedingsmiddelen wijzig je onder "Your Usual Day" in "Nutrition Settings"
+• Supplementen: voeg er een toe als eigen voedingsmiddel, met "This is a supplement" aan en de hoeveelheden van het etiket. Zet de supplementen die je neemt in je dagelijkse lijst en log ze allemaal met één tik via de kaart "Supplements" in het Voeding-tabblad. Supplementen tellen nooit als maaltijd
+• Elke voedingsstof laat nu zien hoeveel van je doel uit voeding kwam en hoeveel uit supplementen
+• Sneller: geen pauze meer na het kiezen van je voedingsmiddelen bij het instellen, of bij het openen van het Voeding-tabblad
+• Opgelost: bij het bewerken van een eigen voedingsmiddel kon de barcode verdwijnen
+• Opgelost: voedingsmiddelen die zonder maaltijd waren gelogd, ontbraken in de lijst "Meals"
+
 ## What's New (v4.7)
 • Eet je één of twee keer per dag? Geef aan hoeveel maaltijden je eet, en dat aantal telt als een volledig gelogde dag — je samenvatting van de eerste dag en de ochtendtip wachten dan niet meer op ontbijt, lunch en avondeten. Je vindt het onder "Diet & Focus" in "Nutrition Settings"
 • Nieuw hier? Tik op "Done for today?" in het Voeding-tabblad en zie wat je dag tekortkwam, hoeveel maaltijden je ook hebt gelogd

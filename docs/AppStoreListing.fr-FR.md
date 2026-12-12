@@ -62,6 +62,15 @@ Les courbes de tendance, le bilan hebdomadaire des nutriments, la synchronisatio
 
 * Conditions d'utilisation Apple : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.8)
+• Un nouveau départ : touchez ce que vous mangez un jour normal et voyez quelles vitamines et quels minéraux manquent à une telle journée, avant même de saisir quoi que ce soit
+• Votre journée habituelle : un repas vide propose désormais « Log your usual breakfast ». Cochez ce que vous avez mangé, modifiez une quantité si besoin, et c'est enregistré. Modifiez vos aliments habituels dans « Your Usual Day », sous « Nutrition Settings »
+• Compléments alimentaires : ajoutez-en un comme aliment personnalisé, avec « This is a supplement » activé et les quantités de son étiquette. Mettez ceux que vous prenez dans votre liste quotidienne et saisissez-les tous d'un seul geste depuis la carte « Supplements » de l'onglet Nutrition. Les compléments ne comptent jamais comme un repas
+• Chaque nutriment indique désormais la part de votre objectif venue des aliments et celle venue des compléments
+• Plus rapide : plus de pause après avoir choisi vos aliments lors de la configuration, ni à l'ouverture de l'onglet Nutrition
+• Corrigé : modifier un aliment personnalisé pouvait lui faire perdre son code-barres
+• Corrigé : les aliments saisis sans repas n'apparaissaient pas dans la liste « Meals »
+
 ## What's New (v4.7)
 • Vous mangez une ou deux fois par jour ? Indiquez combien de repas vous prenez : ce nombre suffit pour un jour complet de saisie — votre bilan du premier jour et le conseil matinal n'attendent plus le petit-déjeuner, le déjeuner et le dîner. À régler dans « Diet & Focus », sous « Nutrition Settings »
 • Nouveau ? Touchez « Done for today? » dans l'onglet Nutrition pour voir ce qui a manqué à votre journée, quel que soit le nombre de repas saisis

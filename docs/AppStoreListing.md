@@ -89,7 +89,7 @@ Trend charts, the Weekly Nutrient Watch, Apple Health sync, weight goals and you
 
 * Apple Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
-## Description for v4.8 (draft, 3417/4000)
+## Description for v4.8 (draft, 3698/4000)
 Written Dec 11 2026 to replace the description above when 4.8 is submitted; the one above stays live until then. English only so far.
 
 What changed and why:
@@ -99,7 +99,7 @@ What changed and why:
 - Premium is its own list, with what's free stated first (guideline 2.3.2). CSV export is listed now; the paywall has it but the old description didn't.
 
 Before submitting 4.8:
-- Add a supplements bullet, and one for usuals if they ship, under SEE WHAT YOU'RE MISSING or FAST LOGGING (APP_ROADMAP.md v4.8 → Store Listing). About 583 characters are left.
+- ~~Add a supplements bullet, and one for usuals~~: added under FAST LOGGING on Dec 12 2026, when both were built.
 - Translate it into the other 10 listing docs.
 - The Play listing follows it without the Apple parts, with Health Connect sync in place of Apple Health sync.
 
@@ -123,6 +123,8 @@ FAST LOGGING
 • Search tens of thousands of foods from the USDA's detailed nutrition data. Smart search understands "whole milk", or shortcuts like "OJ" and "PB"
 • Scan a barcode to pull in a packaged food's nutrition data
 • Can't find a food? Add your own with the numbers from its label, and it shows up in search from then on
+• Your usual day: tap the foods you eat most days, and an empty meal becomes a checklist you log in one tap
+• Take supplements? Add them with the amounts on their labels and log your daily stack in one tap. Each nutrient shows how much came from food and how much from supplements
 • Save the meals you eat often and log them again in one tap, by servings or by weight. Duplicate one to make a variation
 • Cooking a batch? Add the whole recipe, say how many servings it makes, and log one serving at a time
 • Eat once or twice a day? Set how many meals you eat, from one meal a day (OMAD) up, and that many make a full day
@@ -144,6 +146,25 @@ Your food log never leaves your iPhone. There's no account to make, no ads, and 
 Made for anyone serious about nutrition, whether you're on a specific diet, keeping an eye on one vitamin or mineral, or just curious what's in your food. Go beyond calories.
 
 * Apple Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
+
+## What's New (v4.8)
+Drafted Dec 12 2026. Play's release notes have a 500-character limit; use this shorter version there (354 characters):
+
+```
+• New setup: tap what you eat on a normal day and see which vitamins and minerals it runs short on
+• An empty meal offers "Log your usual breakfast": tick, adjust, done
+• Supplements: add them from their labels and log your daily stack in one tap. Each nutrient shows how much came from food and how much from supplements
+• Faster setup and Nutrition tab
+```
+
+App Store:
+• A new start: tap what you eat on a normal day, and see which vitamins and minerals a day like that runs short on, before you log a thing
+• Your usual day: an empty meal now offers "Log your usual breakfast". Tick what you ate, change an amount if you need to, and it's logged. Change your usuals under "Your Usual Day" in "Nutrition Settings"
+• Supplements: add one as a custom food, with "This is a supplement" on and the amounts from its label. Put the ones you take in your daily stack and log them all in one tap from the Supplements card on the Nutrition tab. Supplements never count as a meal
+• Each nutrient now shows how much of your goal came from food and how much from supplements
+• Faster: no more pause after picking your foods during setup, or when the Nutrition tab opens
+• Fixed: editing a custom food could drop its barcode
+• Fixed: foods logged without a meal time were missing from the Meals list
 
 ## What's New (v4.7)
 • Eat once or twice a day? Say how many meals you eat, and that many make a full day - so your first-day recap and morning tip don't wait for breakfast, lunch and dinner. It's under "Diet & Focus" in Nutrition Settings
@@ -207,6 +228,16 @@ Planned in v4.5 as a product page optimization test; dropped Dec 11 2026, becaus
     100% offline. No account, no cloud, no ads - ever
 
 Then the current set from "Build a Habit That Sticks" onward.
+
+**The usual-day report built (Dec 12 2026), so it takes the first slot.** Suggested caption: "See What Your Day Runs Short On" / "Tap what you eat - before you log a thing". Raw captures (iPhone 17 Pro Max, 1320 × 2868, status bar at 9:41) are in `docs/store-screenshots/v4.8/`, one per diet, each from a typical day of that diet's grid foods (`ScreenshotScene.demoUsuals`):
+- `1-usual-day-carnivore.png`: vitamin C, vitamin K and manganese
+- `1-usual-day-ketoLowCarb.png`: calcium, manganese and vitamin E
+- `1-usual-day-paleo.png`: vitamin D, calcium and vitamin E
+- `1-usual-day-plantBased.png`: vitamin B12, vitamin D and vitamin E
+- `1-usual-day-balanced.png`: vitamin D, vitamin E and calcium (for the default page)
+- `supplement-form.png`: the new supplement form, if a supplements screenshot replaces one of the current set
+
+The custom product pages can lead with their diet's capture too. The cards under the headline are the NIH low-intake lines, so recapture after any edit to them (`low-intake-notes-review.md`). To capture again: `-screenshots -screenshotScene usualDayResult -screenshotDiet <diet>`, or `-screenshotScene supplementForm`.
 
 Raw captures for screenshots 1 and 2 (iPhone 17 Pro Max, 1320 × 2868) are in `docs/store-screenshots/v4.5/`. Add the captions and frame in your usual tool. To capture again, or for another diet (`ketoLowCarb`, `paleo`, ...), launch the app in screenshot mode with:
 

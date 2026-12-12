@@ -62,6 +62,15 @@ I grafici di tendenza, il controllo settimanale, la sincronizzazione con Apple S
 
 * Termini d'uso Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.8)
+• Un nuovo inizio: tocca quello che mangi in una giornata normale e scopri quali vitamine e minerali mancano a una giornata così, prima ancora di registrare qualcosa
+• La tua giornata tipo: un pasto vuoto ora propone "Log your usual breakfast". Spunta quello che hai mangiato, cambia una quantità se serve, ed è registrato. Modifica i tuoi alimenti abituali in "Your Usual Day", dentro "Nutrition Settings"
+• Integratori: aggiungine uno come alimento personalizzato, con "This is a supplement" attivo e le quantità riportate in etichetta. Metti quelli che prendi nella tua lista quotidiana e registrali tutti con un tocco dal riquadro "Supplements" nella scheda Nutrizione. Gli integratori non contano mai come pasto
+• Ogni nutriente ora mostra quanta parte del tuo obiettivo è arrivata dagli alimenti e quanta dagli integratori
+• Più veloce: nessuna pausa dopo aver scelto i tuoi alimenti durante la configurazione o all'apertura della scheda Nutrizione
+• Corretto: modificando un alimento personalizzato si poteva perdere il suo codice a barre
+• Corretto: gli alimenti registrati senza un pasto non comparivano nell'elenco "Meals"
+
 ## What's New (v4.7)
 • Mangi una o due volte al giorno? Indica quanti pasti fai: bastano quelli per un giorno completo di registrazione — così il riepilogo del primo giorno e il consiglio del mattino non aspettano più colazione, pranzo e cena. Lo trovi in "Diet & Focus", dentro "Nutrition Settings"
 • Sei nuovo? Tocca "Done for today?" nella scheda Nutrizione per vedere cosa è mancato alla tua giornata, qualunque sia il numero di pasti registrati

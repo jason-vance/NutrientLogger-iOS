@@ -62,6 +62,15 @@ Os gráficos de tendência, o acompanhamento semanal de nutrientes, a sincroniza
 
 * Termos de Uso da Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.8)
+• Um novo começo: toque no que você come num dia normal e veja quais vitaminas e minerais faltam num dia assim, antes de registrar qualquer coisa
+• Seu dia de sempre: uma refeição vazia agora oferece "Log your usual breakfast". Marque o que você comeu, mude uma quantidade se precisar, e pronto, está registrado. Altere seus alimentos de sempre em "Your Usual Day", dentro de "Nutrition Settings"
+• Suplementos: adicione um como alimento personalizado, com "This is a supplement" ativado e as quantidades do rótulo. Coloque os que você toma na sua lista diária e registre todos com um toque pelo cartão "Supplements" na aba de Nutrição. Suplementos nunca contam como refeição
+• Cada nutriente agora mostra quanto da sua meta veio dos alimentos e quanto veio dos suplementos
+• Mais rápido: sem pausa depois de escolher seus alimentos na configuração ou ao abrir a aba de Nutrição
+• Corrigido: editar um alimento personalizado podia apagar o código de barras dele
+• Corrigido: alimentos registrados sem refeição não apareciam na lista "Meals"
+
 ## What's New (v4.7)
 • Come uma ou duas vezes por dia? Diga quantas refeições você faz, e esse número já vale um dia completo de registro — assim o resumo do seu primeiro dia e a dica da manhã não esperam mais café da manhã, almoço e jantar. Fica em "Diet & Focus", dentro de "Nutrition Settings"
 • Chegou agora? Toque em "Done for today?" na aba de Nutrição para ver o que faltou no seu dia, não importa quantas refeições você registrou

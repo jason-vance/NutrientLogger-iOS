@@ -62,6 +62,15 @@ Nutrient Logger 适合每一位认真对待营养的人——无论你在坚持�
 
 * Apple 使用条款: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.8)
+• 全新开始：点选你平常一天吃的食物，还没记录任何东西，就能看到这样的一天缺哪些维生素和矿物质
+• 你的日常一天：空着的餐次现在会提供“Log your usual breakfast”。勾选吃过的食物，需要时改一下份量，就记好了。可在“Nutrition Settings”的“Your Usual Day”中修改常吃的食物
+• 补充剂：打开“This is a supplement”，填入标签上的含量，把它添加为自定义食物。把你在吃的补充剂放进每日清单，就能在营养页面的“Supplements”卡片上一键全部记录。补充剂不会算作一餐
+• 现在每种营养素都会显示目标中有多少来自食物、多少来自补充剂
+• 更快：在初始设置中选好食物后，或打开营养页面时，不再卡顿
+• 修复：编辑自定义食物时可能会丢失条形码
+• 修复：未选餐次记录的食物没有出现在“Meals”列表中
+
 ## What's New (v4.7)
 • 一天只吃一两餐？告诉我们你每天吃几餐，记满这个数就算完整记录一天——首日总结和早晨小提示不必再等早、午、晚三餐都记齐。可在“Nutrition Settings”的“Diet & Focus”中设置
 • 刚开始使用？在营养页面点按“Done for today?”，无论记了几餐，都能看到当天缺什么

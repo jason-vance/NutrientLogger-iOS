@@ -62,6 +62,15 @@ Trendkurvor, den veckovisa näringskollen, Apple Hälsa-synk, viktmål och egna 
 
 * Apples användarvillkor: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## What's New (v4.8)
+• En ny start: tryck på det du äter en vanlig dag och se vilka vitaminer och mineraler en sådan dag har för lite av, innan du har loggat något
+• Din vanliga dag: en tom måltid erbjuder nu "Log your usual breakfast". Bocka för det du åt, ändra en mängd om du behöver, så är det loggat. Ändra dina vanliga livsmedel under "Your Usual Day" i "Nutrition Settings"
+• Kosttillskott: lägg till ett som eget livsmedel, med "This is a supplement" påslaget och mängderna från etiketten. Lägg de du tar i din dagliga lista och logga alla med ett tryck från kortet "Supplements" på Näring-fliken. Kosttillskott räknas aldrig som en måltid
+• Varje näringsämne visar nu hur mycket av ditt mål som kom från mat och hur mycket från kosttillskott
+• Snabbare: ingen paus längre efter att du valt dina livsmedel vid start, eller när du öppnar Näring-fliken
+• Åtgärdat: när du redigerade ett eget livsmedel kunde streckkoden försvinna
+• Åtgärdat: livsmedel som loggats utan måltid saknades i listan "Meals"
+
 ## What's New (v4.7)
 • Äter du en eller två gånger om dagen? Ange hur många måltider du äter, så räcker det antalet för en helt loggad dag — då väntar sammanfattningen av din första dag och morgontipset inte längre på frukost, lunch och middag. Du hittar det under "Diet & Focus" i "Nutrition Settings"
 • Ny här? Tryck på "Done for today?" på Näring-fliken för att se vad dagen hade för lite av, oavsett hur många måltider du loggat

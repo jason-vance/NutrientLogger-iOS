@@ -29,7 +29,7 @@ import SwiftUI
 ///
 /// `firstDayRecap` shows the recap for the diet's onboarding demo day. `personalize` shows the
 /// onboarding diet question with the diet picked. `usualDayResult` shows onboarding's "a day like
-/// this runs short on…" report for six of the diet's grid foods. `supplementForm` shows the custom
+/// this runs short on…" report for a typical day of the diet's grid foods. `supplementForm` shows the custom
 /// food form for a new supplement. The diet defaults to carnivore. `foodDetails`
 /// and `logMeal` push the logging screens for a sample food and a sample saved meal.
 /// `weeklyWatch` and `vitamins` scroll the dashboard to that card, `profile` scrolls to the
@@ -86,10 +86,25 @@ enum ScreenshotScene: String {
         proxy.scrollTo(target, anchor: .top)
     }
 
-    /// A usual day for the diet: the first six foods of its onboarding grid, two per meal.
+    /// A typical usual day for the diet, from the onboarding grid's foods, by meal. The report
+    /// it gets is whatever the gap check says about these foods.
     static var demoUsuals: [UsualFood] {
-        let meals: [MealTime] = [.breakfast, .breakfast, .lunch, .lunch, .dinner, .dinner]
-        return zip(UsualDayFoods.grid(for: diet ?? .carnivore), meals).map { UsualDayFoods.usualFood($0, at: $1) }
+        let diet = diet ?? .carnivore
+        let picks: [(MealTime, [String])] = switch diet {
+        case .carnivore: [(.breakfast, ["Eggs", "Bacon"]), (.lunch, ["Ground beef", "Cheddar"]), (.dinner, ["Steak", "Salmon"])]
+        case .ketoLowCarb: [(.breakfast, ["Eggs", "Bacon"]), (.lunch, ["Chicken", "Salad", "Avocado"]), (.dinner, ["Salmon", "Broccoli"])]
+        case .paleo: [(.breakfast, ["Eggs", "Blueberries"]), (.lunch, ["Chicken", "Salad"]), (.dinner, ["Steak", "Sweet potato"])]
+        case .plantBased: [(.breakfast, ["Oatmeal", "Banana"]), (.lunch, ["Lentils", "Salad"]), (.dinner, ["Tofu", "Rice"])]
+        case .pescatarian: [(.breakfast, ["Eggs", "Greek yogurt"]), (.lunch, ["Tuna", "Salad"]), (.dinner, ["Salmon", "Rice"])]
+        case .balanced: [(.breakfast, ["Eggs", "Toast"]), (.lunch, ["Chicken", "Salad"]), (.dinner, ["Pasta", "Broccoli"])]
+        }
+        let allowed = GapFoods.allowedKinds(for: diet)
+        let foods = UsualDayFoods.all.filter { allowed.contains($0.kind) }
+        return picks.flatMap { meal, names in
+            names.compactMap { name in
+                foods.first { $0.name == name }.map { UsualDayFoods.usualFood($0, at: meal) }
+            }
+        }
     }
 
     /// The diet's demo day as logged foods for today.

@@ -477,13 +477,13 @@ The rules below were checked against Apple's In-App Events and product page opti
 **Theme:** Show a new user their own gaps before they've logged anything, and make a repeat day a few taps. People on restrictive diets eat the same things most days, and many take supplements the app can't see. Target: late January 2027. The 90-day plan's day-90 check is Feb 2.
 
 ### Code (both apps)
-- [ ] **Usual-day builder in onboarding.** It takes the place of the sample demo day (`OnboardingDemoDashboardView`), and probably of the pick-a-food step too, so onboarding gets no longer: the hero step already loses 29% of the people who start.
+- [ ] **Usual-day builder in onboarding.** *iOS built Dec 11-12 2026 (36a56a8); Android port in progress.* It takes the place of the sample demo day (`OnboardingDemoDashboardView`), and probably of the pick-a-food step too, so onboarding gets no longer: the hero step already loses 29% of the people who start.
   - After diet and focus: "Tap what you eat on a normal day." A grid of everyday foods at normal servings from the 77 in `GapFoods`, already filtered by diet (`allowedKinds(for:)`), with search for anything missing.
   - Then their own report, drawn with the real dashboard sections the way the demo day is now: "A day like this runs short on vitamin C, magnesium and folate", with the diet's usual gaps marked.
   - Building it logs nothing. The picks are kept as the user's usuals.
   - Analytics: `onboarding_usual_day_built` with the number of foods and of gaps shown, no food names, the same rule as `onboarding_food_breakdown_viewed`. Update `stepNames` in `OnboardingView` and the GA4 funnel exploration.
   - Tests: the gap list for a built day, and the diet filter.
-- [ ] **Onboarding reordered around that result** (planned Dec 8 2026; clickable mockup at https://claude.ai/artifact/GGiwFLYCa3HTT6iFZcPuWH, source `onboarding-mockup.html` in the folder above the two repos). The aim is the fewest taps from install to "this could be worth paying for": about 6 taps to their own result and the paywall.
+- [ ] **Onboarding reordered around that result** *(iOS built Dec 11-12 2026, 36a56a8: personalization → usual_day → personal_result → premium_preview → paywall → notification; Android port in progress)* (planned Dec 8 2026; clickable mockup at https://claude.ai/artifact/GGiwFLYCa3HTT6iFZcPuWH, source `onboarding-mockup.html` in the folder above the two repos). The aim is the fewest taps from install to "this could be worth paying for": about 6 taps to their own result and the paywall.
   1. Diet first, with its gap note. The hero step folds into it or goes.
   2. The usual-day grid above (the mockup says "yesterday"; pick one wording).
   3. Their own recap, labeled as an estimate from typical portions.
@@ -491,8 +491,8 @@ The rules below were checked against Apple's In-App Events and product page opti
   5. The paywall, its headline naming their gaps ("Close your vitamin D and calcium gaps"), "Not now" always visible.
   6. Notification permission last, its text tied to their gap ("Log dinner to see how your vitamin D did").
   - Analytics: add `onboarding_personal_result_shown` and compare installs → personal result → trial start against 4.7's funnel. Let 4.7 run about two weeks first for a baseline.
-- [ ] **Usuals on the Nutrition tab.** A day with nothing logged offers the usuals as a checklist by meal: tick what you ate, change an amount, log. It sits beside "repeat yesterday's meal" (`MealRepeat`) and saved meals. Decide whether usuals are saved meals under another name or a list of their own. People who installed before 4.8 can build theirs from Nutrition Settings.
-- [ ] **Supplements.**
+- [ ] **Usuals on the Nutrition tab.** *iOS built Dec 12 2026 (36a56a8): a list of their own in the user profile, not saved meals; Android port in progress.* A day with nothing logged offers the usuals as a checklist by meal: tick what you ate, change an amount, log. It sits beside "repeat yesterday's meal" (`MealRepeat`) and saved meals. Decide whether usuals are saved meals under another name or a list of their own. People who installed before 4.8 can build theirs from Nutrition Settings.
+- [ ] **Supplements.** *iOS built Dec 12 2026 (5789670); Android port in progress.* The CSV writes "Supplements" as the meal, the widget only reads daily totals, and Health sync sends totals, so none of them needed changes on iOS.
   - A supplement is a custom food marked as one, with nutrients per dose: vitamin D 50 µg, magnesium 400 mg, or an electrolyte mix's sodium, potassium and magnesium.
   - "My supplements" is the daily stack, logged with one tap from the Nutrition tab. It isn't logged automatically; the log should show what was taken.
   - Supplements get their own meal time, so they don't count as a meal for the full-day rule and show as their own card. A new `MealTime` case is a stored-data change on both platforms: check the migrations, the CSV export, the widget and Health sync.
@@ -501,10 +501,10 @@ The rules below were checked against Apple's In-App Events and product page opti
   - Tests: the full-day rule ignores the supplements meal time; totals include it.
 
 ### Store Listing
-- [ ] **What's New (v4.8)** and a description line for supplements, in all 11 languages.
+- [x] **What's New (v4.8)** and a description line for supplements, in all 11 languages. *What's New drafted in all 11 listing docs Dec 12 2026, with a 354-character version for Play; the supplements and usual-day lines are in the English 4.8 description draft.*
 - [ ] Look up "supplement tracker" in Astro before spending keyword characters on it.
-- [ ] **Description:** the English rewrite is drafted (`AppStoreListing.md` → Description for v4.8, Dec 11 2026). Add the supplements line, translate it into the other 10 listing docs, and copy it to the Play listing with Health Connect in place of Apple Health.
-- [ ] **Default screenshots lead with the diet gap**, as the custom product pages already do (Carnivore opens with "What Carnivore Leaves Out"). Start from the plan in `AppStoreListing.md` → Screenshots → "v4.8: lead with the diet gap"; the usual-day report is the natural first screenshot if it ships. Do the caption-4 re-export in the same pass, for all 11 languages.
+- [ ] **Description:** *(supplements and usual-day lines added Dec 12 2026, 3698/4000; translation waits for your review of the English)* the English rewrite is drafted (`AppStoreListing.md` → Description for v4.8, Dec 11 2026). Add the supplements line, translate it into the other 10 listing docs, and copy it to the Play listing with Health Connect in place of Apple Health.
+- [ ] **Default screenshots lead with the diet gap** *(raw usual-day captures for five diets in `docs/store-screenshots/v4.8/`, Dec 12 2026; captions and framing still to do)*, as the custom product pages already do (Carnivore opens with "What Carnivore Leaves Out"). Start from the plan in `AppStoreListing.md` → Screenshots → "v4.8: lead with the diet gap"; the usual-day report is the natural first screenshot if it ships. Do the caption-4 re-export in the same pass, for all 11 languages.
   - No product page test (dropped Dec 11 2026; see App Store Connect: January). Judge it in App Analytics instead: compare the default page's conversion rate for a few weeks before and after 4.8, and against the four custom pages. Diet searchers convert better, so the custom pages are a rough guide, not a control.
 
 ### Measure
