@@ -14,6 +14,11 @@ import WatchConnectivity
 /// - Sends today's numbers whenever they change (`DataController.onTodayUpdated`).
 /// - Logs what the watch asks for (water, a usual meal), then sends the new numbers back. The
 ///   watch's `sendMessage` wakes this app in the background if it isn't running.
+///
+/// Everything here reads the app's services (analytics, the user, the food database), which
+/// `AppSetup` registers after launch. The session is ready sooner than that, and a background wake
+/// never shows the setup screen, so each callback waits for `AppSetup.ensureSetUp()` first.
+/// 4.8 build 107 crashed on launch on iPhones with a paired watch for want of this.
 final class WatchConnector: NSObject, WCSessionDelegate {
 
     static let shared = WatchConnector()
@@ -31,13 +36,15 @@ final class WatchConnector: NSObject, WCSessionDelegate {
 
     /// Sends the watch today's numbers again, when the app comes to the front.
     @MainActor func appBecameActive() {
-        guard let session, session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
+        // At launch the app turns active before setup is done; the session's activation sends the
+        // day once it is.
+        guard AppSetup.isSetUp, let session, session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
         DataController.shared.updateDailySummary()
     }
 
     /// Today's log changed: build the watch's day and send it.
     @MainActor func todayUpdated(aggregator: NutrientDataAggregator) {
-        guard let session, session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
+        guard AppSetup.isSetUp, let session, session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
         let day = WatchAppDaySource.makeDay(aggregator: aggregator, context: DataController.shared.container.mainContext)
         lastDay = day
         let payload = day.dictionary()
@@ -107,11 +114,11 @@ final class WatchConnector: NSObject, WCSessionDelegate {
 
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
         guard activationState == .activated else { return }
-        Task { @MainActor in self.watchStateChanged(session) }
+        Task { @MainActor in await self.watchStateChanged(session) }
     }
 
     func sessionWatchStateDidChange(_ session: WCSession) {
-        Task { @MainActor in self.watchStateChanged(session) }
+        Task { @MainActor in await self.watchStateChanged(session) }
     }
 
     func sessionDidBecomeInactive(_ session: WCSession) {}
@@ -127,6 +134,7 @@ final class WatchConnector: NSObject, WCSessionDelegate {
             return
         }
         Task { @MainActor in
+            await AppSetup.ensureSetUp()
             self.handle(request)
             replyHandler(self.lastDay?.dictionary() ?? [:])
         }
@@ -135,13 +143,20 @@ final class WatchConnector: NSObject, WCSessionDelegate {
     /// A request the watch queued while the phone was out of reach.
     func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
         guard let request = WatchAppRequest.from(userInfo) else { return }
-        Task { @MainActor in self.handle(request) }
+        Task { @MainActor in
+            await AppSetup.ensureSetUp()
+            self.handle(request)
+        }
     }
 
-    @MainActor private func watchStateChanged(_ session: WCSession) {
-        if session.isPaired {
-            (swinjectContainer~>EngagementAnalytics.self).watchAppInstalled(session.isWatchAppInstalled)
+    @MainActor private func watchStateChanged(_ session: WCSession) async {
+        // Most iPhones have no watch, and then there's nothing to do (nor any need to start setup
+        // early in a background launch).
+        guard session.isPaired else { return }
+        await AppSetup.ensureSetUp()
+        (swinjectContainer~>EngagementAnalytics.self).watchAppInstalled(session.isWatchAppInstalled)
+        if session.isWatchAppInstalled {
+            DataController.shared.updateDailySummary()
         }
-        DataController.shared.updateDailySummary()
     }
 }

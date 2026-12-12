@@ -184,6 +184,7 @@
 				Domain/Rdi/UsdaNutrientRdiLibrary.swift,
 				Domain/RecentWaterAmounts.swift,
 				Domain/ReviewRequestTrigger.swift,
+				Domain/RunOnce.swift,
 				Domain/SearchSessionLog.swift,
 				Domain/SimpleDate.swift,
 				Domain/Supplements.swift,

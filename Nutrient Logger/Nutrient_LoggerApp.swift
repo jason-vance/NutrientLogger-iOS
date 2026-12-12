@@ -45,7 +45,11 @@ struct Nutrient_LoggerApp: App {
         WatchConnector.shared.activate()
         // A new day: the watch and the widget's summary start again from zero.
         NotificationCenter.default.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { _ in
-            Task { @MainActor in DataController.shared.updateDailySummary() }
+            Task { @MainActor in
+                // Before setup the food database isn't registered yet; the app reads today fresh once it is.
+                guard AppSetup.isSetUp else { return }
+                DataController.shared.updateDailySummary()
+            }
         }
     }
 

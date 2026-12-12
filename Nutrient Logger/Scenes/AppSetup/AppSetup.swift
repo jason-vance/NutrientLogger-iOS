@@ -12,7 +12,21 @@ import Firebase
 
 class AppSetup {
 
-    static func doSetup() async {
+    /// The one run of `doSetup()`. The setup screen usually starts it. The Apple Watch connection
+    /// can get there first: its session is ready within moments of launch, and a watch log can wake
+    /// this app in the background, where the setup screen never appears.
+    @MainActor private static let setup = RunOnce { await doSetup() }
+
+    /// Whether the app's services (analytics, the user, the food database) are registered yet.
+    /// Resolving one before then crashes (`~>` force-unwraps).
+    @MainActor static var isSetUp: Bool { setup.isDone }
+
+    /// Runs the setup if nobody has started it, and waits for it to finish.
+    @MainActor static func ensureSetUp() async {
+        await setup.run()
+    }
+
+    private static func doSetup() async {
         migrateExistingUserPastOnboarding()
 
         #if !DEBUG

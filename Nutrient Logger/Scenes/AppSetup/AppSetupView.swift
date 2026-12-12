@@ -18,7 +18,7 @@ struct AppSetupView: View {
                     try? await Task.sleep(for: .seconds(0.75))
                 }
                 group.addTask {
-                    await AppSetup.doSetup()
+                    await AppSetup.ensureSetUp()
                 }
             })
             
