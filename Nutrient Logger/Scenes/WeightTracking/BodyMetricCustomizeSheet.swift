@@ -29,6 +29,7 @@ struct BodySettingsSheet: View {
     @AppStorage("bodyFatGoalPercentage") private var bodyFatGoalPercentage: Double = 0
     @AppStorage("waistGoalCm") private var waistGoalCm: Double = 0
     @AppStorage("bodyGoalDeadlineRaw") private var bodyGoalDeadlineRaw: Double = 0
+    @AppStorage(BodyGoalProgress.goalStartKey) private var goalStartRaw: Int = 0
 
     // Metrics
     @AppStorage("bodyMetricOrder") private var orderRaw: String = BodyMetric.defaultOrder
@@ -247,6 +248,8 @@ struct BodySettingsSheet: View {
                             GoalRow(for: metric)
                         }
                         Divider()
+                        StartRow()
+                        Divider()
                         DeadlineRow()
                     }
                 }
@@ -314,6 +317,53 @@ struct BodySettingsSheet: View {
             Text(unit)
                 .fontWeight(.light)
                 .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 10)
+    }
+
+    private var goalStart: Date? {
+        goalStartRaw > 0 ? SimpleDate(rawValue: UInt32(goalStartRaw))?.toDate() : nil
+    }
+
+    /// When the goals started: the charts mark it and show progress since then.
+    @ViewBuilder private func StartRow() -> some View {
+        HStack {
+            Text("From")
+                .font(.subheadline)
+                .fontWeight(.light)
+            Spacer()
+            if let goalStart {
+                Button("Clear") { goalStartRaw = 0 }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Button {
+
+                } label: {
+                    Text(goalStart.formatted(date: .abbreviated, time: .omitted))
+                        .bold()
+                        .foregroundStyle(Color.accentColor)
+                }
+                .overlay {
+                    DatePicker(
+                        "",
+                        selection: Binding(
+                            get: { goalStart },
+                            set: { goalStartRaw = SimpleDate(date: $0).map { Int($0) } ?? 0 }
+                        ),
+                        in: ...Date.now,
+                        displayedComponents: .date
+                    )
+                    .labelsHidden()
+                    .blendMode(.destinationOver)
+                }
+            } else {
+                Button("Set start date") {
+                    goalStartRaw = Int(SimpleDate.today)
+                }
+                .font(.subheadline)
+                .bold()
+            }
         }
         .padding(.horizontal)
         .padding(.vertical, 10)

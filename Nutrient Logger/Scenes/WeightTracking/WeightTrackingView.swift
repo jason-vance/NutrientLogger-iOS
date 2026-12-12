@@ -9,22 +9,6 @@ import SwiftUI
 import SwiftData
 import Charts
 
-enum WeightTrendPeriod: String, CaseIterable {
-    case oneMonth = "1M"
-    case threeMonths = "3M"
-    case sixMonths = "6M"
-    case twelveMonths = "12M"
-
-    var months: Int {
-        switch self {
-        case .oneMonth: return 1
-        case .threeMonths: return 3
-        case .sixMonths: return 6
-        case .twelveMonths: return 12
-        }
-    }
-}
-
 struct WeightTrackingView: View {
 
     private static let streakMilestones: Set<Int> = [4, 8, 13, 26, 52]
@@ -57,7 +41,14 @@ struct WeightTrackingView: View {
     @AppStorage("bodyMetric_waist_enabled") private var waistEnabled: Bool = true
     @AppStorage("bodyGoalDeadlineRaw") private var bodyGoalDeadlineRaw: Double = 0
 
-    @AppStorage("bodyChartPeriod") private var periodRaw: String = WeightTrendPeriod.oneMonth.rawValue
+    @AppStorage(BodyChartRange.appStorageKey) private var periodRaw: String = BodyChartRange.oneMonth.rawValue
+    @AppStorage(BodyChartRange.customStartKey) private var customStartRaw: Int = 0
+    @AppStorage(BodyChartRange.customEndKey) private var customEndRaw: Int = 0
+    @AppStorage(BodyGoalProgress.goalStartKey) private var goalStartRaw: Int = 0
+    @AppStorage("bodyChart_weight_showGoal") private var showWeightGoal: Bool = true
+    @AppStorage("bodyChart_bodyFat_showGoal") private var showBodyFatGoal: Bool = true
+    @AppStorage("bodyChart_waist_showGoal") private var showWaistGoal: Bool = true
+    @State private var showCustomRangeSheet: Bool = false
     @State private var showEntrySheet: Bool = false
     @State private var showStreakStats: Bool = false
     @State private var showCustomizeSheet: Bool = false
@@ -70,8 +61,22 @@ struct WeightTrackingView: View {
         return weekStart.adding(days: -((streakCount - 1) * 7))
     }
 
-    private var period: WeightTrendPeriod {
-        WeightTrendPeriod(rawValue: periodRaw) ?? .oneMonth
+    private var goalStart: SimpleDate? {
+        goalStartRaw > 0 ? SimpleDate(rawValue: UInt32(goalStartRaw)) : nil
+    }
+
+    private var customStart: SimpleDate? {
+        customStartRaw > 0 ? SimpleDate(rawValue: UInt32(customStartRaw)) : nil
+    }
+
+    private var customEnd: SimpleDate? {
+        customEndRaw > 0 ? SimpleDate(rawValue: UInt32(customEndRaw)) : nil
+    }
+
+    /// The range menu's choice. Since Goal Start without a start date reads as a month.
+    private var range: BodyChartRange {
+        let range = BodyChartRange(storedValue: periodRaw)
+        return range == .sinceGoalStart && goalStart == nil ? .oneMonth : range
     }
 
     private var preferredUnit: BodyWeightUnit {
@@ -119,13 +124,6 @@ struct WeightTrackingView: View {
         return (waistGoalCm - currentWaist) / weeks
     }
 
-    private var goalChartEndDate: Date {
-        if let deadline = goalDeadline, deadline > chartEndDate {
-            return deadline
-        }
-        return chartEndDate
-    }
-
     private var visibleMetrics: [BodyMetric] {
         BodyMetric.ordered(from: bodyMetricOrderRaw).filter { metric in
             switch metric {
@@ -137,31 +135,41 @@ struct WeightTrackingView: View {
         }
     }
 
-    private var cutoffDate: SimpleDate {
-        SimpleDate.today.adding(months: -period.months)
+    private var earliestReading: SimpleDate? {
+        [allWeightEntries.last?.date, allBodyFatEntries.last?.date, allWaistEntries.last?.date].compactMap { $0 }.min()
     }
 
-    private var chartStartDate: Date {
-        cutoffDate.toDate() ?? .now
+    private var goalDeadlineDay: SimpleDate? {
+        goalDeadline.flatMap { SimpleDate(date: $0) }
     }
 
-    private var chartEndDate: Date {
-        SimpleDate.today.toDate() ?? .now
+    /// The range's window, stretched to the deadline when `deadline` is given.
+    private func rangeWindow(deadline: SimpleDate? = nil) -> BodyChartWindow {
+        BodyChartWindow.forRange(
+            range,
+            today: .today,
+            earliest: earliestReading,
+            customStart: customStart,
+            customEnd: customEnd,
+            goalStart: goalStart,
+            deadline: deadline
+        )
     }
 
+    /// The readings in the range, for the cards' trends.
     private var filteredWeightEntries: [WeightEntry] {
-        let cutoff = cutoffDate
-        return allWeightEntries.filter { $0.date >= cutoff }
+        let window = rangeWindow()
+        return allWeightEntries.filter { window.contains($0.date) }
     }
 
     private var filteredBodyFatEntries: [BodyFatEntry] {
-        let cutoff = cutoffDate
-        return allBodyFatEntries.filter { $0.date >= cutoff }
+        let window = rangeWindow()
+        return allBodyFatEntries.filter { window.contains($0.date) }
     }
 
     private var filteredWaistEntries: [WaistEntry] {
-        let cutoff = cutoffDate
-        return allWaistEntries.filter { $0.date >= cutoff }
+        let window = rangeWindow()
+        return allWaistEntries.filter { window.contains($0.date) }
     }
 
     private var latestWeight: WeightEntry? { allWeightEntries.first }
@@ -194,60 +202,6 @@ struct WeightTrackingView: View {
               let weightKg = latestWeight?.weightKg else { return nil }
         let heightM = heightCm / 100.0
         return weightKg / (heightM * heightM)
-    }
-
-    private var weightChartMin: Double {
-        let values = filteredWeightEntries.map { preferredUnit.fromKg($0.weightKg) }
-        let dataMin = values.min()
-        let goalValue = hasWeightGoal ? preferredUnit.fromKg(weightGoalKg) : nil
-        let effectiveMin = [dataMin, goalValue].compactMap { $0 }.min()
-        if let effectiveMin { return effectiveMin * 0.98 }
-        return preferredUnit == .lbs ? 100 : 45
-    }
-
-    private var weightChartMax: Double {
-        let values = filteredWeightEntries.map { preferredUnit.fromKg($0.weightKg) }
-        let dataMax = values.max()
-        let goalValue = hasWeightGoal ? preferredUnit.fromKg(weightGoalKg) : nil
-        let effectiveMax = [dataMax, goalValue].compactMap { $0 }.max()
-        if let effectiveMax { return effectiveMax * 1.02 }
-        return preferredUnit == .lbs ? 250 : 115
-    }
-
-    private var bodyFatChartMin: Double {
-        let values = filteredBodyFatEntries.map(\.percentage)
-        let dataMin = values.min()
-        let goalValue = hasBodyFatGoal ? bodyFatGoalPercentage : nil
-        let effectiveMin = [dataMin, goalValue].compactMap { $0 }.min()
-        if let effectiveMin { return max(effectiveMin - 2, 0) }
-        return 10
-    }
-
-    private var bodyFatChartMax: Double {
-        let values = filteredBodyFatEntries.map(\.percentage)
-        let dataMax = values.max()
-        let goalValue = hasBodyFatGoal ? bodyFatGoalPercentage : nil
-        let effectiveMax = [dataMax, goalValue].compactMap { $0 }.max()
-        if let effectiveMax { return effectiveMax + 2 }
-        return 40
-    }
-
-    private var waistChartMin: Double {
-        let values = filteredWaistEntries.map { preferredWaistUnit.fromCm($0.circumferenceCm) }
-        let dataMin = values.min()
-        let goalValue = hasWaistGoal ? preferredWaistUnit.fromCm(waistGoalCm) : nil
-        let effectiveMin = [dataMin, goalValue].compactMap { $0 }.min()
-        if let effectiveMin { return effectiveMin * 0.97 }
-        return preferredWaistUnit == .inches ? 25 : 60
-    }
-
-    private var waistChartMax: Double {
-        let values = filteredWaistEntries.map { preferredWaistUnit.fromCm($0.circumferenceCm) }
-        let dataMax = values.max()
-        let goalValue = hasWaistGoal ? preferredWaistUnit.fromCm(waistGoalCm) : nil
-        let effectiveMax = [dataMax, goalValue].compactMap { $0 }.max()
-        if let effectiveMax { return effectiveMax * 1.03 }
-        return preferredWaistUnit == .inches ? 50 : 130
     }
 
     private var loggedInPastWeek: Bool {
@@ -324,11 +278,9 @@ struct WeightTrackingView: View {
                 CurrentValues()
                 let chartMetrics = visibleMetrics.filter(\.hasChart)
                 if !chartMetrics.isEmpty {
-                    PeriodPicker()
+                    RangeMenu()
                     ForEach(chartMetrics) { metric in
-                        if metric == .weight { WeightChartCard() }
-                        else if metric == .bodyFat { BodyFatChartCard() }
-                        else if metric == .waist { WaistChartCard() }
+                        ChartCard(for: metric)
                     }
                 }
                 HistoryLink()
@@ -348,6 +300,9 @@ struct WeightTrackingView: View {
         }
         .sheet(isPresented: $showCustomizeSheet) {
             BodySettingsSheet()
+        }
+        .sheet(isPresented: $showCustomRangeSheet) {
+            BodyChartCustomRangeSheet(startRaw: $customStartRaw, endRaw: $customEndRaw)
         }
         .sheet(isPresented: $showStreakStats) {
             StreakStatsView(
@@ -552,355 +507,182 @@ struct WeightTrackingView: View {
         .foregroundStyle(isUp ? .red : isDown ? .green : .secondary)
     }
 
-    // MARK: - Period Picker
+    // MARK: - Range Menu
 
-    @ViewBuilder private func PeriodPicker() -> some View {
-        Picker("Period", selection: Binding(
-            get: { period },
-            set: { periodRaw = $0.rawValue }
-        )) {
-            ForEach(WeightTrendPeriod.allCases, id: \.self) { p in
-                Text(p.rawValue).tag(p)
-            }
-        }
-        .pickerStyle(.segmented)
-    }
-
-    // MARK: - Weight Chart
-
-    @ViewBuilder private func WeightChartCard() -> some View {
-        VStack(spacing: .spacingDefault) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Weight")
-                    .listSectionHeader()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if let rate = requiredWeeklyWeightChangeKg, let deadline = goalDeadline {
-                    let rateDisplay = preferredUnit.fromKg(abs(rate)).formatted(maxDigits: 2)
-                    let direction = rate < 0 ? "lose" : "gain"
-                    let deadlineLabel = deadline.formatted(date: .abbreviated, time: .omitted)
-                    Text("\(direction) \(rateDisplay) \(preferredUnit.label)/wk to reach goal by \(deadlineLabel)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            ZStack {
-                WeightChart()
-                if filteredWeightEntries.isEmpty {
-                    Text("No weight data for this period")
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .padding()
-            .inCard(backgroundColor: Color.gray)
-        }
-    }
-
-    @ViewBuilder private func WeightChart() -> some View {
-        let entries = filteredWeightEntries.sorted { $0.date < $1.date }
-        let chartMin = weightChartMin
-        let chartMax = weightChartMax
-        let goalValue = hasWeightGoal ? preferredUnit.fromKg(weightGoalKg) : nil
-        let isEmpty = entries.isEmpty
-        let showTrajectory = hasWeightGoal && hasGoalDeadline && !entries.isEmpty
-
-        Chart {
-            ForEach(entries, id: \.date) { entry in
-                let value = preferredUnit.fromKg(entry.weightKg)
-                PointMark(
-                    x: .value("Date", entry.date.toDate() ?? .now, unit: .day),
-                    y: .value("Weight", value)
-                )
-                .foregroundStyle(Color.blue)
-                .symbolSize(30)
-
-                LineMark(
-                    x: .value("Date", entry.date.toDate() ?? .now, unit: .day),
-                    y: .value("Weight", value)
-                )
-                .foregroundStyle(Color.blue)
-                .interpolationMethod(.catmullRom)
-                .lineStyle(StrokeStyle(lineWidth: 2))
-
-                AreaMark(
-                    x: .value("Date", entry.date.toDate() ?? .now, unit: .day),
-                    yStart: .value("Baseline", chartMin),
-                    yEnd: .value("Weight", value)
-                )
-                .foregroundStyle(Color.blue.opacity(0.1).gradient)
-                .interpolationMethod(.catmullRom)
-            }
-
-            if showTrajectory, let current = latestWeight, let deadline = goalDeadline {
-                let startValue = preferredUnit.fromKg(current.weightKg)
-                let endValue = preferredUnit.fromKg(weightGoalKg)
-                LineMark(
-                    x: .value("Date", current.date.toDate() ?? .now, unit: .day),
-                    y: .value("Weight", startValue),
-                    series: .value("Series", "trajectory")
-                )
-                .foregroundStyle(Color.text.opacity(0.3))
-                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
-
-                LineMark(
-                    x: .value("Date", deadline, unit: .day),
-                    y: .value("Weight", endValue),
-                    series: .value("Series", "trajectory")
-                )
-                .foregroundStyle(Color.text.opacity(0.3))
-                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
-            }
-
-            if let goal = goalValue {
-                RuleMark(y: .value("Goal", goal))
-                    .foregroundStyle(Color.text.opacity(0.5))
-                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [5, 3]))
-                    .annotation(position: .top, alignment: .leading) {
-                        Text("Goal: \(goal.formatted(maxDigits: 1)) \(preferredUnit.label)")
-                            .font(.caption2)
-                            .foregroundStyle(Color.text.opacity(0.5))
+    @ViewBuilder private func RangeMenu() -> some View {
+        HStack {
+            Spacer()
+            Menu {
+                Picker("Range", selection: Binding(
+                    get: { range },
+                    set: { newRange in
+                        periodRaw = newRange.rawValue
+                        if newRange == .custom { showCustomRangeSheet = true }
                     }
-            }
-        }
-        .chartYScale(domain: chartMin...chartMax)
-        .chartXScale(domain: chartStartDate...goalChartEndDate)
-        .chartXAxis {
-            AxisMarks(values: .automatic(desiredCount: 5)) { _ in
-                AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                AxisGridLine()
-            }
-        }
-        .chartYAxis {
-            AxisMarks(position: .leading) { _ in
-                AxisValueLabel()
-                AxisGridLine()
-            }
-        }
-        .frame(height: 200)
-        .opacity(isEmpty ? 0.3 : 1)
-    }
-
-    // MARK: - Body Fat Chart
-
-    @ViewBuilder private func BodyFatChartCard() -> some View {
-        VStack(spacing: .spacingDefault) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Body Fat")
-                    .listSectionHeader()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if let rate = requiredWeeklyBodyFatChange, let deadline = goalDeadline {
-                    let direction = rate < 0 ? "lose" : "gain"
-                    let deadlineLabel = deadline.formatted(date: .abbreviated, time: .omitted)
-                    Text("\(direction) \(abs(rate).formatted(maxDigits: 2))%/wk to reach goal by \(deadlineLabel)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            ZStack {
-                BodyFatChart()
-                if filteredBodyFatEntries.isEmpty {
-                    Text("No body fat data for this period")
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .padding()
-            .inCard(backgroundColor: Color.gray)
-        }
-    }
-
-    @ViewBuilder private func BodyFatChart() -> some View {
-        let entries = filteredBodyFatEntries.sorted { $0.date < $1.date }
-        let chartMin = bodyFatChartMin
-        let chartMax = bodyFatChartMax
-        let goalValue = hasBodyFatGoal ? bodyFatGoalPercentage : nil
-        let isEmpty = entries.isEmpty
-        let showTrajectory = hasBodyFatGoal && hasGoalDeadline && !entries.isEmpty
-
-        Chart {
-            ForEach(entries, id: \.date) { entry in
-                PointMark(
-                    x: .value("Date", entry.date.toDate() ?? .now, unit: .day),
-                    y: .value("Body Fat", entry.percentage)
-                )
-                .foregroundStyle(Color.orange)
-                .symbolSize(30)
-
-                LineMark(
-                    x: .value("Date", entry.date.toDate() ?? .now, unit: .day),
-                    y: .value("Body Fat", entry.percentage)
-                )
-                .foregroundStyle(Color.orange)
-                .interpolationMethod(.catmullRom)
-                .lineStyle(StrokeStyle(lineWidth: 2))
-
-                AreaMark(
-                    x: .value("Date", entry.date.toDate() ?? .now, unit: .day),
-                    yStart: .value("Baseline", chartMin),
-                    yEnd: .value("Body Fat", entry.percentage)
-                )
-                .foregroundStyle(Color.orange.opacity(0.1).gradient)
-                .interpolationMethod(.catmullRom)
-            }
-
-            if showTrajectory, let current = latestBodyFat, let deadline = goalDeadline {
-                let startValue = current.percentage
-                let endValue = bodyFatGoalPercentage
-                LineMark(
-                    x: .value("Date", current.date.toDate() ?? .now, unit: .day),
-                    y: .value("Body Fat", startValue),
-                    series: .value("Series", "trajectory")
-                )
-                .foregroundStyle(Color.text.opacity(0.3))
-                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
-
-                LineMark(
-                    x: .value("Date", deadline, unit: .day),
-                    y: .value("Body Fat", endValue),
-                    series: .value("Series", "trajectory")
-                )
-                .foregroundStyle(Color.text.opacity(0.3))
-                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
-            }
-
-            if let goal = goalValue {
-                RuleMark(y: .value("Goal", goal))
-                    .foregroundStyle(Color.text.opacity(0.5))
-                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [5, 3]))
-                    .annotation(position: .top, alignment: .leading) {
-                        Text("Goal: \(goal.formatted(maxDigits: 1))%")
-                            .font(.caption2)
-                            .foregroundStyle(Color.text.opacity(0.5))
+                )) {
+                    ForEach(BodyChartRange.fixed) { range in
+                        Text(range.title).tag(range)
                     }
-            }
-        }
-        .chartYScale(domain: chartMin...chartMax)
-        .chartXScale(domain: chartStartDate...goalChartEndDate)
-        .chartXAxis {
-            AxisMarks(values: .automatic(desiredCount: 5)) { _ in
-                AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                AxisGridLine()
-            }
-        }
-        .chartYAxis {
-            AxisMarks(position: .leading) { _ in
-                AxisValueLabel()
-                AxisGridLine()
-            }
-        }
-        .frame(height: 200)
-        .opacity(isEmpty ? 0.3 : 1)
-    }
-
-    // MARK: - Waist Chart
-
-    @ViewBuilder private func WaistChartCard() -> some View {
-        VStack(spacing: .spacingDefault) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Waist")
-                    .listSectionHeader()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if let rate = requiredWeeklyWaistChangeCm, let deadline = goalDeadline {
-                    let rateDisplay = preferredWaistUnit.fromCm(abs(rate)).formatted(maxDigits: 2)
-                    let direction = rate < 0 ? "lose" : "gain"
-                    let deadlineLabel = deadline.formatted(date: .abbreviated, time: .omitted)
-                    Text("\(direction) \(rateDisplay) \(preferredWaistUnit.label)/wk to reach goal by \(deadlineLabel)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            ZStack {
-                WaistChart()
-                if filteredWaistEntries.isEmpty {
-                    Text("No waist data for this period")
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .padding()
-            .inCard(backgroundColor: Color.gray)
-        }
-    }
-
-    @ViewBuilder private func WaistChart() -> some View {
-        let entries = filteredWaistEntries.sorted { $0.date < $1.date }
-        let chartMin = waistChartMin
-        let chartMax = waistChartMax
-        let goalValue = hasWaistGoal ? preferredWaistUnit.fromCm(waistGoalCm) : nil
-        let isEmpty = entries.isEmpty
-        let showTrajectory = hasWaistGoal && hasGoalDeadline && !entries.isEmpty
-
-        Chart {
-            ForEach(entries, id: \.date) { entry in
-                let value = preferredWaistUnit.fromCm(entry.circumferenceCm)
-                PointMark(
-                    x: .value("Date", entry.date.toDate() ?? .now, unit: .day),
-                    y: .value("Waist", value)
-                )
-                .foregroundStyle(Color.green)
-                .symbolSize(30)
-
-                LineMark(
-                    x: .value("Date", entry.date.toDate() ?? .now, unit: .day),
-                    y: .value("Waist", value)
-                )
-                .foregroundStyle(Color.green)
-                .interpolationMethod(.catmullRom)
-                .lineStyle(StrokeStyle(lineWidth: 2))
-
-                AreaMark(
-                    x: .value("Date", entry.date.toDate() ?? .now, unit: .day),
-                    yStart: .value("Baseline", chartMin),
-                    yEnd: .value("Waist", value)
-                )
-                .foregroundStyle(Color.green.opacity(0.1).gradient)
-                .interpolationMethod(.catmullRom)
-            }
-
-            if showTrajectory, let current = latestWaist, let deadline = goalDeadline {
-                let startValue = preferredWaistUnit.fromCm(current.circumferenceCm)
-                let endValue = preferredWaistUnit.fromCm(waistGoalCm)
-                LineMark(
-                    x: .value("Date", current.date.toDate() ?? .now, unit: .day),
-                    y: .value("Waist", startValue),
-                    series: .value("Series", "trajectory")
-                )
-                .foregroundStyle(Color.text.opacity(0.3))
-                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
-
-                LineMark(
-                    x: .value("Date", deadline, unit: .day),
-                    y: .value("Waist", endValue),
-                    series: .value("Series", "trajectory")
-                )
-                .foregroundStyle(Color.text.opacity(0.3))
-                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
-            }
-
-            if let goal = goalValue {
-                RuleMark(y: .value("Goal", goal))
-                    .foregroundStyle(Color.text.opacity(0.5))
-                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [5, 3]))
-                    .annotation(position: .top, alignment: .leading) {
-                        Text("Goal: \(goal.formatted(maxDigits: 1)) \(preferredWaistUnit.label)")
-                            .font(.caption2)
-                            .foregroundStyle(Color.text.opacity(0.5))
+                    if goalStart != nil {
+                        Text(BodyChartRange.sinceGoalStart.title).tag(BodyChartRange.sinceGoalStart)
                     }
+                    Text(BodyChartRange.custom.title).tag(BodyChartRange.custom)
+                }
+                if range == .custom {
+                    Button("Edit Custom Range…", systemImage: "calendar") {
+                        showCustomRangeSheet = true
+                    }
+                }
+            } label: {
+                Label(rangeLabel, systemImage: "calendar")
+                    .font(.subheadline)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel("Chart range: \(rangeLabel)")
+        }
+    }
+
+    /// "3 Months", "Since Nov 1", "Jan 1 – Mar 31".
+    private var rangeLabel: String {
+        switch range {
+        case .sinceGoalStart:
+            guard let start = goalStart?.toDate() else { return range.title }
+            return "Since \(start.formatted(.dateTime.month(.abbreviated).day()))"
+        case .custom:
+            guard let start = customStart?.toDate(), let end = customEnd?.toDate() else { return range.title }
+            let format = Date.FormatStyle.dateTime.month(.abbreviated).day()
+            return "\(start.formatted(format)) – \(end.formatted(format))"
+        default:
+            return range.title
+        }
+    }
+
+    // MARK: - Charts
+
+    private struct ChartConfig {
+        let name: String
+        let color: Color
+        let readings: [BodyMetricChart.Reading]
+        let unit: String
+        /// Nil without a goal.
+        let goal: Double?
+        let showGoal: Binding<Bool>
+        /// "lose 1.2 lbs/wk to reach goal by Mar 1"
+        let rateText: String?
+        let padding: BodyChartWindow.ValuePadding
+        let emptyValues: ClosedRange<Double>
+    }
+
+    private func chartConfig(for metric: BodyMetric) -> ChartConfig? {
+        let deadlineLabel = goalDeadline?.formatted(date: .abbreviated, time: .omitted)
+        switch metric {
+        case .weight:
+            return ChartConfig(
+                name: "Weight",
+                color: .blue,
+                readings: allWeightEntries.map { .init(date: $0.date, value: preferredUnit.fromKg($0.weightKg)) },
+                unit: preferredUnit.label,
+                goal: hasWeightGoal ? preferredUnit.fromKg(weightGoalKg) : nil,
+                showGoal: $showWeightGoal,
+                rateText: requiredWeeklyWeightChangeKg.flatMap { rate in
+                    deadlineLabel.map { "\(rate < 0 ? "lose" : "gain") \(preferredUnit.fromKg(abs(rate)).formatted(maxDigits: 2)) \(preferredUnit.label)/wk to reach goal by \($0)" }
+                },
+                padding: .proportional(0.02),
+                emptyValues: preferredUnit == .lbs ? 100...250 : 45...115
+            )
+        case .bodyFat:
+            return ChartConfig(
+                name: "Body Fat",
+                color: .orange,
+                readings: allBodyFatEntries.map { .init(date: $0.date, value: $0.percentage) },
+                unit: "%",
+                goal: hasBodyFatGoal ? bodyFatGoalPercentage : nil,
+                showGoal: $showBodyFatGoal,
+                rateText: requiredWeeklyBodyFatChange.flatMap { rate in
+                    deadlineLabel.map { "\(rate < 0 ? "lose" : "gain") \(abs(rate).formatted(maxDigits: 2))%/wk to reach goal by \($0)" }
+                },
+                padding: .points(2),
+                emptyValues: 10...40
+            )
+        case .waist:
+            return ChartConfig(
+                name: "Waist",
+                color: .green,
+                readings: allWaistEntries.map { .init(date: $0.date, value: preferredWaistUnit.fromCm($0.circumferenceCm)) },
+                unit: preferredWaistUnit.label,
+                goal: hasWaistGoal ? preferredWaistUnit.fromCm(waistGoalCm) : nil,
+                showGoal: $showWaistGoal,
+                rateText: requiredWeeklyWaistChangeCm.flatMap { rate in
+                    deadlineLabel.map { "\(rate < 0 ? "lose" : "gain") \(preferredWaistUnit.fromCm(abs(rate)).formatted(maxDigits: 2)) \(preferredWaistUnit.label)/wk to reach goal by \($0)" }
+                },
+                padding: .proportional(0.03),
+                emptyValues: preferredWaistUnit == .inches ? 25...50 : 60...130
+            )
+        case .bmi:
+            return nil
+        }
+    }
+
+    @ViewBuilder private func ChartCard(for metric: BodyMetric) -> some View {
+        if let config = chartConfig(for: metric) {
+            let shownGoal = config.showGoal.wrappedValue ? config.goal : nil
+            let latest = config.readings.max { $0.date < $1.date }
+            let trajectory: BodyMetricChart.Trajectory? = {
+                guard let shownGoal, let latest, let deadline = goalDeadline else { return nil }
+                return .init(from: latest, deadline: deadline, goal: shownGoal)
+            }()
+            let window = rangeWindow(deadline: trajectory == nil ? nil : goalDeadlineDay)
+            VStack(spacing: .spacingDefault) {
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(config.name)
+                            .listSectionHeader()
+                        if let progress = goalProgressText(config) {
+                            Text(progress)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        if let rateText = config.rateText {
+                            Text(rateText)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if config.goal != nil {
+                        Menu {
+                            Toggle("Show Goal", isOn: config.showGoal)
+                        } label: {
+                            Image(systemName: "ellipsis.circle")
+                                .foregroundStyle(.secondary)
+                        }
+                        .accessibilityLabel("\(config.name) chart options")
+                    }
+                }
+                BodyMetricChart(
+                    name: config.name,
+                    color: config.color,
+                    readings: config.readings,
+                    unit: config.unit,
+                    goal: shownGoal,
+                    trajectory: trajectory,
+                    goalStart: config.goal == nil ? nil : goalStart,
+                    window: window,
+                    domain: window.domain(readings: config.readings.map(\.date)),
+                    padding: config.padding,
+                    emptyValues: config.emptyValues
+                )
+                .padding()
+                .inCard(backgroundColor: Color.gray)
             }
         }
-        .chartYScale(domain: chartMin...chartMax)
-        .chartXScale(domain: chartStartDate...goalChartEndDate)
-        .chartXAxis {
-            AxisMarks(values: .automatic(desiredCount: 5)) { _ in
-                AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                AxisGridLine()
-            }
-        }
-        .chartYAxis {
-            AxisMarks(position: .leading) { _ in
-                AxisValueLabel()
-                AxisGridLine()
-            }
-        }
-        .frame(height: 200)
-        .opacity(isEmpty ? 0.3 : 1)
+    }
+
+    /// "Down 4.2 of 10 lbs since Nov 1 (42%)", with a goal and its start date.
+    private func goalProgressText(_ config: ChartConfig) -> String? {
+        guard let goal = config.goal, let goalStart, let startDay = goalStart.toDate() else { return nil }
+        let progress = BodyGoalProgress(readings: config.readings.map { ($0.date, $0.value) }, startDate: goalStart, goal: goal)
+        return progress?.summary(unit: config.unit, since: startDay.formatted(.dateTime.month(.abbreviated).day()))
     }
 
     // MARK: - History

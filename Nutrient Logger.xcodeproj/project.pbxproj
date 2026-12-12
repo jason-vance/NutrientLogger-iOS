@@ -115,6 +115,7 @@
 			membershipExceptions = (
 				Assets.xcassets,
 				Domain/AutoMarketingPromptTrigger.swift,
+				Domain/BodyChartWindow.swift,
 				Domain/BodyFatEntry.swift,
 				Domain/BodyMeasurementStreak.swift,
 				Domain/BodyMeasurementStreakStore.swift,
