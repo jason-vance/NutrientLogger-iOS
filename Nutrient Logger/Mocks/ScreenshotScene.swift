@@ -110,7 +110,8 @@ enum ScreenshotScene: String {
         }
     }
 
-    /// Sample supplements for the `supplementStack` scene, in a store of their own.
+    /// Sample supplements for the `supplementStack` scene, in a store of their own. The screenshot
+    /// user's stack (`UserServiceForScreenshots`) uses their ids.
     static let sampleSupplements: [CustomFood] = [
         CustomFood(customFoodId: -9001, name: "Vitamin D3 50 mcg", servingUnit: "softgel", servingGramWeight: 1,
                    nutrientAmounts: [FdcNutrientGroupMapper.NutrientNumber_VitaminD_D2_Plus_D3: 50], isSupplement: true),
@@ -121,16 +122,6 @@ enum ScreenshotScene: String {
         CustomFood(customFoodId: -9004, name: "Zinc 15 mg", servingUnit: "tablet", servingGramWeight: 1,
                    nutrientAmounts: [FdcNutrientGroupMapper.NutrientNumber_Zinc_Zn: 15], isSupplement: true),
     ]
-
-    /// The screenshot user's stack: everything but zinc, which shows under "Your other supplements".
-    static var sampleStack: [SupplementDose] {
-        guard current == .supplementStack else { return [] }
-        return [
-            SupplementDose(customFoodId: -9001, doses: 1),
-            SupplementDose(customFoodId: -9002, doses: 2),
-            SupplementDose(customFoodId: -9003, doses: 1),
-        ]
-    }
 
     @MainActor static let supplementDatabase = CustomFoodDatabase(previewFoods: sampleSupplements)
 
