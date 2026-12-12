@@ -537,6 +537,15 @@ The rules below were checked against Apple's In-App Events and product page opti
   - The watch complications follow the same rule (see Complications above).
   - Tests: choosing the summary for a given day, as a Domain function the test target can run.
 
+### Code: Body tab charts (both apps)
+Added Dec 11 2026 at the user's request: more control over the weight, body fat and waist charts on the Body tab. Same behavior on iOS and Android.
+- [ ] **Scrubbing:** press and drag across a chart to read the exact value and date under your finger.
+- [ ] **Show goal toggle:** show or hide the goal line on each chart.
+- [ ] **Finer date ranges:** more choices than today's fixed ranges, plus a custom start and end date.
+- [ ] **Panning and zooming:** drag to move through time and pinch to zoom in or out, within the data that's there.
+- [ ] **Goal start date:** set when a goal began, so the chart shows progress from that day.
+- [ ] Tests: the date range and visible-window math, and the goal-start progress, as Domain functions (pure Kotlin in core:domain on Android).
+
 ### Privacy and Store Listing
 - [ ] Copy says the food log "never leaves your iPhone" (the 4.8 description draft, the website's privacy page, `PrivacyPolicyView`). With a watch, today's totals reach the user's own watch; reword it to "your iPhone and Apple Watch" on the iOS side. Android's copy stays as it is.
 - [ ] Apple Watch screenshots (required for a watch app) and a What's New line, in all 11 languages.
