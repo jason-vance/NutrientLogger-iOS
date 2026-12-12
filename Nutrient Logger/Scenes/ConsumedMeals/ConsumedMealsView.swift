@@ -139,21 +139,25 @@ private struct ConsumedMealCard: View {
         foodItems.isEmpty ? nil : NutrientDataAggregator(foodItems)
     }
 
+    // `meal`'s identity (mealTime) stays the same as its foods change, so this card's state
+    // outlives an added, edited or removed food. Reloading on `refreshKey` keeps the totals current
+    // instead of stuck on the foods the card first appeared with.
     private func fetchFoodItems() async {
-        guard foodItems.isEmpty, !meal.foods.isEmpty else { return }
-
-        Task {
-            foodItems = meal.foods.compactMap { consumedFood in
-                do {
-                    var food = try remoteDatabase.getFood(String(consumedFood.fdcId))
-                    food = try food?.applyingPortion(consumedFood.portion)
-                    return food
-                } catch {
-                    print("Failed to fetch food with id \(consumedFood.fdcId): \(error)")
-                    return nil
-                }
+        foodItems = meal.foods.compactMap { consumedFood in
+            do {
+                var food = try remoteDatabase.getFood(String(consumedFood.fdcId))
+                food = try food?.applyingPortion(consumedFood.portion)
+                return food
+            } catch {
+                print("Failed to fetch food with id \(consumedFood.fdcId): \(error)")
+                return nil
             }
         }
+    }
+
+    /// Changes when a food is added, removed or given a new amount.
+    private var refreshKey: String {
+        meal.foods.map { "\($0.fdcId):\($0.portionAmount):\($0.portionGramWeight)" }.joined(separator: ",")
     }
 
     private func amount(for key: String) -> Double {
@@ -177,7 +181,7 @@ private struct ConsumedMealCard: View {
         .padding()
         .foregroundStyle(Color.text)
         .inCard(backgroundColor: Color.gray)
-        .task { await fetchFoodItems() }
+        .task(id: refreshKey) { await fetchFoodItems() }
     }
 
     @ViewBuilder private func MealHeader() -> some View {
