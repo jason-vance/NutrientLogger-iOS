@@ -136,37 +136,17 @@ struct UsualsChecklistSheet: View {
             .accessibilityLabel(value.usual.name)
             .accessibilityAddTraits(value.isIncluded ? .isSelected : [])
 
-            Menu {
-                ForEach(Usuals.amountOptions(for: value.usual).union(value.amount), id: \.self) { amount in
-                    let summary = LogPortionDefaults.summary(amount: amount, portionName: value.usual.portionName)
-                    Button {
-                        choice.wrappedValue.amount = amount
-                        choice.wrappedValue.isIncluded = true
-                    } label: {
-                        if amount == value.amount {
-                            Label(summary, systemImage: "checkmark")
-                        } else {
-                            Text(summary)
-                        }
-                    }
-                }
-            } label: {
-                Text(LogPortionDefaults.summary(amount: value.amount, portionName: value.usual.portionName))
-                    .font(.caption.bold())
-                    .lineLimit(1)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(Capsule().fill(Color.accentColor.opacity(value.isEdited ? 0.3 : 0.15)))
+            UsualAmountMenu(
+                foodName: value.usual.name,
+                portionName: value.usual.portionName,
+                amount: value.amount,
+                options: Usuals.amountOptions(for: value.usual, including: value.amount),
+                isHighlighted: value.isEdited
+            ) { amount in
+                choice.wrappedValue.amount = amount
+                choice.wrappedValue.isIncluded = true
             }
-            .accessibilityLabel("Amount for \(value.usual.name)")
         }
-    }
-}
-
-private extension Array where Element == Double {
-    /// The amounts with `amount` among them, in order.
-    func union(_ amount: Double) -> [Double] {
-        Array(Set(self + [amount])).sorted()
     }
 }
 

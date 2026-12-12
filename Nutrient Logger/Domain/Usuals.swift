@@ -89,7 +89,23 @@ enum Usuals {
 
     /// One-tap amounts for a usual's portion, with its own amount among them.
     static func amountOptions(for food: UsualFood) -> [Double] {
-        Array(Set(LogPortionDefaults.quickAmounts(for: food.portion) + [food.portionAmount])).sorted()
+        amountOptions(for: food, including: food.portionAmount)
+    }
+
+    /// One-tap amounts for a usual's portion, with `amount` among them: the checklist's amount for
+    /// this time can differ from the usual one.
+    static func amountOptions(for food: UsualFood, including amount: Double) -> [Double] {
+        Array(Set(LogPortionDefaults.quickAmounts(for: food.portion) + [food.portionAmount, amount])).sorted()
+    }
+
+    /// The last choice in an amount menu, for anything the one-tap amounts don't cover.
+    static let customAmountTitle = "Custom amount"
+
+    /// Under the custom amount field: what the typed number counts, in the portion's own words,
+    /// e.g. `Eggs: how many “eggs”?`. USDA's unit names ("cups, cooked") read better quoted.
+    static func customAmountMessage(foodName: String, portionName: String) -> String {
+        let unit = LogPortionDefaults.pluralized(LogPortionDefaults.shortName(portionName), for: 2)
+        return "\(foodName): how many “\(unit)”?"
     }
 
     // MARK: - Logging a usual meal

@@ -218,28 +218,14 @@ struct UsualDayPicker: View {
     }
 
     @ViewBuilder private func AmountMenu(_ usual: UsualFood) -> some View {
-        Menu {
-            ForEach(Usuals.amountOptions(for: usual), id: \.self) { amount in
-                let summary = LogPortionDefaults.summary(amount: amount, portionName: usual.portionName)
-                Button {
-                    setAmount(amount, of: usual)
-                } label: {
-                    if amount == usual.portionAmount {
-                        Label(summary, systemImage: "checkmark")
-                    } else {
-                        Text(summary)
-                    }
-                }
-            }
-        } label: {
-            Text(LogPortionDefaults.summary(amount: usual.portionAmount, portionName: usual.portionName))
-                .font(.caption.bold())
-                .lineLimit(1)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(Capsule().fill(Color.accentColor.opacity(0.15)))
+        UsualAmountMenu(
+            foodName: usual.name,
+            portionName: usual.portionName,
+            amount: usual.portionAmount,
+            options: Usuals.amountOptions(for: usual)
+        ) { amount in
+            setAmount(amount, of: usual)
         }
-        .accessibilityLabel("Amount for \(usual.name)")
     }
 
     @ViewBuilder private func FoodGrid() -> some View {

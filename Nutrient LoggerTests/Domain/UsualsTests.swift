@@ -118,6 +118,42 @@ struct UsualsTests {
         #expect(Usuals.amountOptions(for: usual) == [0.5, 1, 1.5, 2, 2.5, 3])
     }
 
+    @Test func aCustomAmountJoinsTheChoices() {
+        let usual = UsualFood(fdcId: 1, name: "Rice", portion: Portion(name: "cup", amount: 1, gramWeight: 158), mealTime: .dinner)
+
+        #expect(Usuals.amountOptions(for: usual, including: 1.25) == [0.5, 1, 1.25, 1.5, 2, 3])
+        #expect(Usuals.amountOptions(for: usual, including: 1) == Usuals.amountOptions(for: usual))
+    }
+
+    @Test func aCustomAmountIsSavedAndLogged() {
+        let eggs = usual(1, "Eggs", .breakfast)
+
+        let changed = Usuals.settingAmount(2.5, of: eggs, in: [eggs])
+        let logged = changed[0].consumedFood(on: day)
+
+        #expect(changed[0].portionAmount == 2.5)
+        #expect(logged.portionAmount == 2.5)
+        #expect(logged.portionGramWeight == 50)
+        #expect(Usuals.amountOptions(for: changed[0]).contains(2.5))
+    }
+
+    @Test func aCustomAmountForThisTimeOnlyLeavesTheUsualAlone() {
+        var choice = UsualChoice(usual(1, "Eggs", .breakfast))
+        choice.amount = 4
+
+        let logged = UsualChoice.consumedFoods([choice], on: day)
+
+        #expect(logged.first?.portionAmount == 4)
+        #expect(choice.usual.portionAmount == 2)
+        #expect(choice.isEdited)
+    }
+
+    @Test func theCustomAmountPromptNamesTheUnit() {
+        #expect(Usuals.customAmountMessage(foodName: "Eggs", portionName: "egg") == "Eggs: how many “eggs”?")
+        #expect(Usuals.customAmountMessage(foodName: "Tuna", portionName: "can (6.5 oz), drained") == "Tuna: how many “cans, drained”?")
+        #expect(Usuals.customAmountMessage(foodName: "Steak", portionName: "oz, cooked") == "Steak: how many “oz, cooked”?")
+    }
+
     @Test func offersTheUsualByMealName() {
         #expect(Usuals.offerLabel(for: .breakfast) == "Log your usual breakfast")
         #expect(Usuals.offerLabel(for: .afternoonSnack) == "Log your usual afternoon snack")
