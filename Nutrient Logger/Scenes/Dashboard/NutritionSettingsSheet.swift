@@ -48,6 +48,7 @@ struct NutritionSettingsSheet: View {
     @State private var showMicronutrientGoals = false
     @State private var showNutrientBalances = false
     @State private var showPersonalization = false
+    @State private var showUsualDay = false
 
     @State private var vitamins: [String] = []
     @State private var minerals: [String] = []
@@ -69,8 +70,10 @@ struct NutritionSettingsSheet: View {
     }
 
     private func saveUser() {
-        guard let user else { return }
+        guard var user else { return }
         guard user != loadedUser else { return }
+        // Your Usual Day saves on its own; don't put back the usuals this sheet loaded with.
+        user.usuals = userService.currentUser.usuals
         loadedUser = user
         Task {
             do {
@@ -183,6 +186,9 @@ struct NutritionSettingsSheet: View {
             .navigationDestination(isPresented: $showPersonalization) {
                 NutritionPersonalizationSettingsView()
             }
+            .navigationDestination(isPresented: $showUsualDay) {
+                UsualDaySettingsView()
+            }
             .navigationTitle("Nutrition Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -220,6 +226,26 @@ struct NutritionSettingsSheet: View {
                     }
                     HStack {
                         Text("Tell us your diet and main focus to put the nutrients that matter most at the top, and how many meals a day you eat")
+                        Spacer()
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
+                .foregroundStyle(Color.primary)
+            }
+            Button {
+                showUsualDay = true
+            } label: {
+                VStack {
+                    HStack {
+                        Text("Your Usual Day")
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    HStack {
+                        Text("The foods you eat on a normal day, so an empty meal can be logged in one tap")
                         Spacer()
                     }
                     .font(.caption)

@@ -17,18 +17,47 @@ struct OnboardingFunnelAnalyticsTests {
     }
 
     @Test func logsTimeSpentOnAStep() {
-        analytics.onboardingStepCompleted(stepName: "food_breakdown", stepIndex: 2, secondsOnStep: 14)
+        analytics.onboardingStepCompleted(stepName: "usual_day", stepIndex: 1, secondsOnStep: 14)
         let event = lastEvent()
         #expect(event?.name == "onboarding_step_completed")
-        #expect(event?.parameters["step_name"] as? String == "food_breakdown")
-        #expect(event?.parameters["step_index"] as? Int == 2)
+        #expect(event?.parameters["step_name"] as? String == "usual_day")
+        #expect(event?.parameters["step_index"] as? Int == 1)
         #expect(event?.parameters["seconds_on_step"] as? Int == 14)
     }
 
     @Test func logsGoingBack() {
-        analytics.onboardingStepBack(stepName: "demo", stepIndex: 3)
+        analytics.onboardingStepBack(stepName: "personal_result", stepIndex: 2)
         #expect(lastEvent()?.name == "onboarding_step_back")
-        #expect(lastEvent()?.parameters["step_name"] as? String == "demo")
+        #expect(lastEvent()?.parameters["step_name"] as? String == "personal_result")
+    }
+
+    @Test func theUsualDayLogsCountsAndNoFoodNames() {
+        analytics.onboardingUsualDayBuilt(foodCount: 7, gapCount: 4)
+        let event = lastEvent()
+        #expect(event?.name == "onboarding_usual_day_built")
+        #expect(event?.parameters["food_count"] as? Int == 7)
+        #expect(event?.parameters["gap_count"] as? Int == 4)
+        #expect(event?.parameters.count == 2)
+    }
+
+    @Test func loggingAUsualMealSaysHowManyAmountsChanged() {
+        analytics.usualsLogged(foodCount: 3, editedCount: 1)
+        #expect(lastEvent()?.name == "usuals_logged")
+        #expect(lastEvent()?.parameters["food_count"] as? Int == 3)
+        #expect(lastEvent()?.parameters["edited_count"] as? Int == 1)
+    }
+
+    @Test func editingTheUsualDayLogsTheNewCount() {
+        analytics.usualDayEdited(foodCount: 9)
+        #expect(lastEvent()?.name == "usual_day_edited")
+        #expect(lastEvent()?.parameters["food_count"] as? Int == 9)
+        #expect(lastEvent()?.parameters.count == 1)
+    }
+
+    @Test func thePersonalResultLogsItsGapCount() {
+        analytics.onboardingPersonalResultShown(gapCount: 3)
+        #expect(lastEvent()?.name == "onboarding_personal_result_shown")
+        #expect(lastEvent()?.parameters["gap_count"] as? Int == 3)
     }
 
     @Test func completionCarriesTheAnswersAndOutcome() {
@@ -90,12 +119,5 @@ struct OnboardingFunnelAnalyticsTests {
     @Test func onboardingPaywallHasItsOwnTrigger() {
         analytics.paywallShown(trigger: .onboarding)
         #expect(lastEvent()?.parameters["trigger"] as? String == "onboarding")
-    }
-
-    @Test func breakdownStepLogsNoFoodName() {
-        analytics.onboardingFoodBreakdownViewed(diet: "carnivore")
-        #expect(lastEvent()?.name == "onboarding_food_breakdown_viewed")
-        #expect(lastEvent()?.parameters["diet"] as? String == "carnivore")
-        #expect(lastEvent()?.parameters["food"] == nil)
     }
 }

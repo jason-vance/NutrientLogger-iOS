@@ -29,7 +29,10 @@ class MockEngagementAnalytics: EngagementAnalytics {
     func onboardingStepCompleted(stepName: String, stepIndex: Int, secondsOnStep: Int) {}
     func onboardingStepBack(stepName: String, stepIndex: Int) {}
     func onboardingPersonalizationSelected(diet: String, concern: String) {}
-    func onboardingFoodBreakdownViewed(diet: String) {}
+    func onboardingUsualDayBuilt(foodCount: Int, gapCount: Int) {}
+    func onboardingPersonalResultShown(gapCount: Int) {}
+    func usualsLogged(foodCount: Int, editedCount: Int) {}
+    func usualDayEdited(foodCount: Int) {}
     func settingsPersonalizationUpdated(diet: String, concern: String) {}
     func mealsPerDaySelected(_ mealsPerDay: Int, source: String) {}
     func onboardingCompleted(totalSeconds: Int, diet: String, concern: String, subscribed: Bool) {}

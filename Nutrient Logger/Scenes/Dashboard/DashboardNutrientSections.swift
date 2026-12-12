@@ -18,7 +18,17 @@ struct DashboardNutrientSections: View {
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject private var dataController: DataController
     @Inject private var engagementAnalytics: EngagementAnalytics
+    @Inject private var userService: UserService
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Re-reads the usuals when they're saved; the user profile isn't observable.
+    @AppStorage(Usuals.changedAtKey) private var usualsChangedAt: Double = 0
+    /// The meal whose usuals checklist is open.
+    @State private var usualMeal: UsualMeal?
+
+    private struct UsualMeal: Identifiable {
+        let mealTime: MealTime
+        var id: String { mealTime.rawValue }
+    }
 
     init(date: SimpleDate, foods: [FoodItem], consumedFoods: [ConsumedFood], allConsumedFoods: [ConsumedFood]) {
         self.date = date
@@ -47,6 +57,14 @@ struct DashboardNutrientSections: View {
         }
         .padding(.horizontal)
         .environment(\.goalPulseDay, foods.first?.dateLogged)
+        .sheet(item: $usualMeal) { usualMeal in
+            UsualsChecklistSheet(
+                mealTime: usualMeal.mealTime,
+                date: date,
+                usuals: userService.currentUser.usuals,
+                onLogged: { dataController.updateDailySummary() }
+            )
+        }
     }
 
     /// Adds the foods one at a time, each with a light tap, so the meal visibly fills in rather
@@ -74,6 +92,8 @@ struct DashboardNutrientSections: View {
         // DashboardMealList.from always returns every valid meal time (empty ones included), so
         // this section stays visible as a logging entry point even on a day with nothing logged.
         let meals = DashboardMealList.from(consumedFoods)
+        let _ = usualsChangedAt
+        let usuals = userService.currentUser.usuals
 
         VStack(spacing: 0) {
             HStack {
@@ -87,14 +107,20 @@ struct DashboardNutrientSections: View {
                         Divider()
                             .padding(.leading, 16)
                     }
-                    let previous = date <= .today && meal.foods.isEmpty
+                    let isOpenMeal = date <= .today && meal.foods.isEmpty
+                    let usualsAtMeal = isOpenMeal ? Usuals.foods(for: meal.mealTime, in: usuals) : []
+                    let previous = isOpenMeal
                         ? MealRepeat.previous(meal.mealTime, before: date, in: allConsumedFoods)
                         : nil
+                    // When the last time was the usual, one offer is enough.
+                    let repeatOffer = previous.flatMap { Usuals.isSameAsUsual($0.foods, usualsAtMeal: usualsAtMeal) ? nil : $0 }
                     DashboardMealRow(
                         meal: meal,
                         date: date,
-                        repeatLabel: previous.map { MealRepeat.label(for: $0, mealTime: meal.mealTime, selectedDate: date) },
-                        onRepeat: previous.map { previous in { repeatMeal(previous) } }
+                        usualLabel: usualsAtMeal.isEmpty ? nil : Usuals.offerLabel(for: meal.mealTime),
+                        onLogUsual: usualsAtMeal.isEmpty ? nil : { usualMeal = UsualMeal(mealTime: meal.mealTime) },
+                        repeatLabel: repeatOffer.map { MealRepeat.label(for: $0, mealTime: meal.mealTime, selectedDate: date) },
+                        onRepeat: repeatOffer.map { previous in { repeatMeal(previous) } }
                     )
                 }
             }

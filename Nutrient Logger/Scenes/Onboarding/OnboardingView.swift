@@ -13,6 +13,7 @@ struct OnboardingView: View {
     let onComplete: () -> Void
 
     @Inject private var engagementAnalytics: EngagementAnalytics
+    @Inject private var remoteDatabase: RemoteDatabase
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
 
     @AppStorage("hasStartedOnboarding") private var hasStartedOnboarding: Bool = false
@@ -25,11 +26,16 @@ struct OnboardingView: View {
     @State private var selectedDiet: NutritionDietPreset = .default
     @State private var selectedConcern: NutritionConcern = .default
     @State private var selectedMealsPerDay: MealsPerDay = .default
+    /// The foods tapped in on the usual-day step, and what they ran short on. The steps after it
+    /// all speak to those gaps.
+    @State private var usualPicks: [UsualFood] = []
+    @State private var usualDay: UsualDayLoader.Day?
+    private var usualDayReport: UsualDayReport { usualDay?.report ?? UsualDayReport(gaps: []) }
     /// When the current step came on screen, for time-per-step.
     @State private var stepStartedAt: Date = .now
 
     private static let totalSteps = 6
-    private static let stepNames = ["hero", "personalization", "food_breakdown", "demo", "notification", "paywall"]
+    private static let stepNames = ["personalization", "usual_day", "personal_result", "premium_preview", "paywall", "notification"]
 
     private func trackStepViewed(_ step: Int) {
         guard Self.stepNames.indices.contains(step) else { return }
@@ -114,6 +120,8 @@ struct OnboardingView: View {
             }
         }
         .onAppear {
+            // So the usual-day check isn't kept waiting on a cold food database.
+            UsualDayLoader.warmUp(remoteDatabase: remoteDatabase)
             hasStartedOnboarding = true
             if onboardingStartedAt == 0 {
                 onboardingStartedAt = Date.now.timeIntervalSince1970
@@ -127,10 +135,8 @@ struct OnboardingView: View {
     }
 
     @ViewBuilder private var stepContent: some View {
-        if step == 0 {
-            OnboardingHeroView(onContinue: advance)
-                .transition(stepTransition)
-        } else if step == 1 {
+        switch step {
+        case 0:
             OnboardingPersonalizationView(
                 diet: $selectedDiet,
                 concern: $selectedConcern,
@@ -138,18 +144,33 @@ struct OnboardingView: View {
                 onContinue: advance
             )
             .transition(stepTransition)
-        } else if step == 2 {
-            OnboardingFoodBreakdownView(diet: selectedDiet, onContinue: advance)
+        case 1:
+            OnboardingUsualDayView(
+                diet: selectedDiet,
+                mealsPerDay: selectedMealsPerDay,
+                picks: $usualPicks,
+                onContinue: { day in
+                    usualDay = day
+                    advance()
+                }
+            )
+            .transition(stepTransition)
+        case 2:
+            OnboardingPersonalResultView(day: usualDay ?? .empty, onContinue: advance)
+            .transition(stepTransition)
+        case 3:
+            OnboardingPremiumPreviewView(report: usualDayReport, onContinue: advance)
                 .transition(stepTransition)
-        } else if step == 3 {
-            OnboardingDemoDashboardView(diet: selectedDiet, onContinue: advance)
+        case 4:
+            // Buying, restoring or skipping moves on to the reminder question.
+            OnboardingPaywallView(headline: usualDayReport.paywallHeadline, onComplete: advance)
                 .transition(stepTransition)
-        } else if step == 4 {
-            OnboardingNotificationView(onContinue: advance)
-                .transition(stepTransition)
-        } else {
-            OnboardingPaywallView(onComplete: finishOnboarding)
-                .transition(stepTransition)
+        default:
+            OnboardingNotificationView(
+                text: usualDayReport.reminderText,
+                onContinue: finishOnboarding
+            )
+            .transition(stepTransition)
         }
     }
 
@@ -168,6 +189,9 @@ struct OnboardingView: View {
 #Preview {
     let _ = swinjectContainer.autoregister(EngagementAnalytics.self) { MockEngagementAnalytics() }
     let _ = swinjectContainer.autoregister(SubscriptionAnalytics.self) { MockSubscriptionAnalytics() }
+    let _ = swinjectContainer.autoregister(UserService.self) { MockUserService(currentUser: .sample) }
+    let _ = swinjectContainer.autoregister(RemoteDatabase.self) { RemoteDatabaseForScreenshots() }
+    let _ = swinjectContainer.autoregister(NutrientRdiLibrary.self) { UsdaNutrientRdiLibrary.create() }
 
     OnboardingView(onComplete: {})
         .environmentObject(SubscriptionManager(isForScreenshots: true))

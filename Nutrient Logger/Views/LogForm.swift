@@ -189,19 +189,32 @@ struct LogActionButton: View {
     let title: String
     let detail: String?
     let isEnabled: Bool
+    /// Keeps the height of a button with a detail line when there's none, so a run of screens
+    /// (onboarding) shows the same button whether or not each one has a detail.
+    var reservesDetailLine = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 2) {
-                Text(title)
-                    .font(.headline)
-                    .contentTransition(.numericText())
-                if let detail {
-                    Text(detail)
-                        .font(.footnote)
-                        .opacity(0.9)
+            ZStack {
+                if reservesDetailLine && detail == nil {
+                    VStack(spacing: 2) {
+                        Text(" ").font(.headline)
+                        Text(" ").font(.footnote)
+                    }
+                    .hidden()
+                    .accessibilityHidden(true)
+                }
+                VStack(spacing: 2) {
+                    Text(title)
+                        .font(.headline)
                         .contentTransition(.numericText())
+                    if let detail {
+                        Text(detail)
+                            .font(.footnote)
+                            .opacity(0.9)
+                            .contentTransition(.numericText())
+                    }
                 }
             }
             .animation(.snappy, value: title)

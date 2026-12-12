@@ -65,7 +65,10 @@ protocol EngagementAnalytics {
     func onboardingStepCompleted(stepName: String, stepIndex: Int, secondsOnStep: Int)
     func onboardingStepBack(stepName: String, stepIndex: Int)
     func onboardingPersonalizationSelected(diet: String, concern: String)
-    func onboardingFoodBreakdownViewed(diet: String)
+    func onboardingUsualDayBuilt(foodCount: Int, gapCount: Int)
+    func onboardingPersonalResultShown(gapCount: Int)
+    func usualsLogged(foodCount: Int, editedCount: Int)
+    func usualDayEdited(foodCount: Int)
     func settingsPersonalizationUpdated(diet: String, concern: String)
     func mealsPerDaySelected(_ mealsPerDay: Int, source: String)
     func onboardingCompleted(totalSeconds: Int, diet: String, concern: String, subscribed: Bool)
@@ -432,7 +435,12 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
 
     private let eventOnboardingStepViewed = "onboarding_step_viewed"
     private let eventOnboardingPersonalizationSelected = "onboarding_personalization_selected"
-    private let eventOnboardingFoodBreakdownViewed = "onboarding_food_breakdown_viewed"
+    private let eventOnboardingUsualDayBuilt = "onboarding_usual_day_built"
+    private let eventOnboardingPersonalResultShown = "onboarding_personal_result_shown"
+    private let parameterGapCount = "gap_count"
+    private let eventUsualsLogged = "usuals_logged"
+    private let eventUsualDayEdited = "usual_day_edited"
+    private let parameterEditedCount = "edited_count"
     private let eventSettingsPersonalizationUpdated = "settings_personalization_updated"
     private let eventOnboardingCompleted = "onboarding_completed"
     private let eventOnboardingStepCompleted = "onboarding_step_completed"
@@ -486,11 +494,34 @@ class DefaultAnalytics: NutrientLoggerAnalytics, UserProfileAnalytics, UserMeals
         analytics.setUserProperty(concern, forName: userPropertyFocus)
     }
 
-    /// Leaves out which food was tapped: the privacy policy promises no food names in analytics
+    /// Counts only, never which foods: the privacy policy promises no food names in analytics
     /// beyond search text.
-    public func onboardingFoodBreakdownViewed(diet: String) {
-        analytics.log(event: eventOnboardingFoodBreakdownViewed, parameters: [
-            parameterDiet: diet,
+    public func onboardingUsualDayBuilt(foodCount: Int, gapCount: Int) {
+        analytics.log(event: eventOnboardingUsualDayBuilt, parameters: [
+            parameterFoodCount: foodCount,
+            parameterGapCount: gapCount,
+        ])
+    }
+
+    public func onboardingPersonalResultShown(gapCount: Int) {
+        analytics.log(event: eventOnboardingPersonalResultShown, parameters: [
+            parameterGapCount: gapCount,
+        ])
+    }
+
+    /// A meal logged from its usuals checklist. `editedCount` is how many foods were logged at a
+    /// different amount than usual. Each food also logs `food_logged`.
+    public func usualsLogged(foodCount: Int, editedCount: Int) {
+        analytics.log(event: eventUsualsLogged, parameters: [
+            parameterFoodCount: foodCount,
+            parameterEditedCount: editedCount,
+        ])
+    }
+
+    /// Nutrition Settings → Your Usual Day was changed. `food_count` is the new total.
+    public func usualDayEdited(foodCount: Int) {
+        analytics.log(event: eventUsualDayEdited, parameters: [
+            parameterFoodCount: foodCount,
         ])
     }
 

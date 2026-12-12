@@ -30,12 +30,15 @@ struct User: Codable {
     /// How many meals make a full day of logging for this user (see `FullLoggingDay`). Three for
     /// anyone who was never asked.
     public var mealsPerDay: MealsPerDay = .default
+    /// The foods the user eats on a normal day, by meal (see `Usuals`). Empty for anyone who
+    /// installed before 4.8 until they build theirs.
+    public var usuals: [UsualFood] = []
 
     enum CodingKeys: String, CodingKey {
         case gender, birthdate, heightCm
         case calorieGoal, carbsGoalGrams, fatGoalGrams, proteinGoalGrams, waterGoalGrams
         case micronutrientGoals, micronutrientUpperLimits
-        case dietPreset, nutritionConcern, mealsPerDay
+        case dietPreset, nutritionConcern, mealsPerDay, usuals
     }
 
     init(
@@ -51,7 +54,8 @@ struct User: Codable {
         micronutrientUpperLimits: [String: Double] = [:],
         dietPreset: NutritionDietPreset? = nil,
         nutritionConcern: NutritionConcern? = nil,
-        mealsPerDay: MealsPerDay = .default
+        mealsPerDay: MealsPerDay = .default,
+        usuals: [UsualFood] = []
     ) {
         self.gender = gender
         self.birthdate = birthdate
@@ -66,6 +70,7 @@ struct User: Codable {
         self.dietPreset = dietPreset
         self.nutritionConcern = nutritionConcern
         self.mealsPerDay = mealsPerDay
+        self.usuals = usuals
     }
 
     init(from decoder: Decoder) throws {
@@ -83,6 +88,7 @@ struct User: Codable {
         dietPreset = try container.decodeIfPresent(NutritionDietPreset.self, forKey: .dietPreset)
         nutritionConcern = try container.decodeIfPresent(NutritionConcern.self, forKey: .nutritionConcern)
         mealsPerDay = try container.decodeIfPresent(MealsPerDay.self, forKey: .mealsPerDay) ?? .default
+        usuals = try container.decodeIfPresent([UsualFood].self, forKey: .usuals) ?? []
     }
 
     public func getUserAge() -> TimeInterval? {

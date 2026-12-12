@@ -11,6 +11,10 @@ import SwinjectAutoregistration
 
 struct OnboardingPaywallView: View {
 
+    /// Names the user's own gaps from the usual-day step: "Close your vitamin D and calcium
+    /// gaps". Nil when their day had none.
+    let headline: String?
+    /// Called after a purchase, a restore or "Skip for Now".
     let onComplete: () -> Void
 
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
@@ -92,6 +96,13 @@ struct OnboardingPaywallView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 16) {
+                        if let headline {
+                            Text(headline)
+                                .font(.title2.bold())
+                                .foregroundStyle(.primary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+
                         HStack(alignment: .top, spacing: 12) {
                             Text("\u{201C}I'm so glad you're here! My name is Jason, and I built Nutrient Logger to finally get a handle on my own health and nutrition. It's changed how I eat, and I can't wait for it to do the same for you. Thank you for giving it a try!\u{201D}")
                                 .font(.title3)
@@ -111,6 +122,7 @@ struct OnboardingPaywallView: View {
                     .padding(.top, 16)
 
                     VStack(spacing: 12) {
+                        FeatureRow(icon: "exclamationmark.triangle.fill", text: "See which gaps keep coming back with the Weekly Nutrient Watch")
                         FeatureRow(icon: "chart.line.uptrend.xyaxis", text: "Spot nutrient gaps early with 7- & 30-day trends")
                         FeatureRow(icon: "scalemass.fill", text: "Reach your goals with weight & body fat tracking")
                         FeatureRow(icon: "heart.fill", text: "Save time with automatic Apple Health sync")
@@ -257,7 +269,7 @@ struct OnboardingPaywallView: View {
     let _ = UserDefaults.standard.set(Date.now.timeIntervalSince1970, forKey: "onboardingStartedAt")
     let _ = swinjectContainer.autoregister(SubscriptionAnalytics.self) { MockSubscriptionAnalytics() }
     ZStack {
-        OnboardingPaywallView(onComplete: {})
+        OnboardingPaywallView(headline: "Close your vitamin D and calcium gaps", onComplete: {})
             .environmentObject(SubscriptionManager(isForScreenshots: true))
     }
 }
@@ -266,7 +278,7 @@ struct OnboardingPaywallView: View {
     let _ = UserDefaults.standard.set(0.0, forKey: "onboardingStartedAt")
     let _ = swinjectContainer.autoregister(SubscriptionAnalytics.self) { MockSubscriptionAnalytics() }
     ZStack {
-        OnboardingPaywallView(onComplete: {})
+        OnboardingPaywallView(headline: "Close your vitamin D and calcium gaps", onComplete: {})
             .environmentObject(SubscriptionManager(isForScreenshots: true))
     }
 }

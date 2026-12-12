@@ -216,9 +216,9 @@ Raw captures for screenshots 1 and 2 (iPhone 17 Pro Max, 1320 × 2868) are in `d
 ### iPhone Duo
 Apple will require Duo screenshots from April 2027: 1398 × 2034 for the outer display and 2007 × 2853 for the inner one. Raw captures for every screen in the current set, plus the v4.5 test screens, are in `docs/store-screenshots/v4.5-duo/outer/` and `inner/`, named by screenshot scene. The app runs the inner display in landscape, so those come out 2853 × 2007; if App Store Connect only takes 2007 × 2853, rotate them in the mockup tool. To capture again: fold or unfold the iPhone Duo simulator in Device Hub, launch in screenshot mode, then `xcrun simctl io <device> screenshot --display=1` (outer) or `--display=3` (inner). Every screen has a scene:
 
-- `-screenshots` (dashboard), or `-screenshotScene` with `weeklyWatch`, `vitamins`, `body`, `profile`, `nutritionSettings`, `editMeal`, `foodDetails`, `nutrientLibrary`, `search`, `firstDayRecap`, `personalize`, `foodBreakdown`
+- `-screenshots` (dashboard), or `-screenshotScene` with `weeklyWatch`, `vitamins`, `body`, `profile`, `nutritionSettings`, `editMeal`, `foodDetails`, `nutrientLibrary`, `search`, `firstDayRecap`, `personalize`
 
-`foodBreakdown` (the new onboarding step, with steak picked) is also in `docs/store-screenshots/v4.5/3-food-breakdown-carnivore.png`. It fits test screenshot 3, "Every Vitamin and Mineral, Not Just Calories".
+The food breakdown screenshot (the v4.5 onboarding step, with steak picked) is in `docs/store-screenshots/v4.5/3-food-breakdown-carnivore.png`. v4.8 removed that step and its `foodBreakdown` scene, so the PNG is the only copy. It fits test screenshot 3, "Every Vitamin and Mineral, Not Just Calories".
 
 ### Current set
 1. Every vitamin and mineral, not just calories
@@ -278,7 +278,7 @@ Carnivore can run short on vitamin C, folate, magnesium and manganese. Log your 
 
 **In App Store Connect:** reference name "Carnivore", created Dec 8 2026 as a copy of 4.6.1's page, submitted for review the same day and approved the same day. Product page ID `81ce0bb7-a36c-40ad-b80c-c953f35c2f33`, so once Apple approves it the page is at `https://apps.apple.com/app/id1536557332?ppid=81ce0bb7-a36c-40ad-b80c-c953f35c2f33` (add `&pt=438865&ct=CAMPAIGN&mt=8` to track a link). The website's two carnivore posts already link there through their `productPage: carnivore` frontmatter; until Apple approves the page, that link opens the default page.
 
-The raw captures are in `raw/`. To make them again: build for the iPhone 17 Pro Max simulator, override the status bar (`xcrun simctl status_bar <device> override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3`), launch with `-screenshots -screenshotScene <firstDayRecap|foodBreakdown|personalize> -screenshotDiet carnivore` and capture with `xcrun simctl io <device> screenshot`. Then frame each one in the live screenshots' style:
+The raw captures are in `raw/`. To make them again: build for the iPhone 17 Pro Max simulator, override the status bar (`xcrun simctl status_bar <device> override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3`), launch with `-screenshots -screenshotScene <firstDayRecap|personalize> -screenshotDiet carnivore` and capture with `xcrun simctl io <device> screenshot`. Then frame each one in the live screenshots' style:
 
     swift scripts/frame_store_screenshot.swift raw.png out.png "Caption" "Smaller line"
 
