@@ -42,7 +42,7 @@ struct ConsumedNutrientDetailsFoodRow: View {
                         Text("\(nutrient.amount.formatted(maxDigits: 2))\(nutrient.unitName)")
                     }
                 }
-                Text("\(food.amount.formatted()) \(food.portionName)")
+                Text("\(food.amount.formatted()) \(LogPortionDefaults.pluralized(food.portionName, for: food.amount))")
                     .font(.footnote)
             }
             Spacer()

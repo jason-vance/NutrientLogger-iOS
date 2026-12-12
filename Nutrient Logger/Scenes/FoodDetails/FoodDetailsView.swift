@@ -232,7 +232,7 @@ struct FoodDetailsView: View {
         
         let number = food.amount.formatted(maxDigits: 2)
         let separator = food.portionName.first?.isNumber == true ? "x " : " "
-        return "\(number)\(separator)\(food.portionName)"
+        return "\(number)\(separator)\(LogPortionDefaults.pluralized(food.portionName, for: food.amount))"
     }
     
     private var displayNutrients: [Nutrient] {

@@ -71,13 +71,9 @@ enum Supplements {
         Array(Set(doseOptions + [doses])).sorted()
     }
 
-    /// "2 capsules", "1 tablet", "½ scoop". The dose units are made plural; a unit typed in is
-    /// left as it is.
+    /// "2 capsules", "1 tablet", "½ scoop", "3 gummies": made plural the way every amount is.
     static func doseText(_ doses: Double, unit: String) -> String {
-        let unit = doses > 1 && doseUnits.contains(unit)
-            ? (unit.hasSuffix("y") ? unit.dropLast() + "ies" : unit + "s")
-            : unit
-        return LogPortionDefaults.label(for: doses) + " " + unit
+        LogPortionDefaults.label(for: doses) + " " + LogPortionDefaults.pluralized(unit, for: doses)
     }
 
     /// "Log 3 supplements"

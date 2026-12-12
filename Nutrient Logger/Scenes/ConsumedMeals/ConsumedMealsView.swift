@@ -295,7 +295,7 @@ private struct ConsumedMealCard: View {
                 Text(consumedFood.name)
                     .font(.subheadline)
                 Spacer()
-                Text("\(consumedFood.portionAmount.formatted(maxDigits: 2)) \(consumedFood.portionName)")
+                Text("\(consumedFood.portionAmount.formatted(maxDigits: 2)) \(LogPortionDefaults.pluralized(consumedFood.portionName, for: consumedFood.portionAmount))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Image(systemName: "chevron.right")

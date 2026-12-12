@@ -204,7 +204,52 @@ struct LogPortionDefaultsTests {
     @Test func summarizesWhatWillBeLogged() {
         #expect(LogPortionDefaults.summary(amount: 2, portionName: "1 slice (6-1/2\" x 2-3/8\")") == "2 × 1 slice")
         #expect(LogPortionDefaults.summary(amount: 150, portionName: "g") == "150 g")
-        #expect(LogPortionDefaults.summary(amount: 1.5, portionName: "cup") == "1½ cup")
+        #expect(LogPortionDefaults.summary(amount: 1.5, portionName: "cup") == "1½ cups")
+        #expect(LogPortionDefaults.summary(amount: 3, portionName: "egg") == "3 eggs")
+        #expect(LogPortionDefaults.summary(amount: 2.25, portionName: "cup") == "2¼ cups")
+        #expect(LogPortionDefaults.summary(amount: 0.5, portionName: "cup") == "½ cup")
+        #expect(LogPortionDefaults.summary(amount: 6, portionName: "oz, boneless, cooked, lean only") == "6 oz, boneless, cooked, lean only")
+        #expect(LogPortionDefaults.summary(amount: 2, portionName: "6 oz container") == "2 × 6 oz container")
+    }
+
+    @Test func makesTheCountedNounPlural() {
+        #expect(LogPortionDefaults.pluralized("egg", for: 3) == "eggs")
+        #expect(LogPortionDefaults.pluralized("egg", for: 1) == "egg")
+        #expect(LogPortionDefaults.pluralized("cup", for: 0.75) == "cup")
+        #expect(LogPortionDefaults.pluralized("cup", for: 1.5) == "cups")
+        #expect(LogPortionDefaults.pluralized("cup, cooked", for: 2) == "cups, cooked")
+        #expect(LogPortionDefaults.pluralized("medium or regular slice", for: 2) == "medium or regular slices")
+        #expect(LogPortionDefaults.pluralized("medium slice (yield after cooking)", for: 3) == "medium slices (yield after cooking)")
+        #expect(LogPortionDefaults.pluralized("can (6.5 oz), drained", for: 2) == "cans (6.5 oz), drained")
+        #expect(LogPortionDefaults.pluralized("patty", for: 2) == "patties")
+        #expect(LogPortionDefaults.pluralized("tray", for: 2) == "trays")
+        #expect(LogPortionDefaults.pluralized("sandwich", for: 2) == "sandwiches")
+        #expect(LogPortionDefaults.pluralized("glass", for: 2) == "glasses")
+        #expect(LogPortionDefaults.pluralized("leaf", for: 3) == "leaves")
+        #expect(LogPortionDefaults.pluralized("potato", for: 2) == "potatoes")
+        #expect(LogPortionDefaults.pluralized("NLEA serving", for: 2) == "NLEA servings")
+        #expect(LogPortionDefaults.pluralized("Serving", for: 2) == "Servings")
+        #expect(LogPortionDefaults.pluralized("egg white", for: 2) == "egg whites")
+        #expect(LogPortionDefaults.pluralized("large or thick slice", for: 2) == "large or thick slices")
+    }
+
+    @Test func makesALeadingContainerPlural() {
+        #expect(LogPortionDefaults.pluralized("cup penne", for: 2) == "cups penne")
+        #expect(LogPortionDefaults.pluralized("jar Earth's Best", for: 2) == "jars Earth's Best")
+        #expect(LogPortionDefaults.pluralized("pie 12\" diameter", for: 2) == "pies 12\" diameter")
+        #expect(LogPortionDefaults.pluralized("quesadilla 8-10 inch diameter", for: 3) == "quesadillas 8-10 inch diameter")
+    }
+
+    @Test func leavesUnitsSizesAndDescriptionsAsTheyAre() {
+        let unchanged = [
+            "oz", "g", "fl oz", "tbsp", "oz, boneless, cooked, lean only", "large", "medium", "extra large",
+            "pieces", "fruit", "6 oz container", "Quantity not specified", "guideline amount per cup of hot cereal",
+            "small cod (yield after cooking, bone removed)", "popcorn chicken", "bite size", "recipe yield", "tsp dry",
+            "can or bottle", "small taco or tostada", "frankfurter on bun", "each taco", "spiral or curly",
+        ]
+        for name in unchanged {
+            #expect(LogPortionDefaults.pluralized(name, for: 3) == name)
+        }
     }
 
     @Test func recognizesLastTimesChoice() {

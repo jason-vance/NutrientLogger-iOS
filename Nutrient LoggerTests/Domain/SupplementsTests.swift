@@ -140,7 +140,8 @@ struct SupplementsTests {
         #expect(Supplements.doseText(2, unit: "capsule") == "2 capsules")
         #expect(Supplements.doseText(0.5, unit: "tablet") == "½ tablet")
         #expect(Supplements.doseText(3, unit: "gummy") == "3 gummies")
-        #expect(Supplements.doseText(2, unit: "packet") == "2 packet")
+        #expect(Supplements.doseText(2, unit: "packet") == "2 packets")
+        #expect(Supplements.doseText(2, unit: "ml") == "2 ml")
     }
 
     @Test func doseOptionsIncludeTheCurrentDose() {

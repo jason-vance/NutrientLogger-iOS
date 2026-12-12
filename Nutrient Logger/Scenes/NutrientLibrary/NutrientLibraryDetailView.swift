@@ -118,7 +118,7 @@ struct NutrientLibraryDetailView: View {
                         Text({
                             let n = pair.food.amount.formatted(maxDigits: 2)
                             let sep = pair.food.portionName.first?.isNumber == true ? "x " : " "
-                            return "\(n)\(sep)\(pair.food.portionName)"
+                            return "\(n)\(sep)\(LogPortionDefaults.pluralized(pair.food.portionName, for: pair.food.amount))"
                         }())
                         Spacer()
                     }

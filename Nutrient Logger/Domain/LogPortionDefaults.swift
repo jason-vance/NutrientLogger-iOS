@@ -299,11 +299,107 @@ enum LogPortionDefaults {
         return keep.sorted()
     }
 
-    /// What's about to be logged, for the Add button: "2 × 1 slice", "150 g", "1½ cup".
+    /// What's about to be logged, for the Add button: "2 × 1 slice", "150 g", "1½ cups".
     static func summary(amount: Double, portionName: String) -> String {
         let name = shortName(portionName)
         let separator = name.first?.isNumber == true ? " × " : " "
-        return label(for: amount) + separator + name
+        return label(for: amount) + separator + pluralized(name, for: amount)
+    }
+
+    // MARK: - Plurals
+
+    /// The portion name as it reads after `amount`: "2 eggs", "1½ cups, cooked", "3 medium
+    /// slices", "2 cans (6.5 oz), drained", "2 cups penne", "2 pies 12\" diameter".
+    ///
+    /// Only nouns known to be counted change, so units ("6 oz", "2 tsp dry"), sizes ("3 large"),
+    /// fish ("2 small cod") and descriptions ("Quantity not specified") stay as they are. Names that
+    /// start with a number stay too ("2 × 6 oz container").
+    static func pluralized(_ name: String, for amount: Double) -> String {
+        guard amount > 1, name.first?.isNumber != true else { return name }
+        let headEnd = name.firstIndex { $0 == "," || $0 == "(" } ?? name.endIndex
+        // The words naming what's counted end at a size such as 12" or 8-10.
+        let words = name[..<headEnd]
+            .split(separator: " ")
+            .prefix { word in !word.contains { $0.isNumber || $0 == "\"" } }
+        let lowered = words.map { $0.lowercased() }
+        guard let first = words.first, let last = words.last, words.count <= 4,
+              !lowered.contains(where: describingWords.contains),
+              // "can or bottle", "taco or tostada": either one, so neither is plural.
+              !zip(lowered, lowered.dropFirst()).contains(where: { $1 == "or" && countedNouns.contains($0) }),
+              // "tsp dry", "oz pepper": a unit first means the rest isn't counted.
+              !(words.count > 1 && unitAbbreviations.contains(lowered[0]))
+        else { return name }
+        // "cup penne", "jar Earth's Best": the container is what's counted.
+        let noun = words.count > 1 && measures.contains(lowered[0]) ? first : last
+        guard let plural = plural(of: String(noun)) else { return name }
+        return name.replacingCharacters(in: noun.startIndex..<noun.endIndex, with: plural)
+    }
+
+    /// Words that make a portion name a description rather than a counted thing.
+    private static let describingWords: Set<String> = [
+        "of", "per", "not", "for", "with", "without", "from", "to", "as", "in", "and", "if", "on",
+        "each", "yield", "yields",
+    ]
+
+    private static let unitAbbreviations: Set<String> = [
+        "tsp", "tbsp", "tbs", "oz", "fl", "lb", "lbs", "g", "kg", "mg", "mcg", "ml", "l", "qt", "pt", "gal", "pkg",
+    ]
+
+    /// Containers and measures, which are what's counted when they come first ("2 cups penne").
+    private static let measures: Set<String> = [
+        "cup", "tablespoon", "teaspoon", "quart", "pint", "gallon", "liter", "glass", "bowl", "mug", "jar",
+        "bottle", "can", "carton", "container", "package", "packet", "pouch", "envelope", "bag", "box", "tub",
+        "sleeve", "tray", "scoop", "serving", "slice", "piece", "stick",
+    ]
+
+    /// The nouns made plural. A word that isn't here is left as it is, since a wrong plural
+    /// ("2 small cods", "2 bite sizes") reads worse than none.
+    private static let countedNouns: Set<String> = measures.union([
+        // Amounts and shapes
+        "ounce", "pound", "gram", "inch", "jigger", "shot", "plate", "block", "cube", "wedge", "strip", "spear",
+        "sprig", "stalk", "rib", "ring", "pat", "drop", "portion", "unit", "item", "meal", "drink", "order",
+        "link", "patty", "ball", "rod", "rack", "round", "square", "sheet", "triangle", "bite", "handful",
+        "half", "quarter", "bar", "finger",
+        // Supplements
+        "capsule", "tablet", "softgel", "gummy", "lozenge",
+        // Produce
+        "leaf", "loaf", "head", "ear", "kernel", "floweret", "floret", "pod", "root", "sprout", "clove",
+        "bunch", "segment", "section", "potato", "tomato", "carrot", "pepper", "onion", "pickle", "olive",
+        "mushroom", "apple", "banana", "orange", "peach", "pear", "plum", "apricot", "nectarine", "lemon",
+        "lime", "fig", "date", "grape", "berry", "cherry", "strawberry", "melon", "avocado", "peanut",
+        "almond", "walnut", "pecan", "cashew", "nut", "bean", "pea",
+        // Meat and seafood
+        "egg", "white", "yolk", "frank", "frankfurter", "sausage", "meatball", "nugget", "cutlet", "chop",
+        "steak", "fillet", "filet", "roast", "shank", "breast", "thigh", "drumstick", "drummette", "wing",
+        "leg", "back", "neck", "heart", "liver", "gizzard", "tail", "claw", "oyster", "clam", "mussel",
+        "scallop", "prawn", "lobster", "crab",
+        // Dishes and baked goods
+        "pancake", "waffle", "crepe", "muffin", "bagel", "biscuit", "roll", "bun", "croissant", "baguette",
+        "pita", "tortilla", "taco", "burrito", "tostada", "enchilada", "tamale", "quesadilla", "chimichanga",
+        "taquito", "flauta", "nacho", "pizza", "sandwich", "burger", "hamburger", "cheeseburger", "dog",
+        "salad", "cake", "cupcake", "cookie", "brownie", "cracker", "pretzel", "chip", "wafer", "doughnut",
+        "donut", "eclair", "puff", "pastry", "tart", "pie", "turnover", "fritter", "dumpling", "eggroll",
+        "quiche", "sundae", "cone", "popsicle", "crouton", "marshmallow", "candy", "truffle",
+    ])
+
+    private static let irregularPlurals: [String: String] = [
+        "leaf": "leaves", "loaf": "loaves", "half": "halves", "potato": "potatoes", "tomato": "tomatoes",
+    ]
+
+    /// The plural of a counted noun, keeping its capital ("Servings"), or nil for any other word.
+    private static func plural(of word: String) -> String? {
+        let lower = word.lowercased()
+        guard countedNouns.contains(lower) else { return nil }
+        if let irregular = irregularPlurals[lower] {
+            return word.first?.isUppercase == true ? irregular.capitalized : irregular
+        }
+        if lower.hasSuffix("y"), let beforeY = lower.dropLast().last, !"aeiou".contains(beforeY) {
+            return String(word.dropLast()) + "ies"
+        }
+        if ["s", "x", "z", "ch", "sh"].contains(where: { lower.hasSuffix($0) }) {
+            return word + "es"
+        }
+        return word + "s"
     }
 
     /// True when the current choice is exactly what was logged last time for this food.
