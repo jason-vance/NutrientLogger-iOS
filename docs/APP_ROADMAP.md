@@ -514,6 +514,39 @@ The rules below were checked against Apple's In-App Events and product page opti
 
 ---
 
+## v4.8.1 — Apple Watch
+**Theme:** Log the things you repeat without taking out your phone (water, and 4.8's usual meals), and see your macros and the nutrients you watch on your watch face. Added Dec 11 2026 at the user's request (it came up only once before, in the Dec 11 competitor research, as "Apple Watch logging"). iOS only; a Wear OS app isn't planned. Target: between 4.8 (late January) and 4.9 (late February). If it would push 4.9's public launch, 4.9 goes first.
+
+### Code (iOS)
+- [ ] **A watchOS app target** embedded in the iPhone app, sharing the Domain code it needs through target membership (as with the test target, new Domain files need adding). Xcode Cloud's archive should pick it up; check the workflow.
+- [ ] **The phone stays the only food log.** The USDA database stays on the phone, so the watch sends requests and shows what the phone sends back, over WatchConnectivity, with no server and no iCloud:
+  - Phone → watch: today's calories, carbs, fat and protein, water, and each vitamin and mineral on the Nutrition tab, every one with its amount and the user's target (recommended or their own, worked out on the phone), plus the day's biggest gaps, as the application context. A few dozen numbers, so send them all and let the watch pick. Send it from `DataController.updateDailySummary()`, which already runs after every log, edit and delete for the widget.
+  - Watch → phone: "log 500 ml of water" or "log my usual breakfast" with `transferUserInfo`, which queues until the phone is reachable. The phone writes the `ConsumedFood` or water entry and the totals come back.
+  - Tests: encoding and decoding the messages, and the phone's handler for each request.
+- [ ] **Screens:** today (calories, water, biggest gap), log water with the same one-tap amounts as the phone (4.7's recent amounts), and log a usual meal (4.8's usuals). No food search on the watch.
+- [ ] **Complications and Smart Stack** (WidgetKit), added Dec 11 2026 at the user's request:
+  - Calories and macros: a ring for calories against the goal, and a rectangular one with carbs, fat and protein in grams against their goals, colored like the meal card's rings.
+  - A single nutrient the user picks: any vitamin or mineral, or a macro, as a gauge against its target (circular, corner) or "Magnesium 62%" (inline). The pick is the complication's own setting (an App Intent configuration), so different faces can show different nutrients. Offer the diet's usual gaps first in the list (`NutritionDietPreset.promotedNutrients`).
+  - Water progress, and today's biggest gap.
+  - The watch reloads its complications when new numbers arrive from the phone, and reset to zero at midnight instead of showing yesterday's numbers.
+- [ ] Decide whether the watch app is free or Premium. Water logging on the phone is free. One option: water, calories and macros free, single-nutrient complications Premium, since custom vitamin and mineral targets are.
+- [ ] Analytics: count logs made from the watch (water, usual meal), no food names.
+- [ ] **The iPhone widgets reset at midnight** (added Dec 11 2026 at the user's request). They show the newest `DailySummary`, and that stays yesterday's until something is logged today, so the widget keeps yesterday's date and totals through the morning. The timeline already reloads at midnight (`.after(midnight)`), but `Provider.fetchLatestData()` and the widget view's own `@Query` both take the newest summary whatever its day.
+  - Use a summary only if it's from the entry's day; otherwise show zeros with that day's date. Add a second timeline entry at the next midnight with zeros, so the reset doesn't wait for a reload.
+  - While there: `DataController.updateDailySummary()` inserts a new `DailySummary` dated `.now` after every log, edit and delete, and nothing deletes the old ones. Keep one per day (dated at the start of the day, updated in place) or delete the earlier ones.
+  - The watch complications follow the same rule (see Complications above).
+  - Tests: choosing the summary for a given day, as a Domain function the test target can run.
+
+### Privacy and Store Listing
+- [ ] Copy says the food log "never leaves your iPhone" (the 4.8 description draft, the website's privacy page, `PrivacyPolicyView`). With a watch, today's totals reach the user's own watch; reword it to "your iPhone and Apple Watch" on the iOS side. Android's copy stays as it is.
+- [ ] Apple Watch screenshots (required for a watch app) and a What's New line, in all 11 languages.
+- [ ] A watch app helps an Apple featuring pitch (`APPLE_FEATURING_NOMINATION.md`), along with the Siri/Shortcuts backlog item.
+
+### Measure
+- Share of active users who log from the watch, and whether they log more full days than those who don't.
+
+---
+
 ## v4.9 — "Say What You Ate"
 **Theme:** Logging friction is the complaint in the genuine reviews since 2022. Answer it the way only an offline app can: describe a meal in words or photograph a label, and nothing leaves the phone. This is also the release to launch in public, with a lifetime unlock and the Android app as news. Target: late February 2027, ahead of National Nutrition Month in March. It could ship as 5.0: `MARKETING_ROADMAP.md` allows one launch per major version, and the Show HN and Product Hunt launches planned for v4.0 are still open there.
 
