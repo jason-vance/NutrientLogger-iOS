@@ -138,7 +138,8 @@ struct CreateCustomFoodView: View {
         if trimmedUnit.isEmpty { return "Pick a serving" }
         if isEditing { return "Save Changes" }
         // From search, saving goes straight on to logging the food.
-        return onSaved != nil ? "Save and Log" : "Save Food"
+        if onSaved != nil { return "Save and Log" }
+        return isSupplement ? "Save Supplement" : "Save Food"
     }
 
     /// "1 cup (240 g) · 210 kcal"
