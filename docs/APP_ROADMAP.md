@@ -452,7 +452,7 @@ The rules below were checked against Apple's In-App Events and product page opti
   - Tests only count the default page's traffic, and the four custom product pages now take part of the search traffic.
   - A test also keeps the default screenshots fixed while it runs: 90 days from January would block 4.8's new set.
   - Reconsider once the default page gets 500 or more impressions a day, enough to call a 10-20% difference.
-- [ ] **In-App Event for January**, the "First In-App Event" in `MARKETING_ROADMAP.md`. An event can run up to 31 days and be promoted up to 14 days before it starts, and it's reviewed without a new app version. Apple rules out "general promotions that raise awareness about your app", hence the challenge card above.
+- [x] **In-App Event for January**, the "First In-App Event" in `MARKETING_ROADMAP.md`. Found set up and approved on Dec 12 2026: "Carnivore Month Nutrient Check" (promoted from Dec 18, Jan 1–31, high priority) and "Carnivore Halfway Review" (promoted from Jan 1, Jan 15–31), both opening `nutrientlogger://dashboard`. The drafts below weren't used. An event can run up to 31 days and be promoted up to 14 days before it starts, and it's reviewed without a new app version. Apple rules out "general promotions that raise awareness about your app", hence the challenge card above.
   - Jan 1–31 2027, badge Challenge, deep link `nutrientlogger://log` (a custom URL is accepted).
   - Draft name, 30 characters at most: "7-Day Carnivore Gap Check" (25). "World Carnivore Month" (21) also fits, if the community's name for January should be on it.
   - Draft short description, 50 at most: "Log 7 days and see what your diet runs short on" (47).
@@ -460,6 +460,7 @@ The rules below were checked against Apple's In-App Events and product page opti
   - Art: a 16:9 card image (1920 × 1080 or larger) and a 9:16 detail image (1080 × 1920 or larger).
   - Submit it the week of Dec 14 so it can be promoted from Dec 18.
   - A second event with plant-based wording for Veganuary can reuse the same card; up to 10 events can be published at once.
+  - [x] **Plant-based event** (Dec 12 2026): "Plant-Based Nutrient Check" (id 6846630177) with the carnivore event's dates, normal priority. Short: "Log plant-based meals and find your nutrient gaps." (50). Long: "Log what you eat plant-based this January and see which vitamins and minerals run short, like B12, iron and zinc." (113). Art cropped from okeykat's Unsplash photo `g4lw-MLwg7g` (Unsplash License), files in the top folder's `in-app-events/plant-based-jan-2027/`. "Veganuary" is a trademark, so it's only in the reference name. Submitted for review on its own Dec 12.
 
 ### Release
 - [ ] Try the three merged features on a phone: recent water amounts, a saved meal logged in grams, and the paywall when plans fail to load (airplane mode on a fresh install).
