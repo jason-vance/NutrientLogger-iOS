@@ -539,6 +539,14 @@ Added Dec 11 2026 at the user's request. Same behavior on iOS and Android. *Buil
 - The share of new installs reaching `first_full_day_logged`, and day-1 retention against the 90-day plan's 20% target.
 - How many people set up a supplement stack, and how often it's logged.
 - The share of active users who log from the watch, and whether they log more full days than those who don't.
+- **When to check** (planned Dec 12 2026, assuming 4.8 goes live around Dec 15; it releases itself once approved). Scheduled tasks in the desktop app run each check and write a report to `analytics-checks/` in the top folder.
+  - In GA4, filter by app version 4.8 rather than by date. The baseline is Nov 12–Dec 2: 72 starts, 22 completed (31%), 29% lost at the first screen, 39% at the paywall. 4.7 only ran about six days, so use its week for the paywall step alone.
+  - About 3 people a day start onboarding on iOS. After four weeks only a change of roughly 13–15 points in completion stands out from noise.
+  - [ ] **Dec 17:** the 4.8 events arrive from both apps (`onboarding_step_viewed` with `usual_day` and `personal_result`, `onboarding_usual_day_built`, `onboarding_personal_result_shown`) and Android vitals shows no new crashes. GA4 takes up to a day to process, hence two days after release.
+  - [ ] **Dec 22:** leaks, not wins. `usual_day` → `personal_result` should be close to 100%; a big drop there is a bug or a confusing step, with time to fix it before January.
+  - [ ] **Jan 12 2027:** the main read against the baseline: completion, the first-screen and paywall leaks, `first_full_day_logged`, and day-1 retention for installs up to about Jan 8.
+  - [ ] **Feb 16 2027:** trial starts and subscriptions (too few to judge sooner), with App Store Connect's subscription numbers. About six weeks before 4.9.
+  - The In-App Events (shown from Dec 18), the holidays and January's keener users change who arrives, so lean on step-to-step rates more than install → trial.
 
 ### Release
 - [x] **Xcode Cloud and the two new targets** *(Dec 12 2026)*. Build 106, the first with the watch, archived but failed all three exports (development, ad hoc, App Store) on code signing. Both App IDs (`com.jasonsapps.NutrientLogger.watchkitapp` and `….watchkitapp.Complications`) are registered with App Groups → `group.com.jasonsapps.NutrientLogger`. After a local archive and App Store export with automatic signing (`-allowProvisioningUpdates`) on the same commit, a rebuild (build 107) signed, exported and went to TestFlight internal testing. No project changes were needed.
