@@ -62,6 +62,54 @@ Las gráficas de tendencia, la revisión semanal, la sincronización con Apple S
 
 * Términos de uso de Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## Description for v4.8 (draft, 3982/4000)
+Translated Dec 12 2026 from the English v4.8 draft; replaces the description above when 4.8 is submitted.
+
+Casi todos los trackers se quedan en calorías y macros. Nutrient Logger desglosa cada alimento que registras en más de 80 nutrientes — vitaminas, minerales y aminoácidos — y te dice cuáles le faltaron a tu día, para que los corrijas con comida sin adivinar.
+
+CARENCIAS TÍPICAS DE TU DIETA
+Quitar grupos enteros de alimentos también quita sus vitaminas y minerales. Dile a Nutrient Logger cómo comes y qué te importa más, de la energía a huesos y articulaciones, y pondrá primero en tu pestaña de Nutrición los que más te suelen faltar:
+• Carnívora: vitamina C, folato, magnesio y manganeso
+• Keto y baja en carbohidratos: magnesio, potasio y sodio
+• Vegetal: vitamina B12, hierro y zinc
+• Paleo: calcio y vitamina D
+También hay equilibrada y pescetariana, y puedes cambiar tus respuestas cuando quieras.
+
+DESCUBRE LO QUE TE FALTA
+• Tras tu primer día completo de registro, un resumen nombra lo que faltó y alimentos cotidianos que ayudarían, según tu dieta. Toca "Done for today?" para verlo antes
+• Desglose completo de cada alimento y día, de proteínas y fibra a magnesio y vitamina B12
+• Valores diarios recomendados por edad y sexo, o tus propios objetivos de calorías y macros
+• Elige qué nutrientes ves, en qué orden y cuántos muestra cada grupo
+
+REGISTRO RÁPIDO
+• Decenas de miles de alimentos con datos nutricionales detallados del USDA. La búsqueda inteligente entiende "whole milk" o atajos como "OJ" y "PB"
+• Escanea el código de barras de un producto envasado y obtén sus datos nutricionales
+• ¿No encuentras un alimento? Añádelo con los datos de su etiqueta y desde entonces saldrá en la búsqueda
+• Tu día habitual: toca lo que comes casi a diario y una comida vacía será una lista para marcar y registrar con un toque
+• ¿Tomas suplementos? Añádelos con las cantidades de la etiqueta y registra tu lista diaria con un toque. Cada nutriente muestra cuánto viene de la comida y cuánto de suplementos
+• Guarda las comidas que repites y regístralas con un toque, por raciones o por peso. Duplica una para hacer una variante
+• ¿Cocinas en cantidad? Añade la receta entera, indica cuántas raciones salen y regístrala ración a ración
+• ¿Comes una o dos veces al día? Indica cuántas comidas haces, desde una al día (OMAD), y con esas el día queda completo
+• Registra agua con un toque. Tus tres últimas cantidades se vuelven botones de un toque
+• Controla peso, grasa corporal, IMC y perímetro de cintura, y elige cuáles te importan. Desliza y amplía tu historial, o consulta cualquier día
+• Apple Watch: registra agua y tus comidas habituales desde la muñeca, y ten en la esfera calorías, macros y los nutrientes que vigilas
+
+PREMIUM
+Registro, desglose de nutrientes, resumen y medidas corporales: gratis. Premium es una suscripción opcional que añade:
+• Gráficas de tendencia: cómo cambia cualquier nutriente, o tu agua, en 7 o 30 días, con estadísticas solo de los días registrados
+• Revisión semanal de nutrientes: lo que te faltó o te sobró esta semana, con alimentos para cubrir el hueco. También vigila proporciones clave — omega-6 : omega-3, sodio : potasio, zinc : cobre, calcio : magnesio — y, si una se desvía, nombra los alimentos de cada lado
+• Tus propios objetivos de vitaminas y minerales, y límites máximos para el sodio o lo que quieras
+• Objetivos de peso: fija una meta y un plazo, y obtén el ritmo necesario, tu tendencia prevista y un objetivo calórico según tu BMR/TDEE
+• Sincronización con Apple Salud: calorías, macros, agua y más de 20 vitaminas y minerales diarios van a Salud, y el peso llega de allí
+• Exporta tus datos a CSV
+
+PRIVADO POR DISEÑO
+Tu registro de comidas nunca sale de tu iPhone y tu Apple Watch. Sin cuentas que crear ni anuncios, y todo funciona sin conexión.
+
+Para quien se toma en serio la nutrición: sigas una dieta concreta, vigiles una vitamina o un mineral, o solo tengas curiosidad por lo que comes. Ve más allá de las calorías.
+
+* Términos de uso de Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
+
 ## What's New (v4.8)
 • Un nuevo comienzo: toca lo que comes en un día normal y descubre qué vitaminas y minerales le faltan a un día así, antes de registrar nada
 • Tu día habitual: una comida vacía ahora te ofrece "Log your usual breakfast". Marca lo que comiste, cambia una cantidad si hace falta y queda registrado. Cambia tus alimentos habituales en "Your Usual Day", dentro de "Nutrition Settings"

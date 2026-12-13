@@ -62,6 +62,54 @@ Trendkurvor, den veckovisa näringskollen, Apple Hälsa-synk, viktmål och egna 
 
 * Apples användarvillkor: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## Description for v4.8 (draft, 3991/4000)
+Translated Dec 12 2026 from the English v4.8 draft; replaces the description above when 4.8 is submitted.
+
+De flesta kostappar stannar vid kalorier och makron. Nutrient Logger bryter ner varje livsmedel du loggar i 80+ näringsämnen — vitaminer, mineraler och aminosyror — och visar vilka din dag hade för lite av, så att du kan rätta till det med mat i stället för att gissa.
+
+VANLIGA LUCKOR FÖR DIN KOST
+När du stryker hela livsmedelsgrupper stryker du också vitaminerna och mineralerna i dem. Berätta hur du äter och vad du bryr dig mest om, från energi till skelett och leder, så hamnar de näringsämnen du lättast får för lite av överst på din Näring-flik:
+• Carnivore: C-vitamin, folat, magnesium och mangan
+• Keto och lågkolhydrat: magnesium, kalium och natrium
+• Växtbaserat: vitamin B12, järn och zink
+• Paleo: kalcium och D-vitamin
+Balanserat och pescetariskt finns också, och du kan ändra svaren när som helst.
+
+SE VAD SOM FATTAS
+• Efter din första helt loggade dag visar en sammanfattning vad dagen hade för lite av och vardagliga livsmedel som hjälper, valda för din kost. Tryck på "Done for today?" för att se den tidigare
+• En full analys av varje livsmedel och varje dag, från protein och fibrer till magnesium och vitamin B12
+• Rekommenderade dagsvärden utifrån ålder och kön, eller egna mål för kalorier och makron
+• Välj vilka näringsämnen du ser, ordna dem som du vill och bestäm hur många varje grupp visar
+
+SNABB LOGGNING
+• Sök bland tiotusentals livsmedel i USDA:s detaljerade näringsdata. Smart sökning förstår "whole milk" och förkortningar som "OJ" och "PB"
+• Skanna en streckkod för att hämta en förpackad varas näringsdata
+• Saknas ett livsmedel? Lägg till det med värdena från etiketten, så finns det i sökningen framöver
+• Din vanliga dag: tryck på det du äter de flesta dagar, så blir en tom måltid en checklista du loggar med ett tryck
+• Tar du kosttillskott? Lägg till dem med mängderna från etiketten och logga din dagliga lista med ett tryck. Varje näringsämne visar hur mycket som kom från mat och från tillskott
+• Spara måltiderna du äter ofta och logga dem igen med ett tryck, i portioner eller efter vikt. Duplicera en för en variant
+• Lagar du storkok? Lägg till hela receptet, ange hur många portioner det blir och logga en portion i taget
+• Äter du en eller två gånger om dagen? Ange antal måltider, från en om dagen (OMAD) och uppåt, så räcker så många för en hel dag
+• Logga vatten med ett tryck. Dina tre senaste mängder blir snabbknappar
+• Följ vikt, kroppsfett, BMI och midjemått, och välj själv vilka. Scrolla och zooma i historiken, eller läs av valfri dag
+• På Apple Watch: logga vatten och dina vanliga måltider från handleden, och ha kalorier, makron och näringsämnena du bevakar på urtavlan
+
+PREMIUM
+Loggning, näringsanalyser, din sammanfattning och kroppsvärden är gratis. Premium är en valfri prenumeration som lägger till:
+• Trendkurvor: hur valfritt näringsämne, eller ditt vatten, förändras över 7 eller 30 dagar, med statistik som bara räknar dagar du loggat
+• Veckovis näringskoll: näringsämnena du fått för lite eller för mycket av i veckan, med livsmedel som täpper till luckan. Den bevakar även paren där kvoten spelar roll — omega-6 : omega-3, natrium : kalium, zink : koppar, kalcium : magnesium — och pekar ut livsmedlen på båda sidor när ett par glider
+• Egna mål för vitaminer och mineraler, och övre gränser för natrium eller något annat
+• Viktmål: sätt mål och deadline och få takten du behöver, din prognoskurva och ett BMR/TDEE-baserat kalorimål
+• Apple Hälsa-synk: dagens kalorier, makron, vatten och 20+ vitaminer och mineraler går till Hälsa, och vikt hämtas därifrån
+• Exportera dina data till CSV
+
+PRIVAT FRÅN GRUNDEN
+Din matdagbok lämnar aldrig din iPhone och Apple Watch. Inget konto att skapa, inga annonser, och allt fungerar offline.
+
+Gjord för alla som tar näring på allvar — oavsett om du följer en viss diet, håller koll på ett vitamin eller mineral eller bara är nyfiken på vad din mat innehåller. Gå bortom kalorierna.
+
+* Apples användarvillkor: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
+
 ## What's New (v4.8)
 • En ny start: tryck på det du äter en vanlig dag och se vilka vitaminer och mineraler en sådan dag har för lite av, innan du har loggat något
 • Din vanliga dag: en tom måltid erbjuder nu "Log your usual breakfast". Bocka för det du åt, ändra en mängd om du behöver, så är det loggat. Ändra dina vanliga livsmedel under "Your Usual Day" i "Nutrition Settings"

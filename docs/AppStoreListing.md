@@ -89,8 +89,8 @@ Trend charts, the Weekly Nutrient Watch, Apple Health sync, weight goals and you
 
 * Apple Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
-## Description for v4.8 (draft, 3698/4000)
-Written Dec 11 2026 to replace the description above when 4.8 is submitted; the one above stays live until then. English only so far.
+## Description for v4.8 (draft, 3912/4000)
+Written Dec 11 2026 to replace the description above when 4.8 is submitted; the one above stays live until then. Set on the 4.8 version in App Store Connect Dec 12 2026 (not submitted); translated into the other 10 listing docs the same day.
 
 What changed and why:
 - Headed sections with short bullets in place of eleven feature paragraphs, so it scans.

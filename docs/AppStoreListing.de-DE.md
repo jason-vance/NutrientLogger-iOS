@@ -62,6 +62,54 @@ Trend-Diagramme, der wöchentliche Nährstoff-Check, Apple Health Sync, Gewichts
 
 * Apple-Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## Description for v4.8 (draft, 3994/4000)
+Translated Dec 12 2026 from the English v4.8 draft; replaces the description above when 4.8 is submitted.
+
+Die meisten Ernährungs-Apps enden bei Kalorien und Makros. Nutrient Logger zerlegt jedes eingetragene Lebensmittel in über 80 Nährstoffe — Vitamine, Mineralstoffe und Aminosäuren — und zeigt, welche deinem Tag fehlten. So gleichst du sie mit Essen aus, statt zu raten.
+
+TYPISCHE LÜCKEN DEINER ERNÄHRUNG
+Wer ganze Lebensmittelgruppen weglässt, lässt auch ihre Vitamine und Mineralstoffe weg. Sag der App, wie du isst und was dir am wichtigsten ist, von Energie bis Knochen und Gelenke, und die Nährstoffe, die dir am ehesten fehlen, stehen oben im Ernährungs-Tab:
+• Carnivore: Vitamin C, Folat, Magnesium und Mangan
+• Keto und Low-Carb: Magnesium, Kalium und Natrium
+• Pflanzlich: Vitamin B12, Eisen und Zink
+• Paleo: Calcium und Vitamin D
+Ausgewogen und pescetarisch gibt es auch. Alles jederzeit änderbar.
+
+SIEH, WAS DIR FEHLT
+• Nach deinem ersten voll protokollierten Tag nennt eine Bilanz, was dem Tag fehlte, und alltägliche Lebensmittel, die helfen — passend zu deiner Ernährung. „Done for today?“ zeigt sie früher
+• Volle Analyse jedes Lebensmittels und Tages, von Protein und Ballaststoffen bis Magnesium und Vitamin B12
+• Empfohlene Tageswerte nach Alter und Geschlecht, oder eigene Kalorien- und Makroziele
+• Wähle, welche Nährstoffe du siehst, in welcher Reihenfolge und wie viele pro Gruppe
+
+SCHNELL EINTRAGEN
+• Durchsuche zehntausende Lebensmittel mit detaillierten USDA-Nährwerten. Die smarte Suche versteht „whole milk“ oder Kürzel wie „OJ“ und „PB“
+• Scanne Barcodes verpackter Lebensmittel und übernimm ihre Nährwerte
+• Ein Lebensmittel fehlt? Leg es mit den Werten vom Etikett an, ab dann findet die Suche es
+• Dein normaler Tag: Tippe an, was du fast täglich isst, und eine leere Mahlzeit wird zur Checkliste, mit einem Tipp eingetragen
+• Nimmst du Nahrungsergänzungsmittel? Lege sie mit den Mengen vom Etikett an und trage deine Tagesliste mit einem Tipp ein. Jeder Nährstoff zeigt, wie viel aus Essen und wie viel aus Ergänzungen kam
+• Speichere häufige Mahlzeiten und trage sie mit einem Tipp wieder ein, nach Portionen oder Gewicht. Dupliziere eine als Variante
+• Kochst du auf Vorrat? Füge das ganze Rezept hinzu, gib die Portionenzahl an und trage es portionsweise ein
+• Isst du ein- oder zweimal täglich? Leg deine Mahlzeitenzahl fest, ab einer am Tag (OMAD); so viele ergeben einen vollen Tag
+• Wasser mit einem Tipp eintragen, deine letzten drei Mengen als Schnellbuttons
+• Verfolge Gewicht, Körperfett, BMI und Taillenumfang, ganz nach Wahl. Scrolle und zoome durch den Verlauf oder lies jeden Tag ab
+• Apple Watch: Trage Wasser und übliche Mahlzeiten am Handgelenk ein, mit Kalorien, Makros und deinen beobachteten Nährstoffen auf dem Zifferblatt
+
+PREMIUM
+Eintragen, Nährstoffanalysen, deine Bilanz und Körperwerte sind kostenlos. Premium ist ein optionales Abo mit:
+• Trend-Diagramme: jeder Nährstoff oder dein Wasser über 7 oder 30 Tage, mit Statistiken nur über protokollierte Tage
+• Wöchentlicher Nährstoff-Check: wovon du diese Woche zu wenig oder zu viel hattest, mit Lebensmitteln, die Lücken schließen. Er verfolgt auch die Verhältnisse Omega-6 : Omega-3, Natrium : Kalium, Zink : Kupfer und Calcium : Magnesium und nennt, wenn eines kippt, die Lebensmittel auf beiden Seiten
+• Eigene Vitamin- und Mineralstoffziele und Obergrenzen, um Natrium oder anderes zu deckeln
+• Gewichtsziele: Setze Ziel und Frist und erhalte nötiges Tempo, Verlaufsprognose und Kalorienziel auf BMR/TDEE-Basis
+• Apple Health Sync: Kalorien, Makros, Wasser und über 20 Vitamine und Mineralstoffe gehen täglich an Health, dein Gewicht kommt zurück
+• Datenexport als CSV
+
+VON GRUND AUF PRIVAT
+Dein Ernährungstagebuch verlässt nie dein iPhone und deine Apple Watch. Kein Konto, keine Werbung, alles läuft offline.
+
+Für alle, die Ernährung ernst nehmen — ob spezielle Diät, ein Vitamin oder Mineralstoff im Blick oder einfach Neugier, was in deinem Essen steckt. Geh über Kalorien hinaus.
+
+* Apple-Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
+
 ## What's New (v4.8)
 • Ein neuer Einstieg: Tippe an, was du an einem normalen Tag isst, und sieh, an welchen Vitaminen und Mineralstoffen es so einem Tag fehlt — bevor du irgendetwas einträgst
 • Dein normaler Tag: Eine leere Mahlzeit bietet jetzt „Log your usual breakfast“ an. Hake ab, was du gegessen hast, ändere bei Bedarf eine Menge, und schon ist es eingetragen. Deine üblichen Lebensmittel änderst du unter „Your Usual Day“ in „Nutrition Settings“

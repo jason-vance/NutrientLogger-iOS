@@ -62,6 +62,54 @@ Trendgrafieken, de wekelijkse voedingscheck, Apple Gezondheid-synchronisatie, ge
 
 * Apple-gebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
 
+## Description for v4.8 (draft, 3990/4000)
+Translated Dec 12 2026 from the English v4.8 draft; replaces the description above when 4.8 is submitted.
+
+De meeste voedingsapps stoppen bij calorieën en macro's. Nutrient Logger splitst elk gelogd product uit in 80+ voedingsstoffen — vitaminen, mineralen en aminozuren — en toont welke je dag tekortkwam. Zo vul je ze aan met eten, in plaats van te gokken.
+
+WAT JOUW VOEDING VAAK MIST
+Wie hele productgroepen schrapt, schrapt ook hun vitaminen en mineralen. Vertel de app hoe je eet en waar je het meest op let, van energie tot je botten en gewrichten, en de voedingsstoffen die je het snelst tekortkomt staan bovenaan je Voeding-tabblad:
+• Carnivoor: vitamine C, folaat, magnesium en mangaan
+• Keto en koolhydraatarm: magnesium, kalium en natrium
+• Plantaardig: vitamine B12, ijzer en zink
+• Paleo: calcium en vitamine D
+Gevarieerd en pescotarisch zitten er ook bij, en je antwoorden pas je altijd aan.
+
+ZIE WAT JE MIST
+• Na je eerste volledig gelogde dag noemt een samenvatting wat de dag tekortkwam en alledaagse producten die helpen, passend bij je voeding. Tik op "Done for today?" om die eerder te zien
+• Elk product en elke dag volledig uitgesplitst, van eiwit en vezels tot magnesium en vitamine B12
+• Aanbevolen dagwaarden voor je leeftijd en geslacht, of eigen doelen voor calorieën en macro's
+• Kies welke voedingsstoffen je ziet, in welke volgorde en hoeveel per groep
+
+SNEL LOGGEN
+• Zoek in tienduizenden producten met gedetailleerde voedingsdata van de USDA. De slimme zoekfunctie begrijpt "whole milk", of afkortingen als "OJ" en "PB"
+• Scan de barcode van een verpakt product voor de voedingswaarden
+• Product niet gevonden? Voeg het zelf toe met de waarden van het etiket, en vanaf dan vind je het via zoeken
+• Je gewone dag: tik aan wat je de meeste dagen eet, en een lege maaltijd wordt een checklist die je met één tik logt
+• Neem je supplementen? Voeg ze toe met de hoeveelheden van het etiket en log je dagelijkse lijst met één tik. Elke voedingsstof toont hoeveel uit voeding kwam en hoeveel uit supplementen
+• Bewaar maaltijden die je vaak eet en log ze opnieuw met één tik, per portie of op gewicht. Dupliceer er een als variant
+• Kook je voor meerdere dagen? Voeg het hele recept toe, geef het aantal porties op en log per portie
+• Eet je één of twee keer per dag? Stel je aantal maaltijden in, vanaf één per dag (OMAD), en dat aantal telt als een volledige dag
+• Log water met één tik. Je laatste drie hoeveelheden worden snelknoppen
+• Volg gewicht, vetpercentage, BMI en tailleomvang, en kies wat voor jou telt. Scrol en zoom door je geschiedenis, of lees elke dag af
+• Apple Watch: log water en je gewone maaltijden vanaf je pols, met calorieën, macro's en de voedingsstoffen die je volgt op je wijzerplaat
+
+PREMIUM
+Loggen, voedingsoverzichten, je samenvatting en lichaamswaarden zijn gratis. Premium is een optioneel abonnement met:
+• Trendgrafieken: elke voedingsstof of je water over 7 of 30 dagen, met statistieken die alleen gelogde dagen tellen
+• Wekelijkse voedingscheck: waar je deze week te weinig of te veel van binnenkreeg, met producten die het gat dichten. Ook bewaakt hij de verhoudingen omega-6 : omega-3, natrium : kalium, zink : koper en calcium : magnesium; loopt er een scheef, dan noemt hij de producten aan beide kanten
+• Eigen doelen voor vitaminen en mineralen, en bovengrenzen om natrium of iets anders te begrenzen
+• Gewichtsdoelen: stel doel en deadline in en krijg het benodigde tempo, je verwachte koers en een caloriedoel op basis van BMR/TDEE
+• Apple Gezondheid-synchronisatie: dagelijks gaan calorieën, macro's, water en ruim 20 vitaminen en mineralen naar Gezondheid, en je gewicht komt ervandaan
+• Exporteer je gegevens naar CSV
+
+VAN NATURE PRIVÉ
+Je voedingsdagboek verlaat nooit je iPhone en Apple Watch. Geen account, geen advertenties, en alles werkt offline.
+
+Voor iedereen die voeding serieus neemt: met een specifiek dieet, een oogje op één vitamine of mineraal, of gewoon benieuwd wat er in je eten zit. Ga verder dan calorieën.
+
+* Apple-gebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ *
+
 ## What's New (v4.8)
 • Een nieuwe start: tik aan wat je op een normale dag eet, en zie aan welke vitaminen en mineralen het zo'n dag ontbreekt, nog voor je iets logt
 • Je gewone dag: een lege maaltijd biedt nu "Log your usual breakfast" aan. Vink aan wat je at, pas zo nodig een hoeveelheid aan, en het is gelogd. Je vaste voedingsmiddelen wijzig je onder "Your Usual Day" in "Nutrition Settings"
