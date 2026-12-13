@@ -3,18 +3,19 @@ import Base from '../layouts/Base.astro';
 
 // Keep in step with PrivacyPolicyView.swift (iOS) and the privacy_* strings in Android feature/profile.
 // The "This website" section is site-only. Health Connect links here, so item 3 must cover Android.
+// Item 4 (Apple Watch) is iPhone-only; Android's policy has no item 4.
 ---
 
 <Base
   title="Privacy Policy — Nutrient Logger"
-  description="What Nutrient Logger keeps on your device, what leaves it, and why. No account, no ads, and your food log never leaves your phone."
+  description="What Nutrient Logger keeps on your device, what leaves it, and why. No account, no ads, and your food log never leaves your own devices."
 >
   <article class="blog-post">
     <div class="container">
       <header class="post-header">
         <h1>Privacy Policy</h1>
         <div class="post-meta">
-          <span>Last updated December 8, 2026</span>
+          <span>Last updated December 13, 2026</span>
         </div>
       </header>
       <div class="post-content">
@@ -74,6 +75,15 @@ import Base from '../layouts/Base.astro';
           Permissions policy</a>, including its Limited Use requirements. You can turn sync off in the app
           at any time, or change what Nutrient Logger can access in the Health app's or Health Connect's
           settings.
+        </p>
+
+        <h3>4. Your Apple Watch, only if you install the watch app</h3>
+        <p>
+          Today's totals (calories, macros, water, vitamins, and minerals) and the names and calories of
+          your usual meals are sent from your iPhone to your own Apple Watch, so the watch app and its
+          complications can show them, and water or meals you log on the watch are sent back to your
+          iPhone. This goes between your own devices over Apple's connection between them, and is never
+          sent to us.
         </p>
 
         <h2>No ads</h2>

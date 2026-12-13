@@ -526,7 +526,7 @@ Added Dec 11 2026 at the user's request. Same behavior on iOS and Android. *Buil
 
 ### Store Listing
 - [x] **What's New (v4.8)** and a description line for supplements, in all 11 languages. *What's New drafted in all 11 listing docs Dec 12 2026, with a version for Play under its 500-character limit; the supplements and usual-day lines are in the English 4.8 description draft. Lines for the watch, the Body charts and the widget fix added in all 11 the same day (Play's version, without the watch, is 445 characters).*
-- [ ] **Privacy copy for the watch:** "never leaves your iPhone" is now "never leaves your iPhone and Apple Watch" in the 4.8 description draft, and `PrivacyPolicyView` has a fourth item for the watch (Dec 12 2026). The website's privacy page changes when 4.8 ships, not before, since it's live as soon as it's pushed. Android's copy stays as it is.
+- [x] **Privacy copy for the watch:** "never leaves your iPhone" is now "never leaves your iPhone and Apple Watch" in the 4.8 description draft, and `PrivacyPolicyView` has a fourth item for the watch (Dec 12 2026). The website's privacy page got the same item 4 the day 4.8 went live (Dec 13 2026), and its summary now says the food log "never leaves your own devices". Android's copy stays as it is.
 - [ ] **Apple Watch screenshots** (required for a watch app): raw captures in `docs/store-screenshots/v4.8/watch/` (Dec 12 2026); captions to approve, see `AppStoreListing.md` → Screenshots.
 - [x] A watch line in `APPLE_FEATURING_NOMINATION.md` (Dec 12 2026), for use once 4.8 is live, along with the Siri/Shortcuts backlog item.
 - [ ] Look up "supplement tracker" in Astro before spending keyword characters on it.
@@ -539,7 +539,7 @@ Added Dec 11 2026 at the user's request. Same behavior on iOS and Android. *Buil
 - The share of new installs reaching `first_full_day_logged`, and day-1 retention against the 90-day plan's 20% target.
 - How many people set up a supplement stack, and how often it's logged.
 - The share of active users who log from the watch, and whether they log more full days than those who don't.
-- **When to check** (planned Dec 12 2026, assuming 4.8 goes live around Dec 15; it releases itself once approved). Scheduled tasks in the desktop app run each check and write a report to `analytics-checks/` in the top folder.
+- **When to check** (planned Dec 12 2026; 4.8 went live in both stores on Dec 13). Scheduled tasks in the desktop app run each check and write a report to `analytics-checks/` in the top folder.
   - In GA4, filter by app version 4.8 rather than by date. The baseline is Nov 12–Dec 2: 72 starts, 22 completed (31%), 29% lost at the first screen, 39% at the paywall. 4.7 only ran about six days, so use its week for the paywall step alone.
   - About 3 people a day start onboarding on iOS. After four weeks only a change of roughly 13–15 points in completion stands out from noise.
   - [ ] **Dec 17:** the 4.8 events arrive from both apps (`onboarding_step_viewed` with `usual_day` and `personal_result`, `onboarding_usual_day_built`, `onboarding_personal_result_shown`) and Android vitals shows no new crashes. GA4 takes up to a day to process, hence two days after release.
@@ -550,7 +550,8 @@ Added Dec 11 2026 at the user's request. Same behavior on iOS and Android. *Buil
 
 ### Release
 - [x] **Xcode Cloud and the two new targets** *(Dec 12 2026)*. Build 106, the first with the watch, archived but failed all three exports (development, ad hoc, App Store) on code signing. Both App IDs (`com.jasonsapps.NutrientLogger.watchkitapp` and `….watchkitapp.Complications`) are registered with App Groups → `group.com.jasonsapps.NutrientLogger`. After a local archive and App Store export with automatic signing (`-allowProvisioningUpdates`) on the same commit, a rebuild (build 107) signed, exported and went to TestFlight internal testing. No project changes were needed.
-- [ ] App Store Connect shows an Apple Watch section on the version page once a build with the watch app is attached: watch screenshots go there.
+- [x] App Store Connect shows an Apple Watch section on the version page once a build with the watch app is attached: watch screenshots go there. *(Four uploaded Dec 12 2026: today, water, meals, nutrients.)*
+- [x] **Submitted Dec 12 2026 and live Dec 13 2026** in both stores: iOS 4.8 (110), tag `v4.8(110)`, Ready for Sale; Android 4.8 (103), tag `v4.8(103)`, 100% rollout.
 
 ---
 
